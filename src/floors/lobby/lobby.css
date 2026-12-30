@@ -1,0 +1,2186 @@
+/* Lobby: a catalog hub. Cool paper, white cards, one blue, and the elevator's
+   own brass wherever a floor is named.
+
+   Type has seven sizes, each with one job (the --text-* tokens below), in four
+   weights: 400 to read, 600 for controls and labels, 700 for headings, 760 for
+   the headline. A floor's key is engraved at 800, as the dock's is. Space is
+   on a 4px grid: quarter-rem steps, with 0.375rem only inside the smallest
+   pills. */
+
+.lobby {
+  /* paper and ink */
+  --page: #f6f8fb;
+  --card: #ffffff;
+  --ink: #14181d;
+  --body: #2c343e;
+  --muted: #586372;
+
+  /* rules: two hairlines for surfaces and buttons, one dark enough (3:1) to
+     mark the edge of a field, and the fill under a pointer */
+  --line: #e2e7ee;
+  --line-strong: #cbd3dd;
+  --field: #858f9e;
+  --hover: #eef1f6;
+
+  /* the one blue */
+  --accent: #2357d6;
+  --accent-ink: #1c47b2;
+  --accent-soft: #e9effc;
+  --on-accent: #ffffff;
+  --selection: #c1d0f4;
+
+  /* the elevator's materials: a brass key for a floor, and the lamp strip */
+  --brass: linear-gradient(160deg, #d2b182, #8a6740);
+  --brass-ink: #2f1d12;
+  --plate: #2c2118;
+  --lamp: #6b5a48;
+  --lamp-lit: #ffd98a;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px #1018280a, 0 1px 1px #10182805;
+  --shadow-lifted: 0 10px 24px -12px #10182833, 0 2px 4px #1018280a;
+  --shadow-tag: 0 6px 14px -8px #14181d40, 0 1px 2px #1018280f;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* type roles */
+  --text-micro: 0.75rem; /* pills and counts: nothing is set smaller */
+  --text-meta: 0.8125rem; /* notes, facts, bylines */
+  --text-ui: 0.875rem; /* controls and captions */
+  --text-body: 0.9375rem; /* the copy on cards and rows */
+  --text-title: 1.0625rem; /* the name on a card or a row */
+  --text-prose: 1.125rem; /* the essay */
+  --text-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.1875rem);
+
+  --landing-width: 72rem;
+  --landing-bg: var(--card);
+  --landing-ink: var(--ink);
+  --landing-muted: var(--muted);
+  --landing-line: var(--line);
+  --landing-accent: var(--accent-ink);
+  --landing-card: var(--page);
+  --landing-radius: 12px;
+
+  --viz-surface: var(--card);
+  --viz-ink: var(--ink);
+  --viz-muted: var(--muted);
+  --viz-grid: var(--line);
+  --viz-axis: var(--line-strong);
+
+  background: var(--page);
+  color: var(--ink);
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.lobby ::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+.lobby :where(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+}
+
+.lobby :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.lobby :is(button, a, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lobby-wrap {
+  width: min(72rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.lobby-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.lobby kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--card);
+  color: var(--muted);
+  font: 600 var(--text-micro) / 1 "JetBrains Mono Variable", ui-monospace, Menlo, monospace;
+}
+
+/* ---- buttons ----------------------------------------------------------- */
+
+.lobby-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms linear, border-color 120ms linear, color 120ms linear;
+}
+
+.lobby-btn svg,
+.lobby-link svg {
+  flex: none;
+}
+
+.lobby-btn-large {
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 1rem;
+}
+
+/* The one filled button on the floor: the way to the factory. */
+.lobby-btn-solid {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lobby-btn-solid:is(:hover, :active) {
+  background: var(--accent-ink);
+}
+
+.lobby-btn-line {
+  border-color: var(--line-strong);
+  background: var(--card);
+}
+
+.lobby-btn-line:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Under a finger, which has no hover, a pressed control still answers. */
+.lobby-btn-line:active,
+.lobby-chip:active:not(:disabled, [aria-pressed='true']) {
+  background: var(--hover);
+}
+
+.lobby-btn-quiet {
+  color: var(--body);
+}
+
+.lobby-btn-quiet:is(:hover, :active) {
+  background: var(--hover);
+}
+
+.lobby-btn-ride {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border-color: var(--line-strong);
+  background: var(--card);
+}
+
+.lobby-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: text-decoration-color 120ms linear;
+}
+
+.lobby-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---- a floor's key, and its lamps -------------------------------------- */
+
+/* The same brass disc the dock carries, in the face the cab engraves. */
+.lobby-key {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--brass-ink);
+  font: 800 var(--text-meta) / 1 var(--cab-serif, Georgia, "Times New Roman", serif);
+}
+
+/* Four lamps, as over the cab's doors: the floor in binary. */
+.lobby-lamps {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--plate);
+}
+
+.lobby-lamps i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lamp);
+}
+
+.lobby-lamps i[data-lit] {
+  background: var(--lamp-lit);
+}
+
+/* ---- top bar ----------------------------------------------------------- */
+
+.lobby-bar {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+.lobby-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 3.75rem;
+}
+
+.lobby-brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-prose);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.lobby-nav {
+  flex: none;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lobby-nav button {
+  min-height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.lobby-nav button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* The field is the one true input on the floor, so its edge is drawn dark
+   enough to find. It takes the same focus ring as every button. */
+.lobby-search {
+  flex: 1 1 14rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 27rem;
+  height: 2.5rem;
+  margin-inline: auto;
+  padding: 0 0.5rem 0 0.875rem;
+  border: 1px solid var(--field);
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--muted);
+  transition: border-color 120ms linear, background-color 120ms linear;
+}
+
+.lobby-search:focus-within {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  background: var(--card);
+}
+
+.lobby-search > svg {
+  flex: none;
+}
+
+.lobby-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-body);
+  text-overflow: ellipsis;
+}
+
+.lobby-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.lobby-search input:focus-visible {
+  outline: none;
+}
+
+.lobby-search-clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--line);
+  color: var(--body);
+  cursor: pointer;
+}
+
+.lobby-search-clear:hover {
+  background: var(--line-strong);
+}
+
+.lobby-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+/* ---- hero -------------------------------------------------------------- */
+
+.lobby-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem 0 2rem;
+}
+
+.lobby h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 1.15rem + 4.7vw, 4.35rem);
+  font-weight: 760;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lobby-lede {
+  max-width: 34rem;
+  color: var(--body);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* The headline's evidence: what the figure beside the words counts, said once
+   in a line, and led by the mark the figure's own legend gives a commit. */
+.lobby-proof {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin-top: 0.875rem;
+  color: var(--muted);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lobby-proof .lobby-mark {
+  margin-top: 0.0625rem;
+}
+
+.lobby-proof strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lobby-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* The way down the page from the headline: the introduction's table and its
+   switch, drawn small, one dot to a row. A link, not a third button: the two
+   rides beside it stay the only pills. */
+.lobby-deeper {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  max-width: calc(100% + 1rem);
+  min-height: 2.5rem;
+  /* Room for the focus ring round it, without moving it off the words' edge. */
+  margin-inline: -0.5rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--accent-ink);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lobby-deeper-art,
+.lobby-deeper-way {
+  flex: none;
+}
+
+/* The picture is drawn afresh each time it plays, so it is never the thing
+   pressed: a press goes to the button round it, which stays. */
+.lobby-deeper-art {
+  pointer-events: none;
+}
+
+/* Seen through the cab's doors the page is a picture, and so is this. */
+.lobby-deeper .lobby-deeper-art[data-still] * {
+  animation: none;
+}
+
+/* The words stay on one line wherever one line fits; on the narrowest phones
+   they break, and the picture and the arrow keep their places beside them. */
+.lobby-deeper-words {
+  min-width: 0;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 120ms linear;
+}
+
+.lobby-deeper:is(:hover, :active) .lobby-deeper-words {
+  text-decoration-color: currentColor;
+}
+
+.lobby-deeper-way {
+  transition: transform 180ms var(--ease);
+}
+
+.lobby-deeper:is(:hover, :focus-visible) .lobby-deeper-way {
+  transform: translateY(2px);
+}
+
+.lobby-deeper-track {
+  fill: var(--card);
+  stroke: var(--line-strong);
+}
+
+.lobby-deeper-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+.lobby-deeper-thumb {
+  fill: var(--accent);
+  transform: translateX(13px);
+}
+
+.lobby-deeper-dot {
+  fill: var(--accent-ink);
+}
+
+/* Each time the picture is drawn it turns the switch once, from "then" to
+   "with a harness": the thumb crosses, and the dots a harness fills are
+   filled one after another. Then it rests as it is drawn above. */
+.lobby-deeper-thumb {
+  animation: lobby-deeper-cross 380ms var(--ease) 260ms backwards;
+}
+
+.lobby-deeper-dot[data-from] {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lobby-deeper-fill 420ms var(--ease) calc(540ms + var(--order, 0) * 90ms) backwards;
+}
+
+.lobby-deeper-dot[data-from='some'] {
+  animation-name: lobby-deeper-grow;
+}
+
+@keyframes lobby-deeper-cross {
+  from {
+    fill: var(--field);
+    transform: translateX(0);
+  }
+}
+
+@keyframes lobby-deeper-fill {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes lobby-deeper-grow {
+  from {
+    transform: scale(0.45);
+  }
+}
+
+/* Who is speaking, and where else to find him: a signature under the two
+   ways on, not a label over the headline. */
+.lobby-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: var(--text-meta);
+}
+
+.lobby-who strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lobby-who-links {
+  display: inline-flex;
+  gap: 1rem;
+}
+
+.lobby-who a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.5rem;
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 120ms linear;
+}
+
+.lobby-who a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* The wheels: one dot for every commit, drawn by scene.js. The figure has no
+   frame, and on a wide page it runs out past the column into the margin. */
+.lobby-wheels {
+  min-width: 0;
+  margin: 0;
+  margin-inline-end: max(-7.5rem, min(0px, 37.5rem - 50vw));
+}
+
+.lobby-stage {
+  /* Where scene.js draws each wheel and each cloud in a stage of this shape:
+     half its width and half its height, then its middle, as shares of the
+     stage. Measured from the figure; only the plates below use them. */
+  --wheel-0: 24.1% 21.3% at 35.5% 62.8%;
+  --wheel-1: 21.2% 18.4% at 65.1% 27.3%;
+  --wheel-2: 11.3% 10% at 75.6% 58.6%;
+  --cloud-0: 13% 11.3% at 26.5% 27.8%;
+  --cloud-1: 13.4% 12% at 61.5% 84%;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+/* A plate where each wheel will stand, and a blur where each cloud will hang,
+   until they are drawn. A browser that cannot draw them keeps these and their
+   tags instead of a hole in the page. */
+.lobby-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse var(--wheel-0), var(--accent-soft) 0 96%, transparent 100%),
+    radial-gradient(ellipse var(--wheel-1), var(--accent-soft) 0 95%, transparent 100%),
+    radial-gradient(ellipse var(--wheel-2), var(--accent-soft) 0 93%, transparent 100%),
+    radial-gradient(ellipse var(--cloud-0), var(--accent-soft) 0, transparent 100%),
+    radial-gradient(ellipse var(--cloud-1), var(--accent-soft) 0, transparent 100%);
+  transition: opacity 600ms ease-out;
+}
+
+.lobby-stage[data-ready]::before {
+  opacity: 0;
+}
+
+/* A name and a count beside each wheel. scene.js moves them. */
+.lobby-stage-tag {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: var(--shadow-tag);
+  color: var(--muted);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lobby-stage-tag strong {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* The tags fade in once scene.js has placed them. */
+.lobby-stage[data-placed] .lobby-stage-tag {
+  animation: lobby-tag-in 500ms ease-out 250ms both;
+}
+
+/* A cloud keeps its name to itself until it is pointed at: scene.js sets
+   data-shown while the pointer is over one, or for a while after a touch. */
+.lobby-stage[data-placed] .lobby-stage-tag[data-cloud] {
+  visibility: hidden;
+  opacity: 0;
+  animation: none;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease-out,
+    visibility 0s linear 160ms;
+}
+
+.lobby-stage[data-placed] .lobby-stage-tag[data-cloud][data-shown] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* Until then they wait beside their plates, and show themselves only if the
+   figure has still not arrived after a few seconds. */
+.lobby-stage:not([data-placed]) .lobby-stage-tag {
+  animation: lobby-tag-late 400ms ease-out 3s both;
+}
+
+/* A picture that never became a figure has no cloud to point at, so there
+   pointing anywhere on it, or touching it, names the two. The stage lets the
+   pointer through to the page (stage.css), so it is never hovered itself:
+   Lobby.jsx listens on the frame round it and marks that frame while it is
+   pointed at. At rest the names stay hidden. */
+.lobby-stage:not([data-placed]) .lobby-stage-tag[data-cloud] {
+  visibility: hidden;
+}
+
+.lobby-wheels-view[data-named] .lobby-stage:not([data-placed]) .lobby-stage-tag[data-cloud] {
+  visibility: visible;
+}
+
+.lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='0'] {
+  top: auto;
+  bottom: 12.9%;
+  left: 11.3%;
+}
+
+.lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='1'] {
+  top: 4.2%;
+  right: 12.6%;
+  left: auto;
+}
+
+.lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='2'] {
+  top: 70.3%;
+  right: 9.3%;
+  left: auto;
+}
+
+.lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='3'] {
+  top: 13.5%;
+  left: 17.5%;
+}
+
+.lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='4'] {
+  top: auto;
+  right: 17.8%;
+  bottom: 7.7%;
+  left: auto;
+}
+
+/* One fade under two names, so that a tag which was waiting starts it again
+   when it is placed. */
+@keyframes lobby-tag-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lobby-tag-late {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The figure's legend: one line for each kind of mark it is drawn with. */
+.lobby-stage-caption {
+  max-width: 44rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-ui);
+  line-height: 1.45;
+}
+
+.lobby-legend {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 0.375rem 1.5rem;
+}
+
+.lobby-legend li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem;
+  text-wrap: pretty;
+}
+
+/* A short line beside a long one: dot and belt on the left, loop and cloud
+   on the right. */
+.lobby-legend li:nth-child(1) {
+  grid-area: 1 / 1;
+}
+
+.lobby-legend li:nth-child(2) {
+  grid-area: 1 / 2;
+}
+
+.lobby-legend li:nth-child(3) {
+  grid-area: 2 / 2;
+}
+
+.lobby-legend li:nth-child(4) {
+  grid-area: 2 / 1;
+}
+
+.lobby-legend strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lobby-mark {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---- at a glance ------------------------------------------------------- */
+
+.lobby-glance {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 1rem;
+}
+
+.lobby-feature {
+  --barlist-label: 30%;
+  padding: 1.5rem;
+}
+
+.lobby-feature .barlist {
+  gap: 0.875rem;
+}
+
+/* The chart's title is a heading, in a chart title's size. */
+.lobby-feature .figure-title {
+  font-size: var(--text-title);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+/* Four counts, each a door to the floor that holds its evidence. */
+.lobby-figures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  overflow: hidden;
+}
+
+.lobby-figures .stat {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 1px solid var(--line);
+  transition: background-color 120ms linear;
+}
+
+.lobby-figures .stat:nth-child(odd) {
+  border-left: 0;
+}
+
+.lobby-figures .stat:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+
+.lobby-figures .stat-label {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.lobby-figures :is(.stat-value, .stat-note) {
+  grid-column: 1 / -1;
+}
+
+.lobby-figures .stat-value {
+  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+
+/* The door itself sits in the corner; its hit area is the whole count. */
+.lobby-figure-go {
+  grid-area: 1 / 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 120ms linear;
+}
+
+.lobby-figure-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- section scaffolding ----------------------------------------------- */
+
+.lobby-main > section {
+  scroll-margin-top: 5rem;
+}
+
+.lobby-read,
+.lobby-paths,
+.lobby-catalog {
+  margin-top: 4rem;
+}
+
+.lobby-catalog {
+  margin-bottom: 4.5rem;
+}
+
+.lobby-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.lobby h2 {
+  font-size: clamp(1.45rem, 1.2rem + 0.9vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.lobby-section-sub {
+  max-width: 38rem;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-body);
+}
+
+.lobby-section-head .lobby-btn {
+  flex: none;
+}
+
+/* ---- essay ------------------------------------------------------------- */
+
+.lobby-read {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.lobby-essay {
+  padding: 2.25rem 2.5rem 2.5rem;
+}
+
+.lobby-essay h2 {
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 1.15rem + 1.9vw, 2.35rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.lobby-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  font-size: var(--text-ui);
+  line-height: 1.35;
+}
+
+.lobby-byline-text {
+  display: grid;
+}
+
+.lobby-byline-text strong {
+  font-weight: 600;
+}
+
+.lobby-byline-text span {
+  color: var(--muted);
+}
+
+.lobby-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Pinned, the way a forum marks the post that stays on top: in the post's
+   own line of details, not over its title. */
+.lobby-pinned {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+  padding: 0.375rem 0.625rem;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--body);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* The introduction as a table: what a process needs, down the side; who had
+   it, across. A switch turns the side project's column back to what it was. */
+.lobby-line {
+  margin-top: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-body);
+  line-height: 1.4;
+}
+
+.lobby-line-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 0.25rem 1.25rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.lobby-line-top {
+  align-items: end;
+  padding: 0.75rem 0 0.625rem;
+  border-top: 0;
+  color: var(--muted);
+  font-size: var(--text-meta);
+  font-weight: 600;
+}
+
+.lobby-line-top > :last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+}
+
+.lobby-line [role='rowheader'] {
+  font-weight: 600;
+}
+
+/* A cell: a mark, what was had, and under that the project it describes. */
+.lobby-line [role='cell'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 0.5rem;
+  color: var(--body);
+}
+
+.lobby-line [role='cell'] > :not(.lobby-line-mark) {
+  grid-column: 2;
+}
+
+.lobby-line [role='cell'] > :only-child {
+  grid-column: 1 / -1;
+}
+
+.lobby-line [role='cell'][data-era='now'] {
+  color: var(--ink);
+  animation: lobby-cell-in 220ms ease-out both;
+}
+
+.lobby-line [role='cell'][data-era='then'] {
+  color: var(--muted);
+  animation: lobby-cell-in 220ms ease-out both;
+}
+
+@keyframes lobby-cell-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.lobby-line-mark {
+  margin-top: 0.1875rem;
+  color: var(--muted);
+}
+
+.lobby-line-mark[data-yes] {
+  color: var(--accent);
+}
+
+/* Which project that cell describes. */
+.lobby-line-where {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  white-space: nowrap;
+}
+
+.lobby-line-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.lobby-line-switch button {
+  min-height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.lobby-line-switch button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lobby-line-close {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  color: var(--body);
+  font-size: var(--text-prose);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lobby-line-close strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The same introduction as six paragraphs, for whoever wants them. */
+.lobby-full {
+  margin-top: 1.25rem;
+}
+
+.lobby-full summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+  transition: border-color 120ms linear, color 120ms linear;
+}
+
+.lobby-full summary::-webkit-details-marker {
+  display: none;
+}
+
+.lobby-full summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.lobby-full[open] summary::before {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.lobby-full summary span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.lobby-full summary:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lobby-full summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lobby-prose {
+  display: grid;
+  gap: 1.125rem;
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--body);
+  font-size: var(--text-prose);
+  line-height: 1.65;
+}
+
+.lobby-prose p {
+  text-wrap: pretty;
+}
+
+.lobby-prose p:first-child {
+  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.lobby-where {
+  position: sticky;
+  top: 5rem;
+  padding: 1.25rem 1rem;
+}
+
+.lobby-where h3 {
+  padding: 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.lobby-where-note {
+  margin-top: 0.25rem;
+  padding: 0 0.5rem;
+  color: var(--muted);
+  font-size: var(--text-meta);
+}
+
+.lobby-where ul {
+  display: grid;
+  gap: 0.125rem;
+  margin-top: 0.75rem;
+}
+
+.lobby-where li button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms linear;
+}
+
+.lobby-where li button:is(:hover, :active) {
+  background: var(--hover);
+}
+
+.lobby-where li button > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  transition: color 120ms linear;
+}
+
+.lobby-where li button:hover > svg {
+  color: var(--accent-ink);
+}
+
+.lobby-where-text {
+  display: grid;
+  min-width: 0;
+  font-size: var(--text-body);
+  line-height: 1.3;
+}
+
+.lobby-where-text strong {
+  font-weight: 600;
+}
+
+.lobby-where-text span {
+  color: var(--muted);
+  font-size: var(--text-meta);
+}
+
+.lobby-where-foot {
+  margin-top: 0.75rem;
+  padding: 0.875rem 0.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-meta);
+}
+
+/* ---- pick a path: the lobby's directory board -------------------------- */
+
+.lobby-directory {
+  overflow: hidden;
+}
+
+.lobby-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(9rem, 13.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+  transition: background-color 120ms linear;
+}
+
+.lobby-path:first-child {
+  border-top: 0;
+}
+
+.lobby-path-key {
+  display: grid;
+}
+
+.lobby-path h3 {
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lobby-path-text {
+  color: var(--body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.lobby-path-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* A path with one way in: the whole row is that way in. */
+.lobby-path-go {
+  min-height: 2.5rem;
+  font-size: var(--text-ui);
+  white-space: nowrap;
+}
+
+.lobby-path-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The path with several: they sit under its words, three to a row. */
+.lobby-path[data-many] .lobby-path-actions {
+  grid-column: 3 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  margin-top: 0.75rem;
+}
+
+/* ---- catalog ----------------------------------------------------------- */
+
+.lobby-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.lobby-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lobby-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem 0 0.875rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--body);
+  font-size: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms linear, border-color 120ms linear, color 120ms linear;
+}
+
+.lobby-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.lobby-chip-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--muted);
+  font-size: var(--text-micro);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.lobby-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.lobby-chip[aria-pressed='true'] .lobby-chip-count {
+  background: var(--accent-ink);
+  color: var(--on-accent);
+}
+
+/* A filter the search has emptied. */
+.lobby-chip:disabled {
+  border-style: dashed;
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
+.lobby-chip:disabled .lobby-chip-count {
+  background: none;
+}
+
+.lobby-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem 0.375rem;
+  color: var(--muted);
+  font-size: var(--text-ui);
+  white-space: nowrap;
+}
+
+.lobby-count q {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lobby-count .lobby-link {
+  min-height: 1.75rem;
+  margin-left: 0.5rem;
+}
+
+.lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* With nothing filtered, the first two floors lead the catalog at twice the
+   width, and the rest fill the rows under them. */
+.lobby-grid[data-lead] > :nth-child(-n + 2) {
+  grid-column: span 2;
+}
+
+/* The list item holds still under the pointer; the card inside it lifts. */
+.lobby-item {
+  display: flex;
+  min-width: 0;
+}
+
+.lobby-entry {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  transition: border-color 160ms linear, box-shadow 160ms linear, transform 160ms var(--ease);
+}
+
+.lobby-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 96;
+  border-bottom: 1px solid var(--line);
+}
+
+/* A real screenshot in the thumbnail's place, cropped to the same strip. */
+.lobby-shot {
+  object-fit: cover;
+  object-position: top;
+}
+
+/* A project's own icon, beside its name. */
+.lobby-icon {
+  flex: none;
+  display: inline-block;
+  border-radius: 22%;
+}
+
+.lobby-entry-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.lobby-entry-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lobby-genre {
+  margin-left: auto;
+  padding: 0.3125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--body);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lobby-entry h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lobby-entry-blurb {
+  margin-top: 0.25rem;
+  color: var(--body);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}
+
+.lobby-entry-fact {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+
+.lobby-entry-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.lobby-entry-inside {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  line-height: 1.4;
+}
+
+.lobby-entry-inside span {
+  display: block;
+  color: var(--body);
+  font-size: var(--text-micro);
+  font-weight: 600;
+}
+
+/* The Ride button is the card's one control, and the card is its hit area. */
+.lobby-btn-ride::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.lobby-empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+  color: var(--muted);
+  font-size: var(--text-body);
+  text-align: center;
+}
+
+.lobby-empty-title {
+  color: var(--ink);
+  font-size: var(--text-prose);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lobby-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* ---- a pointer that can hover ------------------------------------------ */
+
+@media (hover: hover) {
+  .lobby-figures .stat:hover,
+  .lobby-path:not([data-many]):hover {
+    background: var(--hover);
+  }
+
+  .lobby-figures .stat:hover .lobby-figure-go {
+    color: var(--accent-ink);
+  }
+
+  .lobby-path:hover .lobby-path-go {
+    text-decoration-color: currentColor;
+  }
+
+  .lobby-item:hover .lobby-entry {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-lifted);
+    transform: translateY(-2px);
+  }
+
+  .lobby-btn-ride:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Where a control's hit area is a whole count, row or card, so is its focus
+   ring. A browser without :has() keeps the ring on the control itself. */
+@supports selector(:has(a)) {
+  .lobby .lobby-figure-go:focus-visible,
+  .lobby .lobby-path-go:focus-visible,
+  .lobby .lobby-btn-ride:focus-visible {
+    outline: none;
+  }
+
+  .lobby-figures .stat:has(.lobby-figure-go:focus-visible),
+  .lobby-path:has(.lobby-path-go:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .lobby-entry:has(.lobby-btn-ride:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ---- a finger ---------------------------------------------------------- */
+
+@media (pointer: coarse) {
+  .lobby-btn,
+  .lobby-chip,
+  .lobby-deeper,
+  .lobby-who a,
+  .lobby-count .lobby-link,
+  .lobby-full summary {
+    min-height: 2.75rem;
+  }
+
+  .lobby-line-switch button {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+  }
+
+  .lobby-search {
+    height: 2.75rem;
+  }
+
+  /* Below 16px a phone zooms the page when the field takes focus. */
+  .lobby-search input {
+    font-size: 1rem;
+  }
+
+  .lobby-search-clear {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .lobby-who a {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* ---- narrower screens -------------------------------------------------- */
+
+@media (max-width: 68rem) {
+  .lobby-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lobby-grid[data-lead] > :nth-child(-n + 2) {
+    grid-column: auto;
+  }
+
+  .lobby-hero {
+    gap: 1.75rem;
+  }
+
+  .lobby-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 60rem) {
+  /* A narrow window is half a wide screen as often as it is a small one, and
+     the small print is read at the same distance either way. The two smallest
+     sizes each go up one step of the scale; faces, weights and spacing stay. */
+  .lobby {
+    --text-micro: 0.8125rem;
+    --text-meta: 0.875rem;
+  }
+
+  /* The names and counts on the figure, and the legend under it. */
+  .lobby-stage-tag {
+    font-size: var(--text-ui);
+  }
+
+  .lobby-stage-caption {
+    font-size: var(--text-body);
+  }
+
+  /* The charts' own small print, which is set by the building, not this floor. */
+  .lobby :is(.barlist-label small, .stat-label, .stat-note, .figure-note, .figure-switch button) {
+    font-size: var(--text-micro);
+  }
+
+  .lobby :is(.barlist-row, .figure-lede, .datatable) {
+    font-size: var(--text-meta);
+  }
+
+  .lobby .datatable th {
+    font-size: 0.78125rem;
+  }
+
+  .lobby [data-tip]:hover::after {
+    font-size: var(--text-micro);
+  }
+
+  .lobby-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1.5rem 0 1.5rem;
+  }
+
+  /* One column: the words are drawn a little closer together, so that the
+     whole figure under them is still in the first screen of a tall window. */
+  .lobby h1 {
+    margin-bottom: 1rem;
+  }
+
+  .lobby-hero-actions {
+    margin-top: 1.5rem;
+  }
+
+  .lobby-who {
+    margin-top: 0.75rem;
+  }
+
+  /* One column: the figure and its caption are centred under the words. */
+  .lobby-wheels {
+    width: min(100%, 43rem);
+    margin-inline: auto;
+  }
+
+  .lobby-stage-caption {
+    max-width: none;
+  }
+
+  .lobby-glance,
+  .lobby-read {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby-where {
+    position: static;
+  }
+
+  .lobby-where ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lobby-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lobby-count {
+    justify-content: flex-start;
+  }
+
+  /* The directory: who and why stacked, the way in beside them. */
+  .lobby-path {
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    row-gap: 0.25rem;
+  }
+
+  .lobby-path-key {
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+
+  .lobby-path h3,
+  .lobby-path-text {
+    grid-column: 2;
+  }
+
+  .lobby-path:not([data-many]) .lobby-path-actions {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+
+  .lobby-path[data-many] .lobby-path-actions {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .lobby-wrap {
+    width: min(72rem, 100% - 2rem);
+  }
+
+  /* One row: the mark, the field and the way to write. The name is in the
+     hero, under the headline's two buttons. */
+  .lobby-bar-inner {
+    gap: 0.625rem;
+    min-height: 3.5rem;
+  }
+
+  .lobby-brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lobby-search {
+    flex: 1 1 0;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  .lobby-search kbd {
+    display: none;
+  }
+
+  .lobby-actions .lobby-btn {
+    padding: 0 0.875rem;
+  }
+
+  .lobby-main > section {
+    scroll-margin-top: 4.5rem;
+  }
+
+  .lobby-hero-actions .lobby-btn {
+    flex: 1 1 100%;
+  }
+
+  /* On a phone the wheels come straight after the headline, so that they are
+     what shows through the cab's doors. Then the words and the ways on, which
+     all fit the first screen, and the figure's legend after them. In the
+     page's own order the words still come first, and the legend is still the
+     figure's caption. */
+  .lobby-hero {
+    gap: 0;
+    padding-top: 1.75rem;
+  }
+
+  .lobby-hero-text,
+  .lobby-wheels {
+    display: contents;
+  }
+
+  .lobby-hero h1 {
+    margin-bottom: 0.25rem;
+  }
+
+  .lobby-wheels-view {
+    order: 1;
+    margin-inline: -1rem;
+    margin-bottom: 1rem;
+  }
+
+  .lobby-lede,
+  .lobby-proof,
+  .lobby-hero-actions,
+  .lobby-who {
+    order: 2;
+  }
+
+  .lobby-stage-caption {
+    order: 3;
+    margin-top: 1.75rem;
+  }
+
+  /* A little more air over the evidence than a wide page gives it: through
+     the cab's doors on a phone the view then ends on the sentence above it,
+     not part way into this one. */
+  .lobby-proof {
+    margin-top: 1.25rem;
+  }
+
+  /* The way down the page comes before the two rides, which fill the row
+     each: it is one line, and it belongs straight after the words. Where a
+     browser can, the keyboard takes the three in the order they are drawn. */
+  .lobby-hero-actions {
+    margin-top: 1rem;
+    reading-flow: flex-visual;
+  }
+
+  .lobby-deeper {
+    order: -1;
+    margin-right: auto;
+  }
+
+  .lobby-stage {
+    --wheel-0: 24.8% 20.4% at 35.2% 63.5%;
+    --wheel-1: 21.8% 17.6% at 65.6% 29.5%;
+    --wheel-2: 11.6% 9.5% at 76.4% 59.6%;
+    --cloud-0: 13.3% 10.8% at 25.9% 30%;
+    --cloud-1: 13.7% 11.4% at 61.9% 83.9%;
+    aspect-ratio: 7 / 6;
+  }
+
+  /* A phone's figure is half as wide, so its tags go up one step, not two. */
+  .lobby-stage-tag {
+    gap: 0.25rem;
+    padding: 0.25rem 0.375rem;
+    border-radius: 6px;
+    font-size: var(--text-micro);
+  }
+
+  .lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='0'] {
+    bottom: 10.6%;
+    left: 4.5%;
+  }
+
+  .lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='1'] {
+    top: 4.8%;
+    right: 4.9%;
+  }
+
+  .lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='2'] {
+    top: 70.8%;
+    right: 2.3%;
+  }
+
+  .lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='3'] {
+    top: 14.2%;
+    left: 12.2%;
+  }
+
+  .lobby-stage:not([data-placed]) .lobby-stage-tag[data-wheel='4'] {
+    right: 10.5%;
+    bottom: 5.7%;
+  }
+
+  .lobby-legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby-legend li:nth-child(n) {
+    grid-area: auto;
+  }
+
+  .lobby-feature {
+    --barlist-label: 34%;
+    padding: 1.25rem 1rem;
+  }
+
+  /* A phone's chart has a narrow column for its names: the date under each
+     goes up to the smallest size the floor sets, and still fits on its line. */
+  .lobby .barlist-label small {
+    font-size: 0.75rem;
+  }
+
+  .lobby-figures .stat {
+    padding: 1rem;
+  }
+
+  .lobby-essay {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .lobby-line-row {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .lobby-line-row > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* The corner header says nothing a phone needs to see. */
+  .lobby-line-top > :first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .lobby-line-close,
+  .lobby-prose {
+    font-size: var(--text-title);
+  }
+
+  .lobby-prose p:first-child {
+    font-size: var(--text-prose);
+  }
+
+  .lobby-read,
+  .lobby-paths,
+  .lobby-catalog {
+    margin-top: 3rem;
+  }
+
+  .lobby-catalog {
+    margin-bottom: 3.5rem;
+  }
+
+  .lobby-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lobby-where ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The directory on a phone: the way in goes under the words. */
+  .lobby-path {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    padding: 1rem;
+    column-gap: 0.75rem;
+  }
+
+  .lobby-path:not([data-many]) .lobby-path-actions {
+    grid-area: auto / 2;
+  }
+
+  /* Two to a row where two fit; a longer one takes a row to itself. */
+  .lobby-path[data-many] .lobby-path-actions {
+    display: flex;
+  }
+
+  .lobby-path[data-many] .lobby-path-actions .lobby-btn {
+    flex: 1 1 calc(50% - 0.25rem);
+    padding: 0 0.625rem;
+  }
+}
+
+/* Wider than a phone and still under the one-column page's first step, which
+   is where half of a laptop's screen falls: the figure is wide enough again
+   for its tags to take both steps. */
+@media (min-width: 30rem) and (max-width: 40rem) {
+  .lobby-stage-tag {
+    font-size: var(--text-ui);
+  }
+}
+
+@media (max-width: 34rem) {
+  .lobby-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A long word in a count's label breaks before it runs under the key. */
+  .lobby-figures .stat-label {
+    overflow-wrap: anywhere;
+  }
+
+  /* One card to a row: the way in moves up beside the floor's key, and the
+     list of what is inside gives way, so ten cards are not ten screens. */
+  .lobby-entry-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.75rem;
+  }
+
+  .lobby-entry-body > :not(.lobby-entry-meta, .lobby-entry-foot) {
+    grid-column: 1 / -1;
+  }
+
+  .lobby-entry-meta {
+    grid-area: 1 / 1;
+  }
+
+  .lobby-entry-foot {
+    display: contents;
+  }
+
+  .lobby-entry-inside {
+    display: none;
+  }
+
+  .lobby-btn-ride {
+    grid-area: 1 / 2;
+  }
+
+  .lobby-genre {
+    margin-left: 0;
+  }
+}
+
+/* Reduced motion keeps every change of colour, which says what a control is
+   doing, and gives up the movement: the card's lift and the fades. */
+@media (prefers-reduced-motion: reduce) {
+  .lobby-entry {
+    transition: border-color 160ms linear, box-shadow 160ms linear;
+  }
+
+  .lobby-item:hover .lobby-entry {
+    transform: none;
+  }
+
+  /* The cue under the headline holds still, drawn as the table stands: the
+     switch turned, the dots a harness fills filled. Its arrow stays put. */
+  .lobby-deeper-thumb,
+  .lobby-deeper-dot[data-from] {
+    animation: none;
+  }
+
+  .lobby-deeper-words,
+  .lobby-deeper-way {
+    transition: none;
+  }
+
+  .lobby-deeper:is(:hover, :focus-visible) .lobby-deeper-way {
+    transform: none;
+  }
+
+  .lobby-stage::before {
+    transition: none;
+  }
+
+  .lobby-stage[data-placed] .lobby-stage-tag {
+    animation-duration: 1ms;
+    animation-delay: 0s;
+  }
+
+  .lobby-line [role='cell'] {
+    animation: none;
+  }
+
+  .lobby-stage:not([data-placed]) .lobby-stage-tag {
+    animation-duration: 1ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .lobby-chip[aria-pressed='true'] {
+    outline: 2px solid;
+  }
+
+  /* The wheels are drawn in this floor's own blues, so they keep its paper. */
+  .lobby-stage {
+    forced-color-adjust: none;
+    background: var(--page);
+  }
+}
+
+/* The stage does not print, so neither does the caption that explains it. The
+   bar chart below says the same thing on paper. */
+@media print {
+  .lobby-wheels {
+    display: none;
+  }
+}
+
+/* The narrowest phones: the four counts in one column. */
+@media (max-width: 22.5rem) {
+  .lobby-figures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby-figures .stat:nth-child(n) {
+    border-left: 0;
+  }
+
+  .lobby-figures .stat:nth-child(n + 2) {
+    border-top: 1px solid var(--line);
+  }
+}

@@ -1,426 +1,79 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
+/* Base styles shared by the cab and every floor. Each floor brings its own
+   stylesheet (and its own typeface) in its own lazily loaded chunk. */
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-  scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
-.computers-canvas-wrapper {
-  all: unset; /* Resets all inherited CSS properties */
-  display: block; /* Restore block display */
-  position: relative; /* Normal positioning so it participates in document flow */
-  width: 100%; /* Ensure it spans the available width */
-  margin-top: 2rem; /* Add spacing below the hero text */
+html,
+body,
+#root {
+  height: 100%;
 }
 
-.hash-span {
-  margin-top: -100px;
-  padding-bottom: 100px;
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Nothing here scrolls the document itself, so a downward swipe in the cab
+   would otherwise reach the browser and pull the page to refresh. Only the
+   vertical axis: a sideways swipe still goes back and forward. */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #35271f;
+  color: #1b1f24;
+  font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
   display: block;
+  max-width: 100%;
 }
 
-.black-gradient {
-  background: #000000; /* fallback for old browsers */
-  background: -webkit-linear-gradient(
-    to right,
-    #434343,
-    #000000
-  ); /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(
-    to right,
-    #434343,
-    #000000
-  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+[hidden] {
+  display: none !important;
 }
 
-.violet-gradient {
-  background: #804dee;
-  background: linear-gradient(-90deg, #804dee 0%, rgba(60, 51, 80, 0) 100%);
-  background: -webkit-linear-gradient(
-    -90deg,
-    #804dee 0%,
-    rgba(60, 51, 80, 0) 100%
-  );
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-.green-pink-gradient {
-  background: "#00cea8";
-  background: linear-gradient(90.13deg, #00cea8 1.9%, #bf61ff 97.5%);
-  background: -webkit-linear-gradient(-90.13deg, #00cea8 1.9%, #bf61ff 97.5%);
-}
-
-.orange-text-gradient {
-  background: #f12711; /* fallback for old browsers */
-  background: -webkit-linear-gradient(
-    to top,
-    #f12711,
-    #f5af19
-  ); /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(
-    to top,
-    #f12711,
-    #f5af19
-  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.green-text-gradient {
-  background: #11998e; /* fallback for old browsers */
-  background: -webkit-linear-gradient(
-    to top,
-    #11998e,
-    #38ef7d
-  ); /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(
-    to top,
-    #11998e,
-    #38ef7d
-  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.blue-text-gradient {
-  /* background: -webkit-linear-gradient(#eee, #333); */
-  background: #56ccf2; /* fallback for old browsers */
-  background: -webkit-linear-gradient(
-    to top,
-    #2f80ed,
-    #56ccf2
-  ); /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(
-    to top,
-    #2f80ed,
-    #56ccf2
-  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.pink-text-gradient {
-  background: #ec008c; /* fallback for old browsers */
-  background: -webkit-linear-gradient(
-    to top,
-    #ec008c,
-    #fc6767
-  ); /* Chrome 10-25, Safari 5.1-6 */
-  background: linear-gradient(
-    to top,
-    #ec008c,
-    #fc6767
-  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── CI / DevOps ───── */
-.jenkins-text-gradient {
-  background: #d24939;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #8b1c13, #d24939);
-  background:         linear-gradient(to top, #8b1c13, #d24939);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.terraform-text-gradient {
-  background: #9a6bff;
-  background: -webkit-linear-gradient(to top, #3f00ff, #9a6bff);
-  background:         linear-gradient(to top, #3f00ff, #9a6bff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.ansible-text-gradient {
-  background: #ffffff;
-  background: -webkit-linear-gradient(to top, #5e5e5e, #ffffff);
-  background:         linear-gradient(to top, #5e5e5e, #ffffff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.github-actions-text-gradient {
-  background: #5ddcff;
-  background: -webkit-linear-gradient(to top, #1f6feb, #5ddcff);
-  background:         linear-gradient(to top, #1f6feb, #5ddcff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── IaC / Scripting ───── */
-.jinja-text-gradient {
-  background: #ffc960;
-  background: -webkit-linear-gradient(to top, #ff7b00, #ffc960);
-  background:         linear-gradient(to top, #ff7b00, #ffc960);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.shell-text-gradient {
-  background: #4ade80;
-  background: -webkit-linear-gradient(to top, #059669, #4ade80);
-  background:         linear-gradient(to top, #059669, #4ade80);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── Cloud Vendors ───── */
-.aws-text-gradient {
-  background: #f90;
-  background: -webkit-linear-gradient(to top, #ff9900, #ffc466);
-  background:         linear-gradient(to top, #ff9900, #ffc466);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.azure-text-gradient {
-  background: #3aa0ff;
-  background: -webkit-linear-gradient(to top, #0078d4, #3aa0ff);
-  background:         linear-gradient(to top, #0078d4, #3aa0ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gcp-text-gradient {
-  background: #34a853; /* fallback */
-  background: -webkit-linear-gradient(
-    45deg,
-    #34a853 0%,   /* green */
-    #ea4335 35%,  /* red   */
-    #fbbc05 70%,  /* yellow*/
-    #ffffff 100%  /* white */
-  );
-  background:         linear-gradient(
-    45deg,
-    #34a853 0%,
-    #ea4335 35%,
-    #fbbc05 70%,
-    #ffffff 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.google-app-engine-text-gradient {
-  background: #34A853; /* fallback */
-  background: -webkit-linear-gradient(
-    45deg,
-    #34A853 0%,   /* green */
-    #EA4335 35%,  /* red   */
-    #FBBC05 70%,  /* yellow */
-    #4285F4 100%  /* blue  */
-  );
-  background:         linear-gradient(
-    45deg,
-    #34A853 0%,
-    #EA4335 35%,
-    #FBBC05 70%,
-    #4285F4 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── Web / CSS Frameworks ───── */
-.nextjs-text-gradient {
-  /* dark-to-light gradient inside the glyphs */
-  background: #b4b4b4;
-  background: -webkit-linear-gradient(to top, #000 5%, #8b8b8b 95%);
-  background:         linear-gradient(to top, #000 5%, #8b8b8b 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  /* thin light border for contrast on dark bg */
-  -webkit-text-stroke: 1px #d1d5db;     /* Tailwind slate-300ish */
-}
-
-.tailwind-text-gradient {
-  background: #67e8f9;
-  background: -webkit-linear-gradient(to top, #0ea5e9, #67e8f9);
-  background:         linear-gradient(to top, #0ea5e9, #67e8f9);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.fast-api-text-gradient {
-  background: #67E8F9;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #009688, #67E8F9);
-  background:         linear-gradient(to top, #009688, #67E8F9);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-  
-.flask-text-gradient {
-  background: #8A2BE2;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #4B0082, #8A2BE2);
-  background:         linear-gradient(to top, #4B0082, #8A2BE2);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── Networking ───── */
-.dns-text-gradient {
-  background: #7dd3fc;
-  background: -webkit-linear-gradient(to top, #2563eb, #7dd3fc);
-  background:         linear-gradient(to top, #2563eb, #7dd3fc);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.cloudflare-text-gradient {
-  background: #F38020;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #000000, #F38020);
-  background:         linear-gradient(to top, #000000, #F38020);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── Languages ───── */
-
-.python-text-gradient {
-  background: #FFD343;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #306998, #FFD343);
-  background:         linear-gradient(to top, #306998, #FFD343);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── Databases ───── */
-.postgres-text-gradient {
-  background: #336791;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #2B3E50, #336791);
-  background:         linear-gradient(to top, #2B3E50, #336791);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* ───── Containerization ───── */
-.docker-text-gradient {
-  background: #0DB7ED;                        /* fallback */
-  background: -webkit-linear-gradient(to top, #2496ED, #0DB7ED);
-  background:         linear-gradient(to top, #2496ED, #0DB7ED);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* canvas- styles */
-.canvas-loader {
-  font-size: 10px;
-  width: 1em;
-  height: 1em;
-  border-radius: 50%;
-  position: relative;
-  text-indent: -9999em;
-  animation: mulShdSpin 1.1s infinite ease;
-  transform: translateZ(0);
-}
-
-
-
-@keyframes mulShdSpin {
-  0%,
-  100% {
-    box-shadow: 0em -2.6em 0em 0em #ffffff,
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2),
-      2.5em 0em 0 0em rgba(255, 255, 255, 0.2),
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.2),
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.2),
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.5),
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.7);
-  }
-  12.5% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.7),
-      1.8em -1.8em 0 0em #ffffff, 2.5em 0em 0 0em rgba(255, 255, 255, 0.2),
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.2),
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.2),
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.5);
-  }
-  25% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.5),
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.7), 2.5em 0em 0 0em #ffffff,
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.2),
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.2),
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2);
-  }
-  37.5% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.2),
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.5),
-      2.5em 0em 0 0em rgba(255, 255, 255, 0.7), 1.75em 1.75em 0 0em #ffffff,
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.2),
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2);
-  }
-  50% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.2),
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2),
-      2.5em 0em 0 0em rgba(255, 255, 255, 0.5),
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.7), 0em 2.5em 0 0em #ffffff,
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.2),
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2);
-  }
-  62.5% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.2),
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2),
-      2.5em 0em 0 0em rgba(255, 255, 255, 0.2),
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.5),
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.7), -1.8em 1.8em 0 0em #ffffff,
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2);
-  }
-  75% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.2),
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2),
-      2.5em 0em 0 0em rgba(255, 255, 255, 0.2),
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.2),
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.5),
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.7), -2.6em 0em 0 0em #ffffff,
-      -1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2);
-  }
-  87.5% {
-    box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.2),
-      1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2),
-      2.5em 0em 0 0em rgba(255, 255, 255, 0.2),
-      1.75em 1.75em 0 0em rgba(255, 255, 255, 0.2),
-      0em 2.5em 0 0em rgba(255, 255, 255, 0.2),
-      -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.5),
-      -2.6em 0em 0 0em rgba(255, 255, 255, 0.7), -1.8em -1.8em 0 0em #ffffff;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
 }

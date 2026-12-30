@@ -1,0 +1,400 @@
+/* Track Record: the two sites and the page that chooses between them.
+ *
+ * The switch in the bar is on both sites, always in the same place. The first
+ * page is the record's title and two doors. Each door shows the same answer
+ * the way its site would: set as a page on one side, returned as a grid on the
+ * other.
+ */
+
+/* ---- the switch ---------------------------------------------------------- */
+
+.rec-switch {
+  flex: none;
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 8px;
+  background: var(--rec-panel);
+}
+
+.rec-switch button {
+  min-height: 1.9rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--rec-ink-2);
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+
+.rec-switch button:hover {
+  color: var(--rec-ink);
+}
+
+.rec-switch button[aria-current] {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--rec-line-2), 0 1px 2px rgb(22 26 31 / 0.1);
+  color: var(--rec-ink);
+  font-weight: 600;
+}
+
+@media (pointer: coarse) {
+  .rec-switch button {
+    min-width: 4.25rem;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+  }
+}
+
+/* ---- the first page ------------------------------------------------------ */
+
+/* Seen from the cab, the doorway shows more of a page than a window does: on
+   a wide screen about as much again. The first page is at least that tall, so
+   the doors open on the two doors of this floor and not on its footer. */
+.rec-arrive {
+  align-content: start;
+  gap: clamp(1.75rem, 3.4vw, 2.75rem);
+  min-height: min(96vw, 86rem);
+}
+
+/* It is the floor's cover: the title is set larger than on the pages behind
+   it, and so is the record itself, dot for row. */
+.rec .rec-arrive h1 {
+  font-size: clamp(2.1rem, 1.3rem + 3.6vw, 4.25rem);
+  letter-spacing: -0.034em;
+  line-height: 1;
+}
+
+.rec-arrive .rec-lede {
+  max-width: 37rem;
+  margin-top: clamp(0.65rem, 1.2vw, 1rem);
+  font-size: clamp(1rem, 0.93rem + 0.4vw, 1.2rem);
+}
+
+@media (min-width: 62rem) {
+  .rec-arrive .rec-head {
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .rec-arrive .rec-map {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    width: auto;
+    min-width: 0;
+  }
+
+  .rec-arrive .rec-map-stage {
+    --rec-map-scale: 1.6;
+    --rec-map-type: 0.84rem;
+    width: 28rem;
+    height: 8rem;
+  }
+
+  .rec-arrive .rec-map-note {
+    flex: none;
+    max-width: 28rem;
+  }
+
+  .rec-arrive .rec-facts {
+    align-self: start;
+  }
+}
+
+@media (min-width: 78rem) {
+  .rec-arrive .rec-map-stage {
+    --rec-map-scale: 2;
+    --rec-map-type: 0.95rem;
+    width: 35rem;
+    height: 10rem;
+  }
+
+  .rec-arrive .rec-map-note {
+    max-width: 35rem;
+  }
+}
+
+.rec-choose {
+  display: grid;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.rec-choose-head p {
+  max-width: 62ch;
+  margin-top: 0.3rem;
+  color: var(--rec-muted);
+  font-size: 0.95rem;
+}
+
+/* Two rows, shared by both doors: what each says, then what each shows. So
+   the line between the two parts runs straight across both. */
+.rec-doors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 0.75rem;
+}
+
+.rec-door {
+  position: relative;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(22 26 31 / 0.05), 0 14px 34px -20px rgb(22 26 31 / 0.28);
+  transition: border-color 140ms linear, box-shadow 140ms linear;
+}
+
+.rec-door:hover {
+  border-color: var(--rec-accent);
+  box-shadow: 0 1px 2px rgb(22 26 31 / 0.05), 0 18px 40px -20px rgb(26 93 194 / 0.45);
+}
+
+/* The whole door is the target, so the ring goes round all of it as well as
+   round its button. */
+.rec-door:has(.rec-door-go:focus-visible) {
+  outline: 2px solid var(--rec-accent);
+  outline-offset: 2px;
+}
+
+.rec-door-say {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.3rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem) clamp(1rem, 2.4vw, 1.6rem) clamp(1rem, 2.2vw, 1.4rem);
+}
+
+.rec .rec-door-say h3 {
+  font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+}
+
+.rec-door-for {
+  color: var(--rec-ink-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.rec-door-say p:not(.rec-door-for) {
+  max-width: 46ch;
+  margin-top: 0.2rem;
+  color: var(--rec-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.rec-door-go {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  padding: 0 0.9rem 0 1.05rem;
+  font-size: 0.95rem;
+}
+
+.rec-door-go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.rec-door-go svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 160ms var(--rec-ease);
+}
+
+.rec-door:hover .rec-door-go svg {
+  transform: translateX(3px);
+}
+
+/* What the site behind the door makes of one answer. It is a picture of the
+   site, not a part of the page to use: the door itself is the control. */
+.rec-door-view {
+  min-width: 0;
+  padding: 1rem clamp(1rem, 2.4vw, 1.6rem) 1.4rem;
+  border-top: 1px solid var(--rec-line);
+}
+
+.rec-door[data-site='console'] .rec-door-view {
+  background: var(--rec-panel);
+}
+
+.rec-door-cap {
+  margin-bottom: 0.9rem;
+  color: var(--rec-muted);
+  font-size: var(--rec-small);
+  line-height: 1.4;
+}
+
+.rec-door-cap span {
+  color: var(--rec-ink);
+  font-weight: 600;
+}
+
+/* The story's side is the figures alone, set large: no headings between
+   them, so its eight lines stand level with the console's eight rows. */
+.rec-door-view .rec-plate-org {
+  display: none;
+}
+
+.rec-door-view .rec-ledger {
+  row-gap: 0;
+}
+
+.rec-door-view .rec-ledger-value {
+  font-size: clamp(1.5rem, 0.8rem + 4.2cqi, 2.5rem);
+}
+
+.rec-door-view .rec-ledger-before {
+  font-size: clamp(1.2rem, 0.7rem + 3cqi, 1.85rem);
+}
+
+/* A console with nothing to press: its query, its count and its grid. */
+.rec-peek {
+  box-shadow: none;
+}
+
+.rec-peek .rec-editor-paint {
+  padding-right: 0.8rem;
+}
+
+.rec-peek .rec-grid {
+  max-height: none;
+  overflow: hidden;
+}
+
+.rec-peek .rec-tools {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+/* Its long cells are held to a line: here the grid is a picture of itself. */
+.rec-peek .rec-long-text {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.rec-peek .rec-long-more {
+  display: none;
+}
+
+@media (min-width: 44rem) {
+  .rec-doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+}
+
+/* On a narrow screen the two doors come first, one under the other and both
+   on the first screen, and what is behind them follows. */
+@media (max-width: 43.99rem) {
+  .rec-doors {
+    grid-template-rows: none;
+    gap: 0.6rem;
+  }
+
+  .rec-door {
+    display: contents;
+  }
+
+  .rec-door-say {
+    position: relative;
+    order: 1;
+    border: 1px solid var(--rec-line-2);
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(22 26 31 / 0.05), 0 10px 24px -18px rgb(22 26 31 / 0.3);
+  }
+
+  .rec-door-say:has(.rec-door-go:focus-visible) {
+    outline: 2px solid var(--rec-accent);
+    outline-offset: 2px;
+  }
+
+  .rec-door-go {
+    margin-top: 0.6rem;
+  }
+
+  .rec-door-view {
+    order: 2;
+    margin-top: 0.4rem;
+    padding: 0.9rem 0 0.2rem;
+    border-top: 1px solid var(--rec-line);
+  }
+
+  .rec-door[data-site='console'] .rec-door-view {
+    background: none;
+  }
+}
+
+/* The phone's first screen is the title and the two doors, and nothing that
+   can wait: the count of tables and rows is in the sentences round them, and
+   what each door leads to is shown under the pair. */
+@media (max-width: 39.99rem) {
+  .rec-arrive {
+    gap: 1.5rem;
+  }
+
+  .rec-arrive .rec-facts,
+  .rec-choose-head p,
+  .rec-door-say p:not(.rec-door-for) {
+    display: none;
+  }
+
+  .rec-choose {
+    gap: 0.75rem;
+  }
+
+  .rec-door-say {
+    padding: 0.9rem 1rem 1rem;
+  }
+}
+
+/* ---- what is in the record ----------------------------------------------- */
+
+/* Under the doors: the five tables, which is to say what SHOW TABLES returns,
+   set as a plate like any other answer. */
+.rec-holds {
+  display: grid;
+  gap: 1rem 3rem;
+  padding-top: clamp(1.5rem, 3.4vw, 2.5rem);
+  border-top: 1px solid var(--rec-line-2);
+}
+
+.rec-holds-say p {
+  max-width: 46ch;
+  margin-top: 0.4rem;
+  color: var(--rec-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.rec-holds-say code {
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: 0.86em;
+}
+
+@media (min-width: 62rem) {
+  .rec-holds {
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .rec-arrive {
+    min-height: 0;
+  }
+}

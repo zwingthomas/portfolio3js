@@ -38,3 +38,11 @@ backend/__pycache__/
 backend/.env
 backend/venv/
 backend/.venv/
+# Private résumé copies (npm run resumes -- --private): they carry a phone number and an address.
+private-resumes/
+
+# Copies of the published metrics for the dev server (npm run metrics); the real ones are written into dist/ by every build.
+public/metrics.json
+public/metrics.prom
+public/metrics.txt
+public/feed.xml

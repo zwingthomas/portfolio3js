@@ -1,0 +1,936 @@
+/* How an API works: the walkthrough.
+   A training copy of the floor's own console: the same panes, chips, fields
+   and buttons, under a drawing of the route a message takes. Every colour and
+   size is one of the floor's (contact.css); nothing here is a new role. */
+
+.api-lesson {
+  /* How long the light takes to cross one stretch of the route, and how long
+     an answer takes to come back. Lesson.jsx waits the same times. */
+  --hop: 620ms;
+  --back: 760ms;
+  --dot: 0.75rem;
+}
+
+.contact .api-lesson h2:focus {
+  outline: none;
+}
+
+.contact .api-lesson h2:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--r-chip);
+}
+
+/* So that ring fits the words and not the column. */
+.api-lesson h2 {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.api-lesson-frame {
+  min-width: 0;
+  margin-top: var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pane);
+  background: var(--raised);
+  scroll-margin-top: calc(var(--chrome) + var(--s5));
+}
+
+/* ---- the steps, and what kind of thing this step is ---------------------- */
+
+.api-lesson-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s2) var(--s4) var(--s2) var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.api-lesson-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.api-lesson-tabs [role='tab'] {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.5rem;
+  padding: var(--s1) var(--s3) var(--s1) var(--s2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--body);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.api-lesson-tabs [role='tab']:hover {
+  background: var(--here);
+  color: var(--ink);
+}
+
+.api-lesson-tabs [role='tab'][aria-selected='true'] {
+  border-color: var(--accent-line);
+  background: var(--here);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The step's number, in the ring the floors table puts a floor's key in. */
+.api-lesson-no {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--body);
+  font: 600 var(--text-label) / 1 var(--mono);
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.api-lesson-tabs [aria-selected='true'] .api-lesson-no {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.api-lesson-tabs [data-done]:not([aria-selected='true']) .api-lesson-no {
+  border-color: var(--post-line);
+  background: var(--post-wash);
+  color: var(--post-strong);
+}
+
+.api-lesson-mode {
+  margin-left: auto;
+  color: var(--body);
+  font-size: var(--text-code);
+  font-weight: 500;
+}
+
+/* ---- the route ----------------------------------------------------------- */
+
+/* The lights ride boxes as wide as the rail, which reach past its far end as
+   they travel: the band cuts them off at its own edge, so the page is never
+   wider for them. */
+.api-lesson-route {
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s6) var(--s5) var(--s3);
+  overflow: hidden;
+  overflow: clip;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+/* Two routes share the place: the message's, and the one read of this site. */
+.api-lesson-tracks {
+  display: grid;
+}
+
+.api-route {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 0 calc(var(--dot) / 2);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms var(--ease), visibility 0s 200ms;
+}
+
+.api-route[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms var(--ease);
+}
+
+.api-route-rail {
+  position: relative;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line-strong);
+}
+
+/* How far the message has got. */
+.api-route-done {
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transform: scaleX(var(--at));
+  transform-origin: 0 50%;
+  transition: transform var(--hop) var(--ease);
+}
+
+/* The lane an answer comes back along: broken, as the figure draws a reply.
+   It is uncovered from the far end, so the dashes keep their length. */
+.api-route-reply {
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: calc(var(--at) * 100%);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--post) 0 6px, transparent 6px 11px);
+  clip-path: inset(0 0 0 100%);
+}
+
+.api-route[data-tone='bad'] .api-route-reply {
+  background: repeating-linear-gradient(90deg, var(--bad-edge) 0 6px, transparent 6px 11px);
+}
+
+.api-route:is([data-back='going'], [data-back='home']) .api-route-reply {
+  clip-path: inset(0);
+  transition: clip-path var(--back) cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+/* The message, and the answer: each a light that rides the full length of the
+   rail, so moving it is one transform. */
+.api-route-light,
+.api-route-answer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateX(calc(var(--at) * 100%));
+}
+
+.api-route-light {
+  transition: transform var(--hop) var(--ease);
+}
+
+.api-route-light i,
+.api-route-answer i {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  border-radius: 50%;
+}
+
+.api-route-light i {
+  width: var(--dot);
+  height: var(--dot);
+  margin: calc(var(--dot) / -2) 0 0 calc(var(--dot) / -2);
+  background: var(--ink);
+  box-shadow:
+    0 0 0 3px rgb(127 181 255 / 0.24),
+    0 0 14px 3px rgb(127 181 255 / 0.55);
+  transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+
+.api-route[data-tone='ok'] .api-route-light i {
+  background: var(--post-strong);
+  box-shadow:
+    0 0 0 3px rgb(80 215 157 / 0.22),
+    0 0 14px 3px rgb(80 215 157 / 0.45);
+}
+
+.api-route[data-tone='bad'] .api-route-light i {
+  background: var(--bad);
+  box-shadow:
+    0 0 0 3px rgb(224 102 107 / 0.26),
+    0 0 14px 3px rgb(224 102 107 / 0.45);
+}
+
+.api-route-answer {
+  top: 0.5rem;
+  opacity: 0;
+}
+
+.api-route-answer i {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  background: var(--post);
+  box-shadow: 0 0 10px 2px rgb(80 215 157 / 0.5);
+}
+
+.api-route[data-tone='bad'] .api-route-answer i {
+  background: var(--bad-edge);
+  box-shadow: 0 0 10px 2px rgb(224 102 107 / 0.5);
+}
+
+.api-route:is([data-back='going'], [data-back='home']) .api-route-answer {
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform var(--back) cubic-bezier(0.45, 0, 0.3, 1), opacity 120ms linear;
+}
+
+/* The stops. Each is a point with no width, so the row spaces them evenly
+   from one end of the rail to the other. */
+.api-route-stops {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 2.375rem;
+  margin: -1px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.api-route-stops li {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.api-route-stops i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--panel);
+  transform: translate(-50%, -50%);
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+/* The check is the one stop that is not a place: a gate, drawn square-on. */
+.api-route-stops [data-stop='check'] i {
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.api-route-stops :is([data-passed], [data-here]) i {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+
+.api-route[data-tone='ok'] .api-route-stops [data-here] i {
+  border-color: var(--post);
+  background: var(--post-wash);
+}
+
+.api-route[data-tone='bad'] .api-route-stops [data-here] i {
+  border-color: var(--bad-edge);
+  background: var(--bad-wash);
+}
+
+.api-route-stops span {
+  position: absolute;
+  top: 1.125rem;
+  left: 0;
+  color: var(--muted);
+  font-size: var(--text-code);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: color 200ms var(--ease);
+}
+
+.api-route-stops [data-end='first'] span {
+  left: calc(var(--dot) / -2);
+  transform: none;
+}
+
+.api-route-stops [data-end='last'] span {
+  right: calc(var(--dot) / -2);
+  left: auto;
+  transform: none;
+}
+
+.api-route-stops :is([data-passed], [data-here]) span {
+  color: var(--ink);
+}
+
+/* The request as one line: the verb, the address, and what it carries. */
+.api-lesson-envelope {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  min-height: 1.5rem;
+  color: var(--body);
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+.api-lesson-envelope code {
+  flex: none;
+  color: var(--ink);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.api-lesson-load {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- the step in hand ---------------------------------------------------- */
+
+.api-lesson-panels {
+  display: grid;
+}
+
+/* One column: the step's words and its one control, the pane that answers,
+   whatever else there is to fill in, and the way on. Only the step in hand is
+   on the page. */
+.api-lesson-panel {
+  grid-area: 1 / 1;
+  display: none;
+  flex-direction: column;
+  gap: var(--s4);
+  min-width: 0;
+  padding: var(--s5) var(--s4) var(--s4);
+}
+
+.api-lesson-panel[data-current] {
+  display: flex;
+}
+
+.api-lesson-side {
+  display: contents;
+}
+
+.api-lesson-words {
+  order: 1;
+}
+
+.api-lesson-show {
+  order: 2;
+}
+
+.api-lesson-more {
+  order: 3;
+}
+
+.contact .api-lesson-terms {
+  order: 4;
+}
+
+.api-lesson-nav {
+  order: 5;
+}
+
+.contact .api-lesson-words h3 {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: var(--text-lead);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.contact .api-lesson-words h3:focus {
+  outline: none;
+}
+
+.contact .api-lesson-words h3:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--r-chip);
+}
+
+.api-lesson-words > p {
+  max-width: 33rem;
+}
+
+/* The messages to pick from. */
+.api-lesson-picks,
+.api-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s1);
+}
+
+.api-lesson-pick {
+  min-height: 2.5rem;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.api-lesson-pick:hover {
+  border-color: var(--accent);
+}
+
+.api-lesson-pick:active {
+  background: var(--accent-wash);
+}
+
+.api-lesson-pick[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+}
+
+/* A press while the light is still on its way is turned away in the script;
+   the button stays where the keyboard left it and only looks idle. */
+.api-lesson-actions .api-button[aria-disabled='true'],
+.api-lesson-actions .api-button[aria-disabled='true']:hover {
+  border-color: var(--line);
+  background: var(--raised);
+  color: var(--muted);
+  cursor: progress;
+}
+
+.api-lesson-more {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+}
+
+/* The visitor's own words: the message, and who it is from. */
+.api-lesson-own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+}
+
+.api-lesson-aside {
+  color: var(--muted);
+  font-size: var(--text-code);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* The request the first step builds: always room for the two fields, so a
+   name added or a message picked does not move anything under it. */
+.api-lesson-request {
+  min-height: 9.25rem;
+}
+
+.api-lesson-show .api-pane-foot b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* What the check looked at. */
+.api-lesson-fields {
+  display: grid;
+  padding: var(--s2) var(--s4) var(--s1);
+}
+
+.api-lesson-fields li {
+  display: grid;
+  grid-template-columns: 1.25rem 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s3);
+  min-height: 2.5rem;
+  color: var(--muted);
+  font-size: var(--text-ui);
+}
+
+.api-lesson-fields li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-lesson-fields code {
+  color: var(--ink);
+  font-size: var(--text-code);
+  font-weight: 600;
+}
+
+.api-lesson-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.api-lesson-fields [data-ok='true'] {
+  color: var(--body);
+}
+
+.api-lesson-fields [data-ok='true'] .api-lesson-mark {
+  border-color: var(--post-line);
+  background: var(--post-wash);
+  color: var(--post-strong);
+}
+
+.api-lesson-fields [data-ok='false'] {
+  color: var(--bad);
+}
+
+.api-lesson-fields [data-ok='false'] .api-lesson-mark {
+  border-color: var(--bad-line);
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+.api-lesson-reply {
+  padding-top: var(--s2);
+}
+
+/* A line that says what came back, or that nothing has yet, keeps the height
+   of a reply, so the answer arriving moves as little as it can. */
+.api-lesson-show .api-pane-empty {
+  min-height: 7.5rem;
+}
+
+/* The one real request: what came back, and a few lines read out of it. */
+.api-lesson-show .api-answer code {
+  color: var(--ink);
+  font-size: var(--text-code);
+  font-weight: 600;
+}
+
+.contact .api-lesson-glance {
+  margin: 0;
+  padding: var(--s1) var(--s4) 0;
+}
+
+.api-lesson-glance > div:last-child {
+  border-bottom: 0;
+}
+
+/* The words this step taught, under the pane they belong to: the piece of the
+   picture, what it is called, and one line about it. */
+.contact .api-lesson-terms {
+  display: grid;
+  margin: 0;
+}
+
+.api-lesson-terms > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s3);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-lesson-terms > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.api-lesson-terms > div:last-child {
+  padding-bottom: 0;
+}
+
+.api-lesson-terms dt {
+  display: grid;
+  justify-items: start;
+  gap: var(--s1);
+}
+
+.api-lesson-terms dt code {
+  padding: var(--s0) var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--text-code);
+  font-weight: 600;
+}
+
+.api-lesson-terms dd {
+  color: var(--body);
+  font-size: var(--text-ui);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.api-lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* ---- what comes after ---------------------------------------------------- */
+
+.api-lesson-after {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s6);
+  color: var(--body);
+}
+
+.api-lesson-after > p {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+.api-lesson-after b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.api-lesson-onward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s6);
+}
+
+/* The two rides, set as the floors table sets a row. */
+.api-lesson-rides {
+  display: grid;
+  max-width: 40rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pane);
+  background: var(--panel);
+}
+
+.api-lesson-rides li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-lesson-rides button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 3.75rem;
+  padding: var(--s3) var(--s4);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.api-lesson-rides button:hover {
+  background: var(--raised);
+}
+
+.api-lesson-rides button:active {
+  background: var(--accent-wash);
+}
+
+.contact .api-lesson-rides button:focus-visible {
+  outline-offset: -2px;
+}
+
+.api-lesson-rides b {
+  font-weight: 600;
+}
+
+.api-lesson-ride {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  color: var(--accent-strong);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.api-lesson-ride svg {
+  flex: none;
+  transition: transform 200ms var(--ease);
+}
+
+.api-lesson-rides button:hover .api-lesson-ride svg {
+  transform: translateX(3px);
+}
+
+/* ---- room for two columns: words beside the pane ------------------------- */
+
+/* Every step is laid out in the same place, and only the one in hand shows.
+   The walkthrough is then as tall as its tallest step, and moving from one
+   step to the next moves nothing else on the page. */
+@media (min-width: 78rem) {
+  .api-lesson-panel,
+  .api-lesson-panel[data-current] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      'words side'
+      'more side'
+      'nav side';
+    gap: var(--s4) var(--s10);
+    padding: var(--s6) var(--s5) var(--s5);
+  }
+
+  .api-lesson-panel {
+    visibility: hidden;
+  }
+
+  .api-lesson-panel[data-current] {
+    visibility: visible;
+  }
+
+  .api-lesson-words {
+    grid-area: words;
+  }
+
+  .api-lesson-side {
+    grid-area: side;
+    align-self: start;
+    display: grid;
+    gap: var(--s4);
+    min-width: 0;
+  }
+
+  .api-lesson-more {
+    grid-area: more;
+  }
+
+  .api-lesson-own {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .api-lesson-nav {
+    grid-area: nav;
+    align-self: end;
+  }
+}
+
+/* The names along the route are the walkthrough's dot labels: where the
+   figure's own are set a step up, so are these. */
+@media (max-width: 68rem) {
+  .api-route-stops span {
+    font-size: var(--text-ui);
+  }
+}
+
+/* ---- narrow: the steps share the width ----------------------------------- */
+
+@media (max-width: 36rem) {
+  .api-lesson-bar {
+    padding: var(--s2);
+  }
+
+  .api-lesson-tabs {
+    flex: 1 1 100%;
+    gap: 0;
+  }
+
+  .api-lesson-tabs [role='tab'] {
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: var(--s1);
+    min-width: 0;
+    padding: var(--s2) var(--s1);
+    border-radius: var(--r-control);
+    font-size: var(--text-code);
+  }
+
+  .api-lesson-mode {
+    margin: 0 var(--s2) var(--s1);
+  }
+
+  .api-lesson-route {
+    padding-inline: var(--s4);
+  }
+
+  .api-lesson-rides button {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .api-lesson-ride {
+    grid-column: 2;
+  }
+}
+
+/* The narrowest phones: a stop's two words take a line each, so no name runs
+   into its neighbor. */
+@media (max-width: 23.5rem) {
+  .api-route-stops {
+    height: 3.375rem;
+  }
+
+  .api-route-stops span {
+    width: min-content;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .api-route-stops [data-end='first'] span {
+    text-align: left;
+  }
+
+  .api-route-stops [data-end='last'] span {
+    text-align: right;
+  }
+}
+
+@media (pointer: coarse) {
+  .api-lesson-tabs [role='tab'],
+  .api-lesson-pick {
+    min-height: 2.75rem;
+  }
+}
+
+/* Less motion: the light is simply where the message has got to, and an
+   answer is simply back. Colour still says which is which. */
+@media (prefers-reduced-motion: reduce) {
+  .api-route,
+  .api-route[data-shown],
+  .api-route-done,
+  .api-route-light,
+  .api-route-light i,
+  .api-route-stops i,
+  .api-route-stops span,
+  .api-route:is([data-back='going'], [data-back='home']) .api-route-reply,
+  .api-route:is([data-back='going'], [data-back='home']) .api-route-answer,
+  .api-lesson-ride svg {
+    transition: none;
+  }
+
+  .api-lesson-rides button:hover .api-lesson-ride svg {
+    transform: none;
+  }
+}
+
+/* On paper the whole walkthrough is set out, a step under a step. */
+@media print {
+  .api-lesson-panel,
+  .api-lesson-panel[data-current] {
+    display: flex;
+    visibility: visible;
+    grid-area: auto;
+  }
+
+  .api-lesson-nav,
+  .api-lesson-bar {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .api-lesson-frame,
+  .api-lesson-pick,
+  .api-lesson-mark,
+  .api-route-stops i {
+    border-color: CanvasText;
+  }
+
+  .api-lesson-tabs [role='tab'][aria-selected='true'],
+  .api-lesson-pick[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+
+  .api-route-light i,
+  .api-route-answer i {
+    forced-color-adjust: none;
+  }
+}

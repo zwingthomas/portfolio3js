@@ -1,0 +1,239 @@
+/* Shared scaffolding for every floor. A floor sets these on its root class:
+ *
+ *   --landing-bg       background of the landing strip
+ *   --landing-ink      text
+ *   --landing-muted    secondary text
+ *   --landing-line     borders
+ *   --landing-accent   the direction labels and focus ring
+ *   --landing-width    how wide the landing's column is (64rem unless set),
+ *                      for a floor whose own column is a different width
+ */
+
+.floor {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.floor > :not(.landing) {
+  flex: none;
+}
+
+.landing {
+  margin-top: auto;
+  padding: 2.75rem 1.25rem 7rem;
+  border-top: 1px solid var(--landing-line, #0000001f);
+  background: var(--landing-bg, transparent);
+  color: var(--landing-ink, inherit);
+}
+
+.landing-inner {
+  width: min(var(--landing-width, 64rem), 100%);
+  margin: 0 auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.landing-where {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--landing-muted, inherit);
+  font-size: 0.86rem;
+}
+
+.landing-key {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1px solid var(--landing-line, currentColor);
+  border-radius: 50%;
+  color: var(--landing-ink, inherit);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.landing-stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+
+.landing-stop {
+  display: grid;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--landing-line, #0000001f);
+  border-radius: var(--landing-radius, 10px);
+  background: var(--landing-card, transparent);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms linear, transform 140ms ease-out;
+}
+
+.landing-stop:is(:hover, :focus-visible) {
+  border-color: var(--landing-accent, currentColor);
+  transform: translateY(-1px);
+}
+
+.landing-name {
+  font-size: 1.12rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.landing-blurb {
+  color: var(--landing-muted, inherit);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Which way the ride goes: under the name, as a plain line with an arrow. */
+.landing-direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  color: var(--landing-accent, inherit);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.landing-direction svg {
+  flex: none;
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.landing-actions button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--landing-line, #0000001f);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.landing-actions button:is(:hover, :focus-visible) {
+  border-color: var(--landing-accent, currentColor);
+}
+
+.landing :is(button):focus-visible {
+  outline: 2px solid var(--landing-accent, currentColor);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-stop {
+    transition: none;
+  }
+}
+
+/* ---- tabs (structure only; each floor dresses them) ---------------------- */
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-panel:focus {
+  outline: none;
+}
+
+/* ---- code blocks --------------------------------------------------------- */
+
+.code {
+  overflow: hidden;
+  border: 1px solid var(--code-line, #00000022);
+  border-radius: var(--code-radius, 10px);
+  background: var(--code-bg, #0f141b);
+  color: var(--code-ink, #dbe3ec);
+  font-family: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.1rem;
+  padding: 0 0.5rem 0 0.9rem;
+  border-bottom: 1px solid var(--code-line, #ffffff1a);
+  color: var(--code-muted, #8f9aa8);
+  font-size: 0.72rem;
+}
+
+.code-copy {
+  min-height: 1.6rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--code-line, #ffffff26);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.code-copy:is(:hover, :focus-visible) {
+  color: var(--code-ink, #dbe3ec);
+}
+
+@media (pointer: coarse) {
+  .code-bar {
+    min-height: 2.9rem;
+  }
+
+  .code-copy {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.code pre {
+  margin: 0;
+  padding: 0.85rem 0.95rem;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.code[data-wrap] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code pre:focus-visible {
+  outline: 2px solid var(--landing-accent, currentColor);
+  outline-offset: -2px;
+}

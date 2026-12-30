@@ -1,0 +1,3138 @@
+/* DSTBH (floor 4): a lineage and catalog tool.
+   Lavender page, white panels, one violet accent. Colour is otherwise kept for
+   two jobs only: the four kinds of step, and state (with an icon and a word).
+   Every colour used on the floor is named here. */
+
+.ds {
+  --ds-bg: #f4f2fb;
+  --ds-surface: #ffffff;
+  --ds-sunken: #faf9fe;
+  --ds-ink: #1b1730;
+  --ds-ink-2: #37324f;
+  --ds-muted: #5f5a7a;
+  --ds-line: #e3def1;
+  --ds-line-strong: #cdc6e4;
+  --ds-edge: #8a80bd;
+  --ds-accent: #5436d6;
+  --ds-accent-ink: #4a2fc4;
+  --ds-accent-soft: #ece8fc;
+  --ds-accent-line: #d5cdf6;
+  --ds-on-accent: #ffffff;
+  --ds-on-accent-2: #e9e4fd;
+  /* A control being pointed at, and the ring round what is selected. */
+  --ds-line-hover: #9a8ee0;
+  --ds-ring: rgb(84 54 214 / 0.16);
+  /* A control that cannot be used right now. */
+  --ds-off: #f1eef9;
+  --ds-off-ink: #655f82;
+  --ds-off-mark: #9a95b3;
+  /* The dots of the lineage canvas. */
+  --ds-dots: #dcd6ee;
+  /* One hue in three steps, for parts of a whole that come in order. */
+  --ds-ramp-1: #9d8df0;
+  --ds-ramp-2: #6f57e0;
+  --ds-ramp-3: #3f27b0;
+  /* The figure beside the title. Its hub is the accent, a shade deeper. The
+     one warm colour has one job: a change on the move. */
+  --ds-hub: color-mix(in srgb, var(--ds-accent) 58%, var(--ds-ink));
+  --ds-spark: #e8561f;
+  --ds-radius: 14px;
+  --ds-shadow: 0 1px 0 rgb(27 23 48 / 0.03), 0 10px 28px -18px rgb(27 23 48 / 0.22);
+  --ds-sans: "Plus Jakarta Sans Variable", "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Type sizes by the job they do. Nothing on the floor is set under 12px,
+     except the tag inside a step of the graph, which has to fit its box. */
+  --ds-t-micro: 0.75rem; /* field labels, counts, index numbers */
+  --ds-t-meta: 0.8rem; /* captions, notes, tags */
+  --ds-t-small: 0.875rem; /* secondary text in a panel */
+  --ds-t-control: 0.9rem; /* buttons and tabs */
+  --ds-t-title: 1.0625rem; /* the title of a panel or of a part of a page */
+  --ds-t-lede: 1.0625rem; /* the sentence under the page title */
+  --ds-page: 76rem;
+  --ds-gutter: clamp(1rem, 0.3rem + 2.6vw, 2rem);
+  /* Height of the sticky bar, for whatever has to stick under it. */
+  --ds-top-h: calc(3.5rem + 1px);
+
+  --landing-bg: #edeaf8;
+  --landing-ink: var(--ds-ink);
+  --landing-muted: var(--ds-muted);
+  --landing-line: var(--ds-line-strong);
+  --landing-accent: var(--ds-accent-ink);
+  --landing-card: var(--ds-surface);
+  --landing-radius: 12px;
+
+  --viz-surface: var(--ds-surface);
+  --viz-ink: var(--ds-ink);
+  --viz-muted: var(--ds-muted);
+  --viz-grid: #ebe7f5;
+  --viz-axis: #c9c2e0;
+  --viz-track: #efecf8;
+  --viz-tip: var(--ds-ink);
+  --viz-tip-ink: var(--ds-surface);
+
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+  font-family: var(--ds-sans);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ds :where(h1, h2, h3, p, ul, ol, dl, dd, blockquote) {
+  margin: 0;
+}
+
+.ds :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.ds :where(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--ds-accent);
+  outline-offset: 2px;
+}
+
+.ds code {
+  font-family: var(--ds-mono);
+}
+
+.ds ::selection {
+  background: color-mix(in srgb, var(--ds-accent) 24%, transparent);
+}
+
+/* ---- top bar ------------------------------------------------------------- */
+
+.ds-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--ds-line);
+  background: var(--ds-bg);
+}
+
+.ds-top-inner {
+  display: flex;
+  align-items: center;
+  gap: 0 1.5rem;
+  width: min(var(--ds-page), 100%);
+  min-height: 3.5rem;
+  margin: 0 auto;
+  padding: 0 var(--ds-gutter);
+}
+
+.ds-brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.ds-brand small {
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--ds-line-strong);
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ds-mark {
+  flex: none;
+}
+
+.ds-tabs {
+  flex: 1;
+  align-self: stretch;
+  gap: 0;
+}
+
+.ds-tabs .tab {
+  position: relative;
+  min-height: 3.5rem;
+  padding: 0 0.9rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-control);
+  font-weight: 600;
+  transition: color 120ms linear;
+}
+
+.ds-tabs .tab:hover {
+  color: var(--ds-ink);
+}
+
+.ds-tabs .tab[aria-selected='true'] {
+  color: var(--ds-ink);
+}
+
+.ds-tabs .tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0;
+  left: 0.9rem;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--ds-accent);
+}
+
+.ds-tabs .tab:focus-visible {
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.ds-top-state {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 500;
+}
+
+.ds-top-state code {
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 6px;
+  background: var(--ds-surface);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-micro);
+}
+
+@media (max-width: 760px) {
+  .ds {
+    --ds-top-h: calc(5.4rem + 1px);
+  }
+
+  .ds-top-inner {
+    flex-wrap: wrap;
+    align-content: start;
+    min-height: 5.4rem;
+    padding-top: 0.5rem;
+  }
+
+  .ds-brand,
+  .ds-top-state {
+    min-height: 2.15rem;
+  }
+
+  .ds-brand small {
+    display: none;
+  }
+
+  .ds-top-state {
+    margin-left: auto;
+  }
+
+  .ds-tabs {
+    order: 3;
+    flex: none;
+    width: calc(100% + 1.8rem);
+    height: 2.75rem;
+    margin: 0 -0.9rem;
+  }
+
+  .ds-tabs .tab {
+    min-height: 2.75rem;
+  }
+}
+
+/* Keep the brand and the release on one line on the smallest phones. */
+@media (max-width: 359px) {
+  .ds-top-state span {
+    display: none;
+  }
+}
+
+/* ---- page header --------------------------------------------------------- */
+
+.ds-head-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(var(--ds-page), 100%);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 1rem + 1.6vw, 2.15rem) var(--ds-gutter) 1.35rem;
+}
+
+.ds h1 {
+  font-size: clamp(1.8rem, 1.25rem + 2.3vw, 2.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.ds-lede {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-lede);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.ds-lede + .ds-lede {
+  margin-top: 0.55rem;
+}
+
+/* Three things to leave with, said in passing under the telling. Each is
+   said in full further down the floor. */
+.ds-point {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.ds-point b {
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* ---- the lineage view opens on a demo -------------------------------------- */
+
+/* The figure, the title and the one thing to do. On a phone the figure comes
+   straight after the title and the buttons straight after the figure, so the
+   door opens on the drawing and what to press; the telling follows. Beside
+   each other, the words sit left of the figure and its key under it. */
+.ds-head[data-tab='graph'] .ds-head-inner {
+  grid-template-areas: 'title' 'figure' 'do' 'deep' 'tell' 'note';
+}
+
+.ds-head[data-tab='graph'] h1 {
+  grid-area: title;
+  font-size: clamp(2rem, 1.3rem + 2.5vw, 3.2rem);
+  line-height: 1.03;
+}
+
+.ds-head[data-tab='graph'] .ds-head-tell {
+  grid-area: tell;
+}
+
+/* The two things to do, and a line that answers the first of them. */
+.ds-hero-do {
+  grid-area: do;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.ds-hero-live {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+  line-height: 1.5;
+}
+
+/* The way down into the lineage: its first row, drawn small, in a box cut
+   like one of the graph's own steps. The whole box is the button. */
+.ds-deep {
+  grid-area: deep;
+  justify-self: start;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.85rem;
+  max-width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.85rem 0.5rem 0.7rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 10px;
+  background: var(--ds-surface);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-ink) 4%, transparent);
+  color: var(--ds-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms linear, box-shadow 120ms linear;
+}
+
+.ds-deep:hover {
+  border-color: var(--ds-line-hover);
+}
+
+.ds-deep:active {
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px var(--ds-ring);
+}
+
+/* The row is drawn afresh each time it plays, so it is never the thing
+   pressed: a press goes to the box round it, which stays. */
+.ds-deep-art {
+  flex: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Seen through the cab's doors the page is a picture, and so is this. */
+.ds-deep-art[data-still] * {
+  animation: none;
+}
+
+.ds-deep-words {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+}
+
+.ds-deep-words b {
+  font-size: var(--ds-t-control);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.ds-deep-words span {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.ds-deep > .ds-arrow {
+  color: var(--ds-accent-ink);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ds-deep:is(:hover, :focus-visible) > .ds-arrow {
+  transform: translateY(2px);
+}
+
+.ds-deep-box {
+  fill: var(--ds-surface);
+  stroke: var(--ds-line-strong);
+}
+
+.ds-deep-box[data-harness] {
+  stroke: var(--ds-accent);
+  stroke-width: 1.4;
+}
+
+.ds-deep-name {
+  fill: var(--ds-line-strong);
+}
+
+.ds-deep-edge,
+.ds-deep-head {
+  fill: none;
+  stroke: var(--ds-edge);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.ds-deep-part {
+  fill: var(--ds-accent);
+}
+
+.ds-deep-drop {
+  fill: none;
+  stroke: var(--ds-accent);
+  stroke-dasharray: 0.01 3.6;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.ds-deep-head {
+  stroke: var(--ds-accent);
+  stroke-width: 1.5;
+}
+
+/* Each time the row is drawn its steps arrive in order, the harness's ten
+   parts are filled in, and the dotted line it is read by runs on down. Then
+   it rests as it is drawn above. */
+.ds-deep-step {
+  animation: ds-deep-arrive 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--order) * 110ms) backwards;
+}
+
+.ds-deep-part {
+  animation: ds-deep-fill 160ms linear calc(760ms + var(--part) * 45ms) backwards;
+}
+
+.ds-deep-reads {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: ds-deep-run 420ms cubic-bezier(0.16, 1, 0.3, 1) 1240ms backwards;
+}
+
+@keyframes ds-deep-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes ds-deep-fill {
+  from {
+    fill: var(--ds-line-strong);
+  }
+}
+
+@keyframes ds-deep-run {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+/* A harness that makes harnesses, drawn in three.js (scene.js). The stage is
+   sized from its width, so the camera move through the doors never resizes
+   it. On a phone it runs to both edges of the screen, and says so to the
+   scene, which then lets the outer orbit fade out at the sides. */
+.ds-orbit {
+  display: contents;
+}
+
+.ds-orbit-stage {
+  --ds-orbit-bleed: 1;
+  grid-area: figure;
+  width: calc(100% + 2 * var(--ds-gutter));
+  margin: 0.5rem calc(var(--ds-gutter) * -1) 0;
+  aspect-ratio: 1.2 / 1;
+}
+
+/* One column, on a phone or in a narrow window, where the telling comes
+   under the figure and what there is to press: the three things to leave
+   with come straight after the sentence they belong to, ahead of the one
+   about the floor above. In the page's own order they are still last. The
+   figure keeps its shape: drawn any lower, the site nearest the reader would
+   run off the bottom of it. */
+@media (max-width: 759px) {
+  .ds-head[data-tab='graph'] .ds-head-tell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ds-head-tell .ds-point {
+    order: 1;
+  }
+
+  .ds-head-tell .ds-lede + .ds-lede {
+    order: 2;
+    margin-top: 0.8rem;
+  }
+}
+
+/* The key and the caption come in with the figure, and stay away if the
+   browser cannot draw it. */
+.ds-orbit-note {
+  grid-area: note;
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  line-height: 1.5;
+  container: ds-orbit / inline-size;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+
+.ds-orbit-stage[data-ready] + .ds-orbit-note {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (min-width: 760px) {
+  /* Beside each other: the words stand at the middle of the figure's height.
+     The way down into the lineage stands under the figure, level with the two
+     buttons: one row of things to do, straight over the lineage it leads to. */
+  .ds-head[data-tab='graph'] .ds-head-inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: 1fr auto auto 1fr auto;
+    grid-template-areas:
+      '.     figure'
+      'title figure'
+      'tell  figure'
+      '.     figure'
+      'do    deep';
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+    padding-top: clamp(1rem, 0.4rem + 1.4vw, 1.5rem);
+    padding-bottom: 1rem;
+  }
+
+  .ds-deep {
+    align-self: start;
+    margin-top: 1.35rem;
+  }
+
+  .ds-hero-do {
+    margin-top: 1.35rem;
+  }
+
+  .ds-orbit {
+    display: block;
+    grid-area: figure;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .ds-orbit-stage {
+    --ds-orbit-bleed: 0;
+    width: 100%;
+    max-height: 31rem;
+    margin: 0;
+    aspect-ratio: 1.36 / 1;
+  }
+
+  .ds-orbit-note {
+    margin-top: 0.5rem;
+  }
+}
+
+/* On a wide page the words' column has room for it under the two buttons. */
+@media (min-width: 72rem) {
+  .ds-head[data-tab='graph'] .ds-head-inner {
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-areas:
+      '.     figure'
+      'title figure'
+      'tell  figure'
+      'do    figure'
+      'deep  figure'
+      '.     figure';
+  }
+
+  .ds-deep {
+    margin-top: 0.6rem;
+  }
+
+  /* The words' column is the narrower of the two: the row is drawn a little
+     smaller, so that the line under its name stays one line. */
+  .ds-deep-art {
+    width: 9.5rem;
+    height: auto;
+  }
+}
+
+/* Five marks: in pairs, or three to a row where the figure is wide enough. */
+.ds-orbit-key {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 0.15rem 1.1rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-micro);
+  font-weight: 600;
+}
+
+@container ds-orbit (min-width: 30rem) {
+  .ds-orbit-key {
+    grid-template-columns: repeat(3, auto);
+  }
+}
+
+.ds-orbit-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ds-orbit-key svg {
+  flex: none;
+}
+
+.ds-key-dots {
+  fill: none;
+  stroke: var(--ds-accent);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 2.88;
+}
+
+.ds-key-change {
+  fill: var(--ds-spark);
+}
+
+.ds-key-wait {
+  fill: none;
+  stroke: var(--ds-accent);
+  stroke-width: 1.4;
+}
+
+/* The hub is drawn a shade deeper than the sites, and so is its mark here. */
+.ds-key-cycle {
+  fill: none;
+  stroke: var(--ds-hub);
+  stroke-width: 1.4;
+}
+
+.ds-key-cycle-centre {
+  fill: var(--ds-hub);
+}
+
+.ds-key-unmade {
+  fill: none;
+  stroke: var(--ds-edge);
+  stroke-width: 1;
+  opacity: 0.75;
+}
+
+@media print {
+  .ds-orbit-stage,
+  .ds-orbit-note {
+    display: none;
+  }
+}
+
+/* ---- main column, cards, buttons ----------------------------------------- */
+
+.ds-main {
+  display: grid;
+  gap: 1.25rem;
+  width: min(var(--ds-page), 100%);
+  margin: 0 auto;
+  padding: 0 var(--ds-gutter) 3.25rem;
+}
+
+.ds-panel {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.ds-card {
+  min-width: 0;
+  padding: 1.15rem 1.25rem 1.25rem;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+}
+
+.ds-card-head {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+}
+
+.ds-card-head h2 {
+  font-size: var(--ds-t-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ds-card-head p {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+}
+
+.ds-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border: 1px solid var(--ds-accent);
+  border-radius: 10px;
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+  font-size: var(--ds-t-control);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms linear, border-color 120ms linear, transform 120ms ease-out;
+}
+
+.ds-button:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--ds-accent-ink);
+  background: var(--ds-accent-ink);
+}
+
+.ds-button:active:not(:disabled, [aria-disabled='true']) {
+  transform: translateY(1px);
+}
+
+.ds-button-quiet {
+  border-color: var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+}
+
+.ds-button-quiet:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--ds-accent);
+  background: var(--ds-surface);
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled='true'],
+.ds-mini:disabled {
+  border-color: var(--ds-line);
+  background: var(--ds-off);
+  color: var(--ds-off-ink);
+  cursor: not-allowed;
+}
+
+.ds-wide {
+  width: 100%;
+}
+
+.ds-button-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.ds-cost {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ds-on-accent) 20%, transparent);
+  font-size: var(--ds-t-micro);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ds-button:disabled .ds-cost,
+.ds-button[aria-disabled='true'] .ds-cost {
+  background: color-mix(in srgb, var(--ds-ink) 6%, transparent);
+}
+
+.ds-mini {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 8px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-t-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ds-mini:hover:not(:disabled) {
+  border-color: var(--ds-accent);
+}
+
+.ds-mini-strong:not(:disabled) {
+  border-color: var(--ds-ink);
+  background: var(--ds-ink);
+  color: var(--ds-surface);
+}
+
+.ds-textlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-accent-ink);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ds-accent-ink) 35%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ds-textlink:hover {
+  text-decoration-color: currentColor;
+}
+
+.ds-kind {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--ds-ink);
+}
+
+/* The name of a group of fields in a panel: the ten parts, the limits, a
+   step's neighbours. */
+.ds-detail-label,
+.ds-neighbors dt {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-quote {
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  border-left: 2px solid var(--ds-accent);
+}
+
+.ds-quote p {
+  color: var(--ds-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.ds-strip {
+  display: flex;
+  gap: 2px;
+}
+
+.ds-strip i {
+  flex: 1;
+  max-width: 11px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--ds-line-strong);
+}
+
+.ds-strip i[data-on] {
+  background: var(--ds-accent);
+}
+
+.ds-arrow {
+  flex: none;
+}
+
+/* Said on the game itself, so nobody takes a number in it for a real one. */
+.ds-flag {
+  flex: none;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid var(--ds-accent-line);
+  border-radius: 999px;
+  background: var(--ds-surface);
+  color: var(--ds-muted);
+  font-size: var(--ds-t-micro);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---- lineage: canvas and drawer ------------------------------------------ */
+
+.ds-lineage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Clipped to its corners without becoming a scroller of its own, so that
+     the lesson inside it can stick under the floor's bar. */
+  overflow: hidden;
+  overflow: clip;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+}
+
+/* The panel goes beside the canvas only where the canvas it leaves is still
+   wide enough to be drawn as a graph (LineageView's GRAPH_MIN), with a
+   scrollbar's width to spare. Any narrower and the two would take turns: the
+   panel beside a canvas too narrow for the graph, the list, the list's wide
+   canvas, the graph again. */
+@media (min-width: 1128px) {
+  .ds-lineage[data-mode='graph'] {
+    grid-template-columns: minmax(0, 1fr) 21.5rem;
+  }
+}
+
+.ds-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background-color: var(--ds-sunken);
+  background-image: radial-gradient(circle, var(--ds-dots) 1px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+.ds-canvas-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  min-height: 3rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--ds-line);
+  background: var(--ds-surface);
+}
+
+.ds-canvas-bar h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ds-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-meta);
+  font-weight: 500;
+}
+
+.ds-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* The first lesson: one line of what to try and what it showed, set the way
+   the game sets its advice. It stays under the floor's bar while the lineage
+   is on screen, so that what to try is beside the steps to try it on. */
+.ds-coach {
+  position: sticky;
+  top: var(--ds-top-h);
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.4rem 0.85rem;
+  padding: 0.65rem 1rem 0.7rem;
+  border-bottom: 1px solid var(--ds-accent-line);
+  background: var(--ds-accent-soft);
+}
+
+.ds-coach .ds-flag {
+  margin-top: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-coach-body {
+  min-width: 0;
+}
+
+.ds-coach-say {
+  color: var(--ds-ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ds-coach-turn {
+  display: block;
+  animation: ds-coach-turn 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ds-coach-turn {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+}
+
+.ds-coach-part {
+  display: block;
+  max-width: 46rem;
+  text-wrap: pretty;
+}
+
+.ds-coach-part + .ds-coach-part {
+  margin-top: 0.2rem;
+}
+
+.ds-coach-say b {
+  font-weight: 700;
+}
+
+.ds-coach .ds-textlink {
+  font-size: inherit;
+}
+
+.ds-coach-on {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+
+.ds-coach-hide {
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ds-muted) 45%, transparent);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ds-coach-hide:hover {
+  color: var(--ds-ink);
+}
+
+/* The step the lesson is asking for. A ring opens round it twice and then
+   stays, drawn fine, so that it can be found without being chased. */
+.ds-node[data-next]::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1.5px dashed var(--ds-accent);
+  border-radius: 14px;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: ds-next 1100ms cubic-bezier(0.16, 1, 0.3, 1) 2 backwards;
+}
+
+.ds-chain-item .ds-node-row[data-next]::after {
+  inset: -4px;
+}
+
+@keyframes ds-next {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+.ds-canvas {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ds-canvas-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.3rem 1.25rem;
+  margin-top: auto;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--ds-line);
+  background: color-mix(in srgb, var(--ds-surface) 86%, transparent);
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+}
+
+.ds-line-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.ds-line-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ds-graph {
+  position: relative;
+  width: 100%;
+}
+
+.ds-graph-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ds-group {
+  fill: color-mix(in srgb, var(--ds-surface) 74%, transparent);
+  stroke: var(--ds-line-strong);
+  stroke-dasharray: 4 4;
+}
+
+.ds-group-label {
+  fill: var(--ds-ink-2);
+  font-family: var(--ds-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-group-note {
+  fill: var(--ds-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ds-edge {
+  fill: none;
+  stroke: var(--ds-edge);
+  stroke-width: 1.5;
+  transition: stroke 140ms linear;
+}
+
+.ds-edge[data-type='undo'] {
+  stroke-dasharray: 5 4;
+}
+
+.ds-edge[data-type='reads'] {
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.ds-edge[data-hot] {
+  stroke: var(--ds-accent);
+  stroke-width: 2;
+}
+
+.ds-edge-head {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.ds-edge-head-calm {
+  stroke: var(--ds-edge);
+}
+
+.ds-edge-head-hot {
+  stroke: var(--ds-accent);
+}
+
+.ds-edge-label {
+  fill: var(--ds-muted);
+  font-family: var(--ds-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ds-edge-label[data-hot] {
+  fill: var(--ds-accent-ink);
+}
+
+.ds-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding: 0.5rem 0.55rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 10px;
+  background: var(--ds-surface);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-ink) 4%, transparent);
+  color: var(--ds-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms linear, box-shadow 120ms linear;
+}
+
+.ds-node:hover {
+  border-color: var(--ds-line-hover);
+}
+
+/* The ring is how a step says it is the one selected. */
+.ds-node[aria-pressed='true'],
+.ds-node-row[aria-expanded='true'] {
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 3px var(--ds-ring);
+}
+
+.ds-node[data-lit] {
+  border-color: var(--ds-accent);
+  border-style: dashed;
+}
+
+.ds-node-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ds-node-tag {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ds-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-node-code {
+  font-family: var(--ds-mono);
+  font-weight: 500;
+}
+
+.ds-node-title {
+  font-size: var(--ds-t-meta);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.ds-node .ds-strip {
+  margin-top: auto;
+}
+
+/* The same lineage as a list that opens in place, for narrow screens. */
+
+.ds-chain {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+
+.ds-chain-stage > ol {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ds-chain-label {
+  margin-bottom: 0.55rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-chain-label span {
+  margin-left: 0.5rem;
+  color: var(--ds-muted);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ds-chain-bridge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+}
+
+.ds-chain-item {
+  position: relative;
+}
+
+.ds-chain-item + .ds-chain-item::before {
+  content: '';
+  position: absolute;
+  top: -0.55rem;
+  left: 1.3rem;
+  width: 1.5px;
+  height: 0.55rem;
+  background: var(--ds-edge);
+}
+
+.ds-node-row {
+  position: static;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.55rem 0.7rem;
+}
+
+.ds-node-row .ds-node-title {
+  flex: 1;
+  font-size: var(--ds-t-control);
+}
+
+.ds-node-row .ds-node-tag {
+  flex: none;
+  max-width: 42%;
+}
+
+.ds-node-row[aria-expanded='true'] {
+  border-radius: 10px 10px 0 0;
+}
+
+.ds-chain-detail {
+  padding: 0.15rem 0 0.2rem;
+  border: 1px solid var(--ds-accent);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  background: var(--ds-surface);
+  box-shadow: 0 0 0 3px var(--ds-ring);
+  clip-path: inset(0 -4px -4px -4px);
+}
+
+.ds-chain-detail .ds-detail {
+  padding: 0.85rem 0.8rem 0.9rem;
+}
+
+/* The drawer: what the selected step is. */
+
+.ds-drawer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-top: 1px solid var(--ds-line);
+  background: var(--ds-surface);
+}
+
+@media (min-width: 1128px) {
+  .ds-lineage[data-mode='graph'] .ds-drawer {
+    border-top: 0;
+    border-left: 1px solid var(--ds-line);
+  }
+}
+
+.ds-drawer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.55rem 0 1.1rem;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ds-stepper {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.ds-stepper button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 8px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  cursor: pointer;
+}
+
+.ds-stepper button:hover:not([aria-disabled='true']) {
+  border-color: var(--ds-accent);
+}
+
+/* Stays focusable at either end of the lineage, so the keyboard keeps its place. */
+.ds-stepper button[aria-disabled='true'] {
+  border-color: var(--ds-line);
+  color: var(--ds-off-mark);
+  cursor: not-allowed;
+}
+
+.ds-detail {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.ds-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+}
+
+.ds-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.ds-detail-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.55rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ds-detail-title code,
+.ds-doc-step-title code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 5px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-t-micro);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ds-detail-summary {
+  color: var(--ds-ink-2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.ds-detail-label {
+  margin-bottom: -0.35rem;
+}
+
+/* A step's hard limits, as the rows of a data sheet. */
+.ds-limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  column-gap: 1.5rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-limits div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.32rem 0;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.ds-limits dt {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+}
+
+.ds-limits dd {
+  font-family: var(--ds-mono);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ds-facts {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-small);
+}
+
+.ds-facts li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.ds-facts li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0.1rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--ds-edge);
+}
+
+.ds-parts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.32rem 0.8rem;
+  font-size: var(--ds-t-meta);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ds-parts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.ds-parts-n {
+  flex: none;
+  min-width: 1.15rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-micro);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ds-neighbors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-neighbors div {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+/* Upstream is always on the left and downstream on the right, also when a
+   step has only one of the two. */
+.ds-neighbors [data-side='down'] {
+  grid-column: 2;
+}
+
+.ds-neighbors dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.ds-neighbors button {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 999px;
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ds-neighbors button:hover {
+  border-color: var(--ds-accent);
+}
+
+/* ---- under the lineage --------------------------------------------------- */
+
+/* The rule DSTBH is built on, and the three ideas it rests on: one panel. The
+   rule is the one line on the floor set large. */
+.ds-creed {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(1.25rem, 0.9rem + 1.2vw, 1.7rem);
+}
+
+.ds-creed-rule {
+  margin: 0;
+}
+
+.ds-creed-rule p {
+  font-size: clamp(1.3rem, 1.02rem + 1.1vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.ds-creed-rule figcaption {
+  margin-top: 0.5rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+}
+
+/* Three figures, said in passing: "14 releases". */
+.ds-creed-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.4rem;
+  margin-top: 0.7rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+}
+
+.ds-creed-facts div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 0.32rem;
+}
+
+.ds-creed-facts dt {
+  text-transform: lowercase;
+}
+
+.ds-creed-facts dd {
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.ds-creed-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2rem 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-creed-head h2 {
+  font-size: var(--ds-t-title);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ds-creed-head p {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+}
+
+.ds-creed-ideas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1rem;
+}
+
+.ds-creed-ideas article {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+
+.ds-creed-ideas article + article {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-creed-ideas h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ds-creed-ideas article > p {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-small);
+  text-wrap: pretty;
+}
+
+@media (min-width: 900px) {
+  .ds-creed {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+  }
+
+  .ds-creed-facts {
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .ds-creed-head,
+  .ds-creed-ideas {
+    grid-column: 1 / -1;
+  }
+
+  .ds-creed-ideas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.25rem;
+  }
+
+  .ds-creed-ideas article + article {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+.ds-steps .datatable {
+  font-size: var(--ds-t-small);
+}
+
+/* On a narrow screen the kind and the stage are left to the list above, so
+   the rule for each step can be read without scrolling sideways. The last
+   heading may break, or it alone would be wider than a small phone. */
+@media (max-width: 699px) {
+  .ds-steps .datatable :is(th, td):nth-child(3),
+  .ds-steps .datatable :is(th, td):nth-child(4) {
+    display: none;
+  }
+
+  .ds-steps .datatable th:last-child {
+    white-space: normal;
+  }
+}
+
+.ds-steps .datatable td:first-child {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+}
+
+/* A step's name fills its row, so the whole row height can be pressed. */
+.ds-steps .ds-textlink {
+  display: inline-block;
+  margin-block: -0.45rem;
+  padding-block: 0.45rem;
+}
+
+.ds-kind-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+/* Where DSTBH is at work: the business one floor up, in its own words and
+   its own colours. The one picture on the floor that is not drawn here. */
+.ds-atwork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  align-items: center;
+}
+
+.ds-atwork-tell {
+  display: grid;
+  justify-items: start;
+  gap: 0.85rem;
+}
+
+.ds-atwork h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ds-atwork h2 img {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 6px;
+}
+
+.ds-atwork-tell p {
+  max-width: 30rem;
+  color: var(--ds-ink-2);
+  text-wrap: pretty;
+}
+
+.ds-atwork figure {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.ds-atwork figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 10px;
+}
+
+.ds-atwork figcaption {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  line-height: 1.45;
+}
+
+@media (min-width: 900px) {
+  .ds-atwork {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    padding: 1.4rem 1.5rem 1.4rem 1.6rem;
+  }
+}
+
+/* ---- docs ---------------------------------------------------------------- */
+
+/* A reading page: the article at a measure that can be read, with its
+   sections listed beside it. On a narrower screen the list becomes a strip
+   that stays under the top bar, so a long page never loses its place. */
+.ds-docs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem 2.5rem;
+  align-items: start;
+}
+
+.ds-docs-nav {
+  position: sticky;
+  top: var(--ds-top-h);
+  z-index: 10;
+  margin: 0 calc(var(--ds-gutter) * -1);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--ds-line);
+  background: var(--ds-bg);
+}
+
+.ds-docs-nav > p {
+  display: none;
+  margin-bottom: 0.55rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-docs-nav ul {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0 var(--ds-gutter);
+  scrollbar-width: none;
+}
+
+.ds-docs-nav ul::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-docs-nav button {
+  flex: none;
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 999px;
+  background: var(--ds-surface);
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ds-docs-nav button:focus-visible {
+  outline-offset: -2px;
+}
+
+.ds-docs-nav button[aria-current] {
+  border-color: var(--ds-accent);
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-ink);
+}
+
+@media (min-width: 1000px) {
+  .ds-docs {
+    grid-template-columns: minmax(0, 49rem) 12.5rem;
+    justify-content: space-between;
+  }
+
+  .ds-doc {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ds-docs-nav {
+    grid-column: 2;
+    grid-row: 1;
+    top: calc(var(--ds-top-h) + 1.25rem);
+    margin: 0;
+    padding: 0;
+    border-bottom: 0;
+    background: none;
+  }
+
+  .ds-docs-nav > p {
+    display: block;
+  }
+
+  .ds-docs-nav ul {
+    display: grid;
+    gap: 0;
+    overflow: visible;
+    padding: 0;
+    border-left: 1px solid var(--ds-line-strong);
+  }
+
+  .ds-docs-nav button {
+    display: block;
+    width: 100%;
+    min-height: 2.25rem;
+    margin-left: -1px;
+    padding: 0 0.85rem;
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--ds-muted);
+    text-align: left;
+  }
+
+  .ds-docs-nav button:hover {
+    color: var(--ds-ink);
+  }
+
+  .ds-docs-nav button[aria-current] {
+    border-left-color: var(--ds-accent);
+    background: none;
+    color: var(--ds-ink);
+  }
+}
+
+.ds-doc {
+  display: grid;
+  gap: 3rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 0.7rem + 1.8vw, 2.25rem);
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.ds-doc section {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ds-doc h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.ds-doc h3 {
+  margin-top: 0.85rem;
+  font-size: var(--ds-t-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ds-doc h3 span {
+  margin-left: 0.45rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+  font-weight: 500;
+}
+
+/* Running text is held to about seventy characters a line. Lists and tables
+   may use the whole column. */
+.ds-doc section > p,
+.ds-doc-steps li > div,
+.ds-doc-pair,
+.ds-doc .ds-quote {
+  max-width: 34rem;
+}
+
+.ds-doc section > p {
+  color: var(--ds-ink-2);
+  text-wrap: pretty;
+}
+
+.ds-doc-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-doc-steps .ds-kind {
+  margin-top: 0.15rem;
+}
+
+.ds-doc-steps li > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ds-doc-steps p {
+  color: var(--ds-ink-2);
+  text-wrap: pretty;
+}
+
+.ds-doc-steps .ds-doc-step-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  color: var(--ds-ink);
+  font-weight: 700;
+}
+
+.ds-doc-step-title span {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 500;
+}
+
+.ds-doc-steps .ds-doc-limits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  line-height: 1.5;
+}
+
+.ds-doc-limits span {
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--ds-line);
+  border-radius: 6px;
+  background: var(--ds-sunken);
+}
+
+.ds-doc-limits b {
+  margin-left: 0.2rem;
+  color: var(--ds-ink);
+  font-weight: 600;
+}
+
+.ds-doc .ds-facts {
+  font-size: 0.95rem;
+}
+
+.ds-doc-steps .ds-facts li {
+  display: block;
+  padding: 0 0 0 1rem;
+  border: 0;
+}
+
+.ds-doc .ds-quote p {
+  font-size: 1rem;
+}
+
+/* The ten parts: a parts list in two columns, ruled, not boxed. */
+.ds-doc-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 2.5rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+@media (min-width: 640px) {
+  .ds-doc-parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ds-doc-parts li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ds-line);
+  line-height: 1.45;
+}
+
+.ds-doc-parts b {
+  font-weight: 600;
+}
+
+.ds-doc-parts small {
+  display: block;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+}
+
+.ds-doc-pair {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.ds-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ds-roles li {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--ds-line-strong);
+  border-radius: 999px;
+  background: var(--ds-surface);
+  font-size: var(--ds-t-small);
+  font-weight: 600;
+}
+
+/* Two rules about people, side by side under one line. */
+.ds-doc-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem 2.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-doc-rules > div {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+}
+
+.ds-doc-rules p {
+  color: var(--ds-ink-2);
+  text-wrap: pretty;
+}
+
+.ds-doc-counts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem 2rem;
+  padding: 1.1rem 0;
+  border-block: 1px solid var(--ds-line);
+  line-height: 1.4;
+}
+
+.ds-doc-counts .stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-doc-counts .stat-value {
+  order: -1;
+}
+
+.ds-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.45rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ds-checks li {
+  position: relative;
+  padding-left: 1.55rem;
+}
+
+.ds-checks li::before {
+  content: '';
+  position: absolute;
+  top: 0.44em;
+  left: 0.2rem;
+  width: 0.75rem;
+  height: 0.4rem;
+  border-bottom: 2px solid var(--ds-accent);
+  border-left: 2px solid var(--ds-accent);
+  transform: rotate(-45deg);
+}
+
+/* What a model call has to get past, in order, and then the call itself. */
+.ds-callchain {
+  display: grid;
+  max-width: 40rem;
+  border-top: 1px solid var(--ds-line);
+  counter-reset: check;
+}
+
+.ds-callchain li {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--ds-line);
+  font-size: 1rem;
+  line-height: 1.5;
+  counter-increment: check;
+}
+
+.ds-callchain li::before {
+  content: counter(check, decimal-leading-zero);
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ds-callchain b {
+  font-weight: 600;
+}
+
+.ds-callchain span {
+  grid-column: 2;
+  color: var(--ds-ink-2);
+}
+
+@media (min-width: 620px) {
+  .ds-callchain li {
+    grid-template-columns: 1.6rem 8.5rem minmax(0, 1fr);
+  }
+
+  .ds-callchain span {
+    grid-column: 3;
+  }
+}
+
+.ds-callchain .ds-callchain-end {
+  margin: 0.4rem -0.65rem 0;
+  padding: 0.6rem 0.65rem;
+  border-bottom: 0;
+  border-radius: 8px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-ink);
+}
+
+.ds-callchain .ds-callchain-end::before {
+  content: none;
+}
+
+.ds-callchain-end .ds-arrow {
+  align-self: center;
+}
+
+.ds-callchain .ds-callchain-end span {
+  color: inherit;
+}
+
+.ds-doc-links,
+.ds-status-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+
+/* ---- status -------------------------------------------------------------- */
+
+.ds-status {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.ds-status > * {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 900px) {
+  .ds-status-releases {
+    grid-column: span 7;
+  }
+
+  .ds-status-progress {
+    grid-column: span 5;
+  }
+}
+
+.ds-status-releases {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.ds-release-log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-t-small);
+}
+
+.ds-release-log caption {
+  padding-bottom: 0.4rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+  text-align: left;
+}
+
+.ds-release-log th,
+.ds-release-log td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-top: 1px solid var(--ds-line);
+  font-weight: 500;
+  text-align: left;
+}
+
+.ds-release-log th {
+  color: var(--ds-ink-2);
+}
+
+.ds-release-log code {
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+}
+
+/* One figure with a bar: it sits in the middle of its panel. */
+.ds-status-progress {
+  display: grid;
+  align-content: center;
+}
+
+.ds-progress {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ds-progress-label {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-small);
+  font-weight: 600;
+}
+
+.ds-progress-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ds-progress-value span {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ds-progress-note {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+}
+
+.ds-status-repo .stat-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+@media (min-width: 760px) {
+  .ds-status-repo .stat-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- the game ------------------------------------------------------------ */
+
+.ds-game {
+  /* How many lines the advice is given room for, so it never moves the board. */
+  --ds-hint-lines: 2;
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+/* The numbers stay in view while the board scrolls under them. */
+.ds-game-bar {
+  position: sticky;
+  top: calc(var(--ds-top-h) + 0.5rem);
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-ink) 3%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--ds-ink) 35%, transparent);
+}
+
+.ds-game-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  flex: 1;
+  gap: 0.7rem 1.25rem;
+}
+
+.ds-game-best {
+  display: none;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+}
+
+.ds-game-best b {
+  margin-left: 0.3rem;
+  color: var(--ds-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Narrow: only the numbers stick, in one compact row, and the controls sit
+   under them in the page. */
+@media (max-width: 859px) {
+  .ds-game .ds-roomy {
+    display: none;
+  }
+
+  .ds-game-bar {
+    display: contents;
+  }
+
+  .ds-game-stats {
+    position: sticky;
+    top: calc(var(--ds-top-h) + 0.4rem);
+    z-index: 20;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem 0.6rem;
+    border: 1px solid var(--ds-line);
+    border-radius: 12px;
+    background: var(--ds-surface);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--ds-ink) 3%, transparent), 0 14px 30px -18px color-mix(in srgb, var(--ds-ink) 35%, transparent);
+  }
+
+  .ds-game .ds-game-stats dd {
+    min-height: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .ds-game .ds-game-stats dd span {
+    font-size: var(--ds-t-meta);
+  }
+
+  .ds-game .ds-pips i {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .ds-game-best {
+    display: block;
+    margin-right: auto;
+  }
+
+  .ds-game-controls {
+    align-items: center;
+  }
+
+  .ds-game-controls .ds-button {
+    padding: 0 0.85rem;
+  }
+}
+
+.ds-game-stats div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.ds-game-stats dt {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-micro);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ds-game-stats dd {
+  display: flex;
+  align-items: center;
+  min-height: 1.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ds-game-stats dd span {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+.ds-game-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ds-pips {
+  display: inline-flex;
+  gap: 0.28rem;
+}
+
+.ds-pips i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--ds-accent);
+  border-radius: 50%;
+}
+
+.ds-pips i[data-on] {
+  background: var(--ds-accent);
+}
+
+.ds-button .ds-pips i {
+  border-color: currentColor;
+}
+
+.ds-button .ds-pips i[data-on] {
+  background: currentColor;
+}
+
+/* One line of advice for the state of play, and the reminder that this is a
+   game. The advice has a fixed room, so a longer line never moves the board
+   out from under a finger. */
+.ds-game-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem 1rem;
+  padding: 0.6rem 0.75rem 0.6rem 0.95rem;
+  border: 1px solid var(--ds-accent-line);
+  border-radius: 12px;
+  background: var(--ds-accent-soft);
+}
+
+.ds-game-hint-text {
+  display: grid;
+  align-content: center;
+  min-height: calc(var(--ds-hint-lines) * 1.5em);
+  color: var(--ds-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (min-width: 1200px) {
+  .ds-game {
+    --ds-hint-lines: 1;
+  }
+}
+
+/* On a phone the reminder sits on the box's top edge, like the legend of a
+   fieldset, and the advice has the whole width. */
+@media (max-width: 559px) {
+  .ds-game {
+    gap: 0.75rem;
+  }
+
+  .ds-game-hint {
+    position: relative;
+    margin-top: 0.45rem;
+    padding: 0.95rem 0.85rem 0.65rem;
+  }
+
+  .ds-game-hint .ds-flag {
+    position: absolute;
+    top: 0;
+    left: 0.7rem;
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 379px) {
+  .ds-game {
+    --ds-hint-lines: 3;
+  }
+
+  /* Five numbers still fit across the smallest phone. */
+  .ds-game-stats {
+    gap: 0.3rem;
+    padding-inline: 0.6rem;
+  }
+
+  .ds-game .ds-game-stats dd {
+    font-size: 1rem;
+  }
+
+  .ds-game .ds-pips {
+    gap: 0.2rem;
+  }
+}
+
+.ds-game-won {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem 2rem;
+  align-items: center;
+  padding: 1.25rem 1.35rem;
+  border: 2px solid var(--ds-accent);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+}
+
+.ds-game-won > div {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.ds-game-won-time {
+  font-size: 2.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ds-game-won-stats {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+}
+
+.ds-game-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'queue' 'sites' 'team' 'log';
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.ds-game-queue {
+  grid-area: queue;
+}
+
+.ds-game-sites {
+  grid-area: sites;
+}
+
+.ds-game-team {
+  grid-area: team;
+}
+
+.ds-game-log {
+  grid-area: log;
+}
+
+@media (min-width: 720px) {
+  .ds-game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'queue sites' 'log sites' 'team team';
+    grid-template-rows: auto 1fr auto;
+  }
+}
+
+@media (min-width: 1080px) {
+  .ds-game-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: 'queue sites team' 'log sites team';
+    grid-template-rows: auto 1fr;
+  }
+}
+
+/* The board is four panels. What is listed inside a panel is ruled, never
+   boxed again. */
+.ds-game-col {
+  --ds-col-pad: 1rem;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: var(--ds-col-pad) var(--ds-col-pad) 1.1rem;
+  border: 1px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: var(--ds-shadow);
+}
+
+.ds-game-col h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--ds-t-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ds-game-col h2:not(:first-child) {
+  margin-top: 0.6rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-game-col h2 span {
+  padding: 0 0.42rem;
+  border-radius: 999px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-t-micro);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.ds-game-empty {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-small);
+  line-height: 1.5;
+}
+
+/* A row that needs somebody now is tinted from edge to edge of its panel. */
+.ds-queue li,
+.ds-site {
+  margin: 0 calc(var(--ds-col-pad) * -1);
+  padding: 0.65rem var(--ds-col-pad);
+  border-top: 1px solid var(--ds-line);
+}
+
+.ds-queue li[data-urgent],
+.ds-site[data-state='degraded'] {
+  background: color-mix(in srgb, var(--status-critical) 7%, var(--ds-surface));
+}
+
+.ds-queue li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ds-queue li > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.5rem;
+  min-width: 0;
+}
+
+.ds-queue-id {
+  color: var(--ds-muted);
+  font-family: var(--ds-mono);
+  font-size: var(--ds-t-micro);
+}
+
+.ds-queue-site,
+.ds-site-name {
+  font-family: var(--ds-mono);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ds-queue-note {
+  flex-basis: 100%;
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  line-height: 1.35;
+}
+
+.ds-queue li > .ds-queue-note {
+  flex: none;
+  max-width: 9rem;
+  text-align: right;
+}
+
+.ds-sites {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ds-site {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+/* Two abreast where there is room: the rule between the pair is drawn by the
+   second of them. */
+@container ds-sites (min-width: 22rem) {
+  .ds-sites {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 calc(var(--ds-col-pad) * -1);
+  }
+
+  .ds-site {
+    margin: 0;
+  }
+
+  .ds-site:nth-child(even) {
+    border-left: 1px solid var(--ds-line);
+  }
+}
+
+.ds-game-sites {
+  container: ds-sites / inline-size;
+}
+
+.ds-site-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+}
+
+.ds-site-phase {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  font-weight: 600;
+}
+
+.ds-site-changes {
+  display: grid;
+  gap: 0.3rem;
+  min-height: 2.6rem;
+}
+
+.ds-site-changes li {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--ds-ink-2);
+  font-size: var(--ds-t-meta);
+  line-height: 1.3;
+}
+
+.ds-site-changes li[data-stage='waiting'] {
+  font-weight: 600;
+}
+
+.ds-site-changes code {
+  margin-left: 0.2rem;
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-t-micro);
+}
+
+.ds-site-quiet {
+  color: var(--ds-muted);
+}
+
+.ds-bar {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--ds-line);
+}
+
+.ds-bar span {
+  display: block;
+  height: 100%;
+  background: var(--ds-accent);
+  transform-origin: left center;
+  transition: transform 250ms linear;
+}
+
+.ds-site .ds-mini {
+  width: 100%;
+  min-height: 2rem;
+  font-size: var(--ds-t-meta);
+}
+
+.ds-shop {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ds-shop li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ds-shop b {
+  font-size: var(--ds-t-small);
+}
+
+.ds-shop b span {
+  margin-left: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--ds-accent-soft);
+  color: var(--ds-accent-ink);
+  font-size: var(--ds-t-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-shop p {
+  color: var(--ds-muted);
+  font-size: var(--ds-t-meta);
+  line-height: 1.4;
+}
+
+.ds-log {
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--ds-t-meta);
+  line-height: 1.4;
+}
+
+.ds-log li {
+  color: var(--ds-ink-2);
+}
+
+.ds-log time {
+  margin-right: 0.5rem;
+  color: var(--ds-muted);
+  font-family: var(--ds-mono);
+  font-size: var(--ds-t-micro);
+}
+
+/* ---- narrow windows ------------------------------------------------------ */
+
+/* A narrow window is as often half of a wide screen as it is a small one, and
+   its small print is read from the same chair. Between a phone and a full
+   desktop the two smallest sizes go up a step each, and so does the lettering
+   on the lineage. Faces, weights and tracking stay as they are. A phone keeps
+   its own sizes, which its bars and boards were fitted to, and gives up only
+   what was under 12px. */
+@media (min-width: 30rem) and (max-width: 62rem) {
+  .ds {
+    --ds-t-micro: 0.8125rem;
+    --ds-t-meta: 0.84375rem;
+  }
+
+  .ds-group-label {
+    font-size: 12.5px;
+  }
+
+  .ds-edge-label {
+    font-size: 13px;
+  }
+
+  .ds-node-tag {
+    font-size: 0.78125rem;
+  }
+
+  /* Where five steps abreast have little room (steps.js says when), a step's
+     edges and its mark come in a little, so that its tag is still read whole. */
+  .ds-graph:is([data-fit='snug'], [data-fit='close']) .ds-node {
+    padding-inline: 0.375rem;
+  }
+
+  .ds-graph:is([data-fit='snug'], [data-fit='close']) .ds-node-top {
+    gap: 0.3rem;
+  }
+
+  /* The mark's size is set on the mark itself (parts.jsx), which only this can overrule. */
+  .ds-graph:is([data-fit='snug'], [data-fit='close']) .ds-node .ds-kind {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  .ds-graph[data-fit='snug'] .ds-node-tag {
+    font-size: 0.75rem;
+  }
+
+  /* The small print the building sets, not this floor. */
+  .ds .datatable th,
+  .ds [data-tip]:hover::after {
+    font-size: var(--ds-t-micro);
+  }
+
+  .ds .figure-flag {
+    font-size: 0.75rem;
+  }
+
+  /* A unit beside a large figure is a share of that figure's size, which in a
+     narrow window comes out smaller than anything else here. */
+  .ds .stat-unit {
+    font-size: max(0.45em, 0.75rem);
+  }
+}
+
+@media (max-width: 29.99rem) {
+  .ds-node-tag,
+  .ds .datatable th,
+  .ds .figure-flag,
+  .ds [data-tip]:hover::after {
+    font-size: 0.75rem;
+  }
+
+  .ds .stat-unit {
+    font-size: max(0.45em, 0.75rem);
+  }
+}
+
+/* On a phone the way into the lineage is its drawing and its name. The line
+   under the name is left to the lineage, which says it itself. */
+@media (max-width: 29.99rem) {
+  .ds-deep {
+    column-gap: 0.7rem;
+    padding-inline: 0.6rem 0.7rem;
+  }
+
+  .ds-deep-art {
+    width: 9.25rem;
+    height: auto;
+  }
+
+  .ds-deep-words span {
+    display: none;
+  }
+}
+
+/* The lesson in a narrow window: its count and its way out share a line, and
+   what it says has the whole width under them. Where a browser can, the
+   keyboard takes them in that order too. */
+@media (max-width: 699px) {
+  .ds-coach {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 0.85rem;
+    reading-flow: grid-rows;
+  }
+
+  .ds-coach .ds-flag {
+    justify-self: start;
+    margin-top: 0;
+    align-self: center;
+  }
+
+  .ds-coach-body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ---- touch --------------------------------------------------------------- */
+
+/* Under a finger every control is at least 44px tall. With a mouse the panels
+   stay as dense as a tool should be. */
+@media (pointer: coarse) {
+  .ds-mini,
+  .ds-site .ds-mini,
+  .ds-neighbors button,
+  .ds-coach-hide,
+  .ds-docs-nav button {
+    min-height: 2.75rem;
+  }
+
+  /* The lesson's way out is one short word once the lesson is done. */
+  .ds-coach-hide {
+    min-width: 2.75rem;
+  }
+
+  /* A step's name in the lesson is pressed where it stands in the sentence,
+     and so is the way to bring the lesson back: each takes a finger's height
+     without moving its line. */
+  .ds-coach .ds-textlink {
+    margin-block: -0.7rem;
+    padding-block: 0.7rem;
+  }
+
+  .ds-canvas-foot .ds-textlink {
+    margin-block: -0.8rem;
+    padding-block: 0.8rem;
+  }
+
+  .ds-stepper button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .ds-steps .datatable :is(th, td) {
+    padding-block: 0.7rem;
+  }
+
+  .ds-steps .ds-textlink {
+    margin-block: -0.7rem;
+    padding-block: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-button,
+  .ds-node,
+  .ds-edge,
+  .ds-bar span,
+  .ds-tabs .tab,
+  .ds-orbit-note,
+  .ds-deep,
+  .ds-deep > .ds-arrow {
+    transition: none;
+  }
+
+  /* The cue under the title holds still, complete: every step in place, the
+     harness's ten parts filled, the dotted line run down. The lesson's words
+     change without moving, and the step it asks for keeps its ring. */
+  .ds-deep-step,
+  .ds-deep-part,
+  .ds-deep-reads,
+  .ds-coach-turn,
+  .ds-node[data-next]::after {
+    animation: none;
+  }
+
+  .ds-deep:is(:hover, :focus-visible) > .ds-arrow {
+    transform: none;
+  }
+}
+
+/* Through the open doors the page is a picture, not yet a page: nothing in it
+   shows a scrollbar. */
+.ds-doorway * {
+  scrollbar-width: none;
+}
+
+.ds-doorway *::-webkit-scrollbar {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .ds-kind,
+  .ds-strip i,
+  .ds-bar span,
+  .ds-pips i {
+    forced-color-adjust: none;
+  }
+}

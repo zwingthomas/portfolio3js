@@ -1,0 +1,3563 @@
+/* Traxii, floor 3: a model card on warm paper.
+ *
+ * Ink carries almost everything. One ochre accent marks what can be pressed
+ * and what the project said in its own words; red is kept for the two buttons
+ * that break the stepper, and green for a cycle that landed.
+ *
+ * A box means an object: a panel of figures, a node in a diagram, a control.
+ * Lists and paragraphs are set on the paper itself, with hairlines.
+ *
+ * Type sizes, weights and tracking come from the scales below and from nowhere
+ * else. Lengths sit on a 2px grid (multiples of 0.125rem).
+ */
+
+.traxii {
+  /* paper and ink */
+  --tx-page: #fffdf7;
+  --tx-card: #ffffff;
+  --tx-wash: #f9f4e7;
+  --tx-wash-2: #f2ebd9;
+  --tx-ink: #1e1a13;
+  --tx-ink-press: #000000;
+  --tx-body: #38332a;
+  --tx-muted: #6b6455;
+  --tx-hint: #7b7363;
+  /* Pencil. Also the edge of anything typed into: 3.6 to 1 against the paper. */
+  --tx-rest: #8f8674;
+  --tx-line: #eae3d1;
+  --tx-line-2: #d8ceb7;
+  --tx-accent: #b4530a;
+  --tx-accent-deep: #8c3f05;
+  --tx-accent-bright: #f3a94a;
+  --tx-accent-wash: #fcf1df;
+  --tx-accent-line: #f0d2a6;
+  --tx-bad: #b3261e;
+  --tx-bad-wash: #fdf2f0;
+  --tx-bad-line: #efc6c1;
+  --tx-on-bad: #ffffff;
+  --tx-good: #1c6b2a;
+  --tx-good-wash: #eff7ef;
+  --tx-good-line: #bedbc1;
+
+  /* type: two families, one scale */
+  --tx-sans: "Manrope Variable", "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tx-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --tx-t-micro: 0.6875rem; /* 11  capital labels, the drawing's lettering */
+  --tx-t-xs: 0.75rem; /* 12  captions, notes, metadata */
+  --tx-t-sm: 0.8125rem; /* 13  secondary text in panels */
+  --tx-t-ui: 0.875rem; /* 14  controls, tables, navigation */
+  --tx-t-md: 0.9375rem; /* 15  dense reading inside diagrams and lists */
+  --tx-t-body: 1.0625rem; /* 17  prose */
+  --tx-t-h3: 1.125rem; /* 18 */
+  --tx-t-lede: 1.1875rem; /* 19 */
+  --tx-t-h2: 1.5rem; /* 24 */
+  --tx-t-stat: 1.625rem; /* 26 */
+  --tx-t-tagline: clamp(1.0625rem, 0.96rem + 0.5vw, 1.25rem);
+  --tx-t-title: clamp(1.625rem, 1.35rem + 1.1vw, 2rem);
+  --tx-t-display: clamp(2.25rem, 1.5rem + 3.4vw, 3.375rem);
+  --tx-w-mid: 550;
+  --tx-w-semi: 650;
+  --tx-w-bold: 750;
+  --tx-w-black: 800;
+  --tx-track-display: -0.04em;
+  --tx-track-head: -0.025em;
+  --tx-track-sub: -0.015em;
+  --tx-track-caps: 0.08em;
+
+  /* measure: about 72 characters of prose; figures in the docs run wider */
+  --tx-measure: 36rem;
+  --tx-figure: 46rem;
+
+  --tx-gutter: 1.25rem;
+  --tx-r-lg: 14px;
+  --tx-r-md: 10px;
+  --tx-r-sm: 6px;
+  --tx-shadow: 0 1px 0 #1e1a1308, 0 10px 26px -20px #1e1a1359;
+  --tx-shadow-lift: 0 12px 22px -18px #1e1a1399;
+  --tx-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Where things stop under the stuck tab bar. */
+  --tx-stick: 3.875rem;
+
+  /* the landing the building adds under every floor */
+  --landing-bg: var(--tx-wash);
+  --landing-ink: var(--tx-ink);
+  --landing-muted: var(--tx-muted);
+  --landing-line: var(--tx-line-2);
+  --landing-accent: var(--tx-accent);
+  --landing-card: var(--tx-page);
+  --landing-radius: var(--tx-r-lg);
+
+  /* the shared charts, in this floor's inks */
+  --viz-surface: var(--tx-card);
+  --viz-ink: var(--tx-ink);
+  --viz-muted: var(--tx-muted);
+  --viz-grid: var(--tx-line);
+  --viz-axis: #c9bfa7;
+  --viz-track: var(--tx-wash-2);
+  --viz-tip: var(--tx-ink);
+  --viz-tip-ink: var(--tx-page);
+  --series-1: var(--tx-ink);
+  --status-good: var(--tx-good);
+  --status-critical: var(--tx-bad);
+  --status-idle: var(--tx-rest);
+
+  --code-bg: #211c15;
+  --code-ink: #f3ebda;
+  --code-line: #ffffff1f;
+  --code-muted: #b9ae95;
+  --code-radius: var(--tx-r-md);
+
+  background: var(--tx-page);
+  color: var(--tx-body);
+  font-family: var(--tx-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  caret-color: var(--tx-accent);
+}
+
+.traxii ::selection {
+  background: var(--tx-accent-line);
+  color: var(--tx-ink);
+}
+
+.traxii :is(button, input, select, textarea):focus-visible,
+.traxii [tabindex]:focus-visible {
+  outline: 2px solid var(--tx-accent);
+  outline-offset: 2px;
+}
+
+/* Whatever takes the focus stays clear of the stuck tab bar above it and of
+   the building's dock below it. */
+.traxii :is(button, input, select, textarea, [tabindex]) {
+  scroll-margin: 4.5rem 0 5.5rem;
+}
+
+.traxii :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.traxii :is(.tx-docnav, .datatable-wrap, .code pre) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tx-line-2) transparent;
+}
+
+/* Seen through the elevator doors the page is a picture: no scrollbars of its own. */
+.tx-doorway :is(.tx-docnav, .datatable-wrap, .code pre) {
+  scrollbar-width: none;
+}
+
+.tx-doorway :is(.tx-docnav, .datatable-wrap, .code pre)::-webkit-scrollbar {
+  display: none;
+}
+
+.tx-wrap {
+  width: min(72rem, calc(100% - 2 * var(--tx-gutter)));
+  margin-inline: auto;
+}
+
+.tx-icon {
+  flex: none;
+}
+
+/* ---- top bar ----------------------------------------------------------- */
+
+.tx-top {
+  border-bottom: 1px solid var(--tx-line);
+  background: var(--tx-page);
+}
+
+.tx-top-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.25rem;
+}
+
+.tx-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--tx-ink);
+}
+
+.tx-mark {
+  color: var(--tx-accent);
+}
+
+.tx-brand-name {
+  font-size: var(--tx-t-body);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-head);
+}
+
+.tx-brand-what {
+  margin-left: 0.25rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--tx-line-2);
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  font-weight: var(--tx-w-semi);
+}
+
+.tx-top-nav {
+  display: flex;
+  gap: 0.125rem;
+  margin-right: -0.75rem;
+}
+
+.tx-top-nav button {
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-bold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 130ms linear, color 130ms linear;
+}
+
+.tx-top-nav button:hover {
+  background: var(--tx-wash);
+  color: var(--tx-ink);
+}
+
+.tx-top-nav button:active {
+  background: var(--tx-wash-2);
+}
+
+/* ---- header ------------------------------------------------------------
+ * The name on the left, the drawing on the right. The header is a size
+ * container so the drawing can know how far the page's edge is.
+ */
+
+.tx-head {
+  container-type: inline-size;
+  padding: 1.75rem 0 1.5rem;
+  overflow-x: clip;
+}
+
+.tx-head-inner {
+  display: grid;
+  grid-template-columns: auto minmax(19rem, 1fr) minmax(0, 35rem);
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    'mono title loop'
+    '.    point loop'
+    '.    main  loop'
+    '.    acts  loop'
+    '.    deep  loop';
+  align-items: start;
+  column-gap: 1.25rem;
+}
+
+.tx-monogram {
+  grid-area: mono;
+  margin-top: 0.125rem;
+  border-radius: var(--tx-r-lg);
+  box-shadow: var(--tx-shadow);
+}
+
+img.tx-monogram {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+
+.tx-monogram-tile {
+  fill: var(--tx-ink);
+}
+
+.tx-monogram-dot {
+  fill: var(--tx-accent-bright);
+}
+
+.tx-monogram-stem {
+  fill: var(--tx-page);
+}
+
+.tx-head-title {
+  grid-area: title;
+  min-width: 0;
+}
+
+.tx-head-point {
+  grid-area: point;
+  min-width: 0;
+}
+
+.tx-head-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.tx-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.375rem;
+  margin: 0 0 0.25rem;
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-ui);
+}
+
+.tx-path b {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-semi);
+}
+
+.tx-path i {
+  color: var(--tx-rest);
+  font-style: normal;
+}
+
+.tx-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: 999px;
+  color: var(--tx-muted);
+  font-family: var(--tx-sans);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.tx-path .tx-private {
+  margin-left: 0.375rem;
+}
+
+.traxii h1 {
+  margin: 0;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-display);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-display);
+  line-height: 1;
+}
+
+/* The card in one line: what Traxii is, for a reader who goes no further. */
+.tx-tagline {
+  max-width: 31rem;
+  margin: 0.5rem 0 0.625rem;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-tagline);
+  font-weight: var(--tx-w-semi);
+  letter-spacing: var(--tx-track-sub);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+/* The three counts behind that line, said in passing the way the card says
+   its metadata: a run of plain text, with the figures in ink. */
+.tx-proof {
+  max-width: 31rem;
+  margin: 0 0 1rem;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-ui);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.tx-proof b {
+  color: var(--tx-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--tx-w-bold);
+  white-space: nowrap;
+}
+
+.tx-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tx-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: 999px;
+  background: var(--tx-card);
+  color: var(--tx-body);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+  line-height: 1;
+}
+
+.tx-tag[data-group='kind'] {
+  border-color: var(--tx-accent-line);
+  background: var(--tx-accent-wash);
+  color: var(--tx-accent-deep);
+}
+
+.tx-tag[data-group='lang'] {
+  font-family: var(--tx-mono);
+  font-weight: 600;
+}
+
+.tx-tag .status {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.tx-meta {
+  margin: 0.875rem 0 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+}
+
+.tx-head-actions {
+  grid-area: acts;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 11rem));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+/* ---- the way into the stepper -------------------------------------------
+ * One cycle of the Runs tab, drawn as the figure beside it is drawn: a single
+ * pen line. It is a ruled strip on the paper, and the whole strip is the
+ * button. The line is drawn when the strip arrives and again when it is
+ * pointed at or takes the focus; then it rests, finished.
+ */
+
+.tx-deep {
+  grid-area: deep;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.875rem;
+  width: 100%;
+  max-width: 31rem;
+  margin-top: 1.125rem;
+  padding: 0.625rem 0.375rem 0.625rem 0.25rem;
+  border: solid var(--tx-line-2);
+  border-width: 1px 0;
+  background: none;
+  color: var(--tx-accent);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 130ms linear;
+}
+
+.tx-deep:hover {
+  background: var(--tx-wash);
+}
+
+.tx-deep:active {
+  background: var(--tx-wash-2);
+}
+
+.tx-deep-words {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.tx-deep-words b {
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-black);
+  line-height: 1.25;
+}
+
+.tx-deep-words span {
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  line-height: 1.35;
+}
+
+.tx-deep:hover .tx-deep-words b {
+  color: var(--tx-accent-deep);
+}
+
+.tx-deep > .tx-icon {
+  transition: transform 180ms var(--tx-ease);
+}
+
+.tx-deep:is(:hover, :focus-visible) > .tx-icon {
+  transform: translateX(2px);
+}
+
+/* The drawing. `--at` is how far along the line a step is, and `--gate` how
+   far the gate is, so each mark is inked as the pen reaches it. It is drawn
+   afresh each time it plays, so it is never the thing pressed: a press goes
+   to the strip round it, which stays. */
+.tx-deep-art {
+  --start: 160ms;
+  --draw: 1150ms;
+  width: 10.25rem;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Seen through the cab's doors the page is a picture, and so is this. */
+.tx-deep-art[data-still] * {
+  animation: none;
+}
+
+.tx-deep-line {
+  fill: none;
+  stroke: var(--tx-ink);
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  animation: tx-deep-draw var(--draw) linear var(--start) backwards;
+}
+
+.tx-deep-station {
+  fill: var(--tx-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tx-deep-pop 220ms var(--tx-ease) calc(var(--start) + var(--at) * var(--draw)) backwards;
+}
+
+/* The agent's two steps are drawn as the agent's boxes are: in the accent, open. */
+.tx-deep-station[data-lane='agent'] {
+  fill: var(--tx-page);
+  stroke: var(--tx-accent);
+  stroke-width: 1.3;
+}
+
+.tx-deep-hoop {
+  fill: none;
+  stroke: var(--tx-ink);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tx-deep-struck 460ms var(--tx-ease) calc(var(--start) + var(--gate) * var(--draw) - 90ms) backwards;
+}
+
+/* A cycle: it rests at the end of the line, green, as a landed one rests on
+   the log. Where a browser can move it along the line, it rides the line as
+   the pen draws it and takes its colour at the gate. */
+.tx-deep-rider {
+  fill: var(--tx-good);
+  stroke: var(--tx-page);
+  stroke-width: 1.4;
+  transform: translate(var(--end-x), var(--end-y));
+}
+
+@supports (offset-path: path('M0 0 L1 1')) {
+  .tx-deep-rider {
+    transform: none;
+    offset-path: var(--path);
+    offset-distance: 100%;
+    offset-rotate: 0deg;
+    animation:
+      tx-deep-ride var(--draw) linear var(--start) backwards,
+      tx-deep-ink 180ms linear calc(var(--start) + var(--gate) * var(--draw)) backwards;
+  }
+}
+
+@keyframes tx-deep-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes tx-deep-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes tx-deep-struck {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes tx-deep-ride {
+  from {
+    offset-distance: 0%;
+  }
+}
+
+@keyframes tx-deep-ink {
+  from {
+    fill: var(--tx-ink);
+  }
+}
+
+/* ---- the loop, drawn ---------------------------------------------------
+ * The card's figure. The plate keeps the proportions; the stage inside it
+ * runs on to the edge of the page, so the cycle log leaves the sheet instead
+ * of stopping at a margin. The scene puts the station names where the
+ * stations are.
+ */
+
+.tx-orbit {
+  --tx-orbit-landed: var(--tx-good);
+  --tx-bleed: max(var(--tx-gutter), (100cqw - 72rem) / 2);
+  grid-area: loop;
+  align-self: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.tx-orbit-plate {
+  position: relative;
+  aspect-ratio: 2 / 1;
+}
+
+.tx-orbit .tx-orbit-stage {
+  position: absolute;
+  inset: 0 calc(-1 * var(--tx-bleed)) 0 0;
+}
+
+.tx-orbit-stage .stage-canvas {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3.5rem), transparent);
+}
+
+.tx-orbit-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-micro);
+  font-weight: 600;
+  letter-spacing: var(--tx-track-caps);
+  line-height: 1;
+  text-shadow: 0 0 2px var(--tx-page), 0 0 4px var(--tx-page), 0 0 6px var(--tx-page);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 500ms var(--tx-ease) 250ms;
+}
+
+.tx-orbit-stage[data-ready] .tx-orbit-tag {
+  opacity: 1;
+}
+
+.tx-orbit-tag i {
+  color: var(--tx-ink);
+  font-style: normal;
+  font-weight: var(--tx-w-bold);
+}
+
+/* Which corner of a name sits on its station. */
+.tx-orbit-tag[data-at='step-0'],
+.tx-orbit-tag[data-at='step-1'] {
+  translate: 0 -50%;
+}
+
+.tx-orbit-tag[data-at='step-2'] {
+  translate: -50% -100%;
+}
+
+.tx-orbit-tag[data-at='step-3'] {
+  translate: -100% -50%;
+}
+
+/* The scene moves this one along (--tx-tag-shift) where the log's name
+   needs the room. */
+.tx-orbit-tag[data-at='step-4'] {
+  translate: calc(-1.2em - var(--tx-tag-shift, 0px)) 0;
+}
+
+.tx-orbit-tag[data-at='log'] {
+  translate: -100% 0;
+}
+
+/* Where the sheet is too small for it beside the last station's name even
+   so, the scene stands it over the log instead, and marks it so. */
+.tx-orbit-tag[data-at='log'][data-over] {
+  translate: -100% -100%;
+}
+
+/* The drawing's own title, in the corner a plotter would sign. */
+.tx-orbit-title {
+  top: 0.125rem;
+  right: calc(var(--tx-bleed) + 0.125rem);
+  left: auto;
+}
+
+/* The key, the caption and the pause describe the drawing, so they arrive
+   with it, and stay away if it never comes (no WebGL). */
+.tx-orbit-cap {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  line-height: 1.45;
+  transition: opacity 500ms var(--tx-ease) 250ms;
+}
+
+.tx-orbit:not(:has(.tx-orbit-stage[data-ready])) .tx-orbit-cap {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.tx-orbit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tx-orbit-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  color: var(--tx-body);
+  font-weight: var(--tx-w-semi);
+}
+
+.tx-orbit-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.tx-orbit-key span::before {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tx-ink);
+  content: '';
+}
+
+.tx-orbit-key [data-mark='landed']::before {
+  background: var(--tx-orbit-landed);
+}
+
+.tx-orbit-key [data-mark='missed']::before {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--tx-ink);
+}
+
+.tx-orbit-pause {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.75rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: 999px;
+  background: none;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+  cursor: pointer;
+  transition: border-color 130ms linear, color 130ms linear;
+}
+
+.tx-orbit-pause:hover {
+  border-color: var(--tx-ink);
+  color: var(--tx-ink);
+}
+
+.tx-orbit-pause:active {
+  background: var(--tx-wash);
+}
+
+@media print {
+  .tx-orbit {
+    display: none;
+  }
+}
+
+/* ---- buttons and links ------------------------------------------------- */
+
+.tx-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+  color: var(--tx-ink);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-bold);
+  line-height: 1.1;
+  cursor: pointer;
+  transition: border-color 130ms linear, background-color 130ms linear;
+}
+
+.tx-btn:hover:not(:disabled, [aria-disabled='true']) {
+  border-color: var(--tx-ink);
+}
+
+.tx-btn:active:not(:disabled, [aria-disabled='true']) {
+  background: var(--tx-wash);
+}
+
+.tx-btn[data-kind='primary'] {
+  border-color: var(--tx-ink);
+  background: var(--tx-ink);
+  color: var(--tx-page);
+}
+
+.tx-btn[data-kind='primary']:is(:hover, :active):not(:disabled, [aria-disabled='true']) {
+  border-color: var(--tx-ink-press);
+  background: var(--tx-ink-press);
+}
+
+.tx-btn[data-wide] {
+  width: 100%;
+}
+
+/* A button that is only held for a moment (a request on its way) is marked
+   aria-disabled instead, so the keyboard does not lose its place on it. */
+.tx-btn:is(:disabled, [aria-disabled='true']) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A key's cap beside the name of what it does. */
+.tx-kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.125rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: inherit;
+  opacity: 0.6;
+}
+
+.tx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 1.875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tx-accent);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-bold);
+  cursor: pointer;
+}
+
+.tx-link:hover {
+  color: var(--tx-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tx-link .tx-icon {
+  transition: transform 180ms var(--tx-ease);
+}
+
+.tx-link:hover .tx-icon {
+  transform: translateX(2px);
+}
+
+.tx-inline {
+  /* Room for a fingertip above and below the words, without moving the line. */
+  margin-block: -0.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--tx-accent);
+  font: inherit;
+  font-weight: var(--tx-w-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.tx-inline:hover {
+  color: var(--tx-accent-deep);
+}
+
+/* ---- tabs -------------------------------------------------------------- */
+
+.tx-tabbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  border-bottom: 1px solid var(--tx-line);
+  background: var(--tx-page);
+}
+
+.traxii .tabs {
+  gap: 0.125rem;
+  margin: 0 -0.875rem -1px;
+}
+
+.traxii .tab {
+  min-height: 3rem;
+  padding: 0 0.875rem;
+  border-bottom: 2px solid transparent;
+  color: var(--tx-muted);
+  font-family: inherit;
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-bold);
+  transition: color 130ms linear;
+}
+
+.traxii .tab:hover {
+  color: var(--tx-ink);
+}
+
+.traxii .tab[aria-selected='true'] {
+  border-bottom-color: var(--tx-accent);
+  color: var(--tx-ink);
+}
+
+.traxii .tab:focus-visible {
+  outline-offset: -4px;
+}
+
+.traxii .tab-count {
+  padding: 0.125rem 0.375rem;
+  border-radius: 999px;
+  background: var(--tx-wash-2);
+  color: var(--tx-muted);
+  font-size: var(--tx-t-micro);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--tx-w-bold);
+  line-height: 1.3;
+}
+
+.tx-stage {
+  padding: 2rem 0 3.5rem;
+  /* A tab opened from elsewhere on the page lands just under the stuck tab bar. */
+  scroll-margin-top: 3rem;
+}
+
+/* ---- panels: the boxes that hold figures ------------------------------- */
+
+.tx-panel {
+  min-width: 0;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid var(--tx-line);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-card);
+  box-shadow: var(--tx-shadow);
+}
+
+.tx-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.875rem;
+}
+
+.tx-panel-head h2,
+.tx-panel .figure-title {
+  margin: 0;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-caps);
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.tx-panel-head > span:not(.tx-private) {
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+}
+
+.tx-panel-note {
+  margin: 0.75rem 0 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  line-height: 1.45;
+}
+
+.tx-panel .tx-link {
+  margin-top: 0.5rem;
+}
+
+.traxii .figure-switch button {
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-semi);
+}
+
+.traxii .figure-note,
+.traxii .legend {
+  font-size: var(--tx-t-sm);
+}
+
+/* ---- the Card tab ------------------------------------------------------
+ * Two columns: the account at a reading measure, the figures beside it. On a
+ * narrow screen the rail's boxes join the one column, the key figures first.
+ */
+
+.tx-card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 37rem) minmax(21rem, 27rem);
+  grid-template-areas:
+    'open rail'
+    'main rail';
+  justify-content: space-between;
+  align-items: start;
+  column-gap: 3rem;
+}
+
+.tx-card-open {
+  grid-area: open;
+}
+
+.tx-card-open > :last-child {
+  margin-bottom: 0;
+}
+
+.tx-card-main {
+  grid-area: main;
+}
+
+.tx-card-main > h2:first-child {
+  margin-top: 1.75rem;
+}
+
+/* Real pictures from the gallery. Each keeps its own proportions; a wide
+   first one leads at the full width and the rest follow in a row. */
+.tx-shots {
+  display: grid;
+  grid-template-columns: repeat(var(--tx-shot-columns, 3), minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 0.875rem;
+  max-width: var(--tx-measure);
+  margin: 1rem 0 1.5rem;
+}
+
+.tx-shot {
+  min-width: 0;
+  margin: 0;
+}
+
+.tx-shot[data-lead] {
+  grid-column: 1 / -1;
+}
+
+.tx-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-wash);
+  box-shadow: var(--tx-shadow);
+}
+
+.tx-shot figcaption {
+  margin-top: 0.5rem;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.tx-rail {
+  grid-area: rail;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tx-rail-rest {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tx-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 0.875rem;
+}
+
+.tx-figures .stat {
+  gap: 0.125rem;
+}
+
+.tx-figures .stat-label {
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-semi);
+}
+
+.tx-figures .stat-value {
+  font-size: var(--tx-t-stat);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-head);
+}
+
+.tx-figures .stat-unit {
+  margin-left: 0.0625rem;
+  font-size: 0.7em;
+}
+
+.tx-figures .stat-note {
+  font-size: var(--tx-t-xs);
+}
+
+.tx-rails thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tx-rails .datatable {
+  font-size: var(--tx-t-sm);
+}
+
+.tx-rails .datatable td {
+  padding-block: 0.5rem;
+}
+
+.tx-rails .datatable tr:first-child td {
+  padding-top: 0;
+}
+
+.tx-rails .datatable td[data-align='end'] {
+  width: 4.5rem;
+  color: var(--tx-ink);
+  font-family: var(--tx-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+/* A short list of names and what each one is. */
+.tx-defs {
+  margin: 0;
+  border-top: 1px solid var(--tx-line);
+}
+
+.tx-defs > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--tx-line);
+  font-size: var(--tx-t-sm);
+  line-height: 1.45;
+}
+
+.tx-defs dt {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-defs dd {
+  margin: 0;
+  color: var(--tx-body);
+}
+
+.tx-defs dd span {
+  display: block;
+  color: var(--tx-muted);
+}
+
+.tx-panel .tx-defs {
+  margin-bottom: 1rem;
+}
+
+.tx-parts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tx-parts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--tx-line);
+  font-size: var(--tx-t-sm);
+  line-height: 1.4;
+}
+
+.tx-parts li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tx-parts .tx-icon {
+  color: var(--tx-accent);
+}
+
+.tx-parts code {
+  color: var(--tx-ink);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-sm);
+  font-weight: 600;
+}
+
+.tx-parts span {
+  grid-column: 2;
+  color: var(--tx-muted);
+}
+
+/* ---- prose ------------------------------------------------------------- */
+
+.tx-prose {
+  min-width: 0;
+  color: var(--tx-body);
+  font-size: var(--tx-t-body);
+  line-height: 1.65;
+}
+
+.tx-prose > :is(p, ul, ol, dl, h2, h3) {
+  max-width: var(--tx-measure);
+}
+
+.tx-prose > p {
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+.tx-prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tx-line);
+  color: var(--tx-ink);
+  font-size: var(--tx-t-h2);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-head);
+  line-height: 1.2;
+}
+
+.tx-prose h3 {
+  margin: 2rem 0 0.5rem;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-h3);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-sub);
+  line-height: 1.3;
+}
+
+.tx-prose code {
+  font-family: var(--tx-mono);
+  font-size: 0.86em;
+}
+
+.tx-lede,
+.tx-prose > p.tx-lede {
+  max-width: var(--tx-measure);
+  color: var(--tx-ink);
+  font-size: var(--tx-t-lede);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* What the project said in its own words: a slip in the accent's paper, led
+   by its quotation mark. */
+.tx-quote {
+  position: relative;
+  max-width: var(--tx-measure);
+  margin: 1.5rem 0 1.75rem;
+  padding: 1rem 1.25rem 0.875rem 3.25rem;
+  border: 1px solid var(--tx-accent-line);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-accent-wash);
+}
+
+.tx-quote::before,
+.tx-runs-more blockquote::before {
+  content: '\201c';
+  position: absolute;
+  left: 1rem;
+  top: 0.625rem;
+  color: var(--tx-accent);
+  font-size: 2.75rem;
+  font-weight: var(--tx-w-black);
+  line-height: 1;
+}
+
+.tx-quote blockquote {
+  margin: 0;
+}
+
+.tx-quote blockquote p {
+  margin: 0 0 0.25rem;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-h3);
+  font-weight: var(--tx-w-bold);
+  letter-spacing: var(--tx-track-sub);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.tx-quote figcaption {
+  margin-top: 0.375rem;
+  color: var(--tx-accent-deep);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-steps {
+  display: grid;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: tx-step;
+}
+
+.tx-steps li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 2.875rem;
+  border-bottom: 1px solid var(--tx-line);
+  counter-increment: tx-step;
+}
+
+.tx-steps li:last-child {
+  border-bottom: 0;
+}
+
+.tx-steps li::before {
+  content: counter(tx-step);
+  position: absolute;
+  left: 0;
+  top: 0.875rem;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  background: var(--tx-ink);
+  color: var(--tx-page);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-sm);
+  font-weight: 600;
+}
+
+.tx-steps p {
+  margin: 0 0 0.125rem;
+  text-wrap: pretty;
+}
+
+/* The way from reading about the loop to running it. */
+.tx-prose > .tx-try {
+  margin: 1.25rem 0 0;
+}
+
+.tx-list {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.tx-list li {
+  margin-bottom: 0.375rem;
+  padding-left: 0.25rem;
+}
+
+.tx-list li::marker {
+  color: var(--tx-accent);
+  font-weight: var(--tx-w-bold);
+}
+
+/* Statements, one to a line, ruled. */
+.tx-limits,
+.tx-rail-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  border-top: 1px solid var(--tx-line);
+  list-style: none;
+}
+
+.tx-limits li,
+.tx-rail-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--tx-line);
+  text-wrap: pretty;
+}
+
+.tx-limits b,
+.tx-rail-list b {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-rail-list {
+  margin-block: 1.25rem 1.5rem;
+}
+
+.tx-rail-list b {
+  display: block;
+}
+
+/* One rule between rows, and the section's own rule above its heading: a
+   list never draws a second line under a heading or above the next one. */
+.tx-prose :is(h2, h3) + :is(.tx-roles, .tx-limits, .tx-rail-list) {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.tx-prose :is(h2, h3) + .tx-roles > div:first-child,
+.tx-prose :is(h2, h3) + :is(.tx-limits, .tx-rail-list) > li:first-child {
+  padding-top: 0.25rem;
+}
+
+:is(.tx-limits, .tx-rail-list) > li:last-child,
+.tx-roles > div:last-child {
+  border-bottom: 0;
+}
+
+/* ---- the Docs tab ------------------------------------------------------ */
+
+.tx-docs {
+  display: grid;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 3.25rem;
+  scroll-margin-top: var(--tx-stick);
+}
+
+.tx-docnav {
+  position: sticky;
+  top: var(--tx-stick);
+  display: grid;
+  gap: 1.25rem;
+  max-height: calc(100vh - 6.5rem);
+  max-height: calc(100dvh - 6.5rem);
+  overflow-y: auto;
+}
+
+.tx-docnav-group p {
+  margin: 0 0 0.5rem;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-micro);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-caps);
+  text-transform: uppercase;
+}
+
+.tx-docnav ul {
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--tx-line-2);
+  list-style: none;
+}
+
+.tx-docnav button {
+  display: block;
+  width: calc(100% + 1px);
+  min-height: 2.125rem;
+  margin-left: -1px;
+  padding: 0.25rem 0.875rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-semi);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: color 130ms linear;
+}
+
+.tx-docnav button:hover {
+  color: var(--tx-ink);
+}
+
+.tx-docnav button[aria-current='page'] {
+  border-left-color: var(--tx-accent);
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-docnav button:focus-visible {
+  outline-offset: -2px;
+}
+
+.tx-docselect {
+  display: none;
+  gap: 0.375rem;
+}
+
+.tx-docselect span {
+  color: var(--tx-muted);
+  font-size: var(--tx-t-micro);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-caps);
+  text-transform: uppercase;
+}
+
+.tx-docselect select {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tx-rest);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+  color: var(--tx-ink);
+  font-size: 1rem;
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-doc h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  font-size: var(--tx-t-title);
+  letter-spacing: var(--tx-track-head);
+}
+
+/* Tables, diagrams and code run a little wider than the text they sit in. */
+.tx-doc > :is(.datatable-wrap, .tx-diagram, .code, .tx-duties, .tx-roles, .tx-layers, .tx-doc-stats, .tx-doc-pager) {
+  max-width: var(--tx-figure);
+}
+
+.tx-doc .datatable-wrap {
+  margin: 1rem 0 1.5rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--tx-line);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-card);
+}
+
+.tx-doc .datatable {
+  min-width: 27rem;
+  font-size: var(--tx-t-ui);
+  line-height: 1.45;
+}
+
+.tx-doc .tx-wide .datatable {
+  min-width: 42rem;
+}
+
+.tx-doc .datatable caption {
+  padding-top: 0.5rem;
+}
+
+.tx-doc .datatable tbody tr:last-child :is(td, th) {
+  border-bottom: 0;
+}
+
+.tx-doc .datatable :is(td, th):last-child {
+  padding-right: 0;
+}
+
+.tx-doc .datatable code {
+  color: var(--tx-ink);
+  font-weight: 600;
+}
+
+.tx-matrix thead th {
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tx-matrix th[scope='row'] {
+  color: var(--tx-ink);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-black);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.tx-matrix td {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-matrix td[data-empty] {
+  color: var(--tx-muted);
+  font-weight: 400;
+}
+
+.tx-doc .code {
+  margin: 1rem 0 1.5rem;
+}
+
+.tx-doc-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--tx-line);
+}
+
+.tx-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 3.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+  color: var(--tx-ink);
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-black);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 130ms linear, background-color 130ms linear;
+}
+
+.tx-pager:hover {
+  border-color: var(--tx-accent);
+}
+
+.tx-pager:active {
+  background: var(--tx-wash);
+}
+
+.tx-pager[data-side='next'] {
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.tx-pager span {
+  display: grid;
+  min-width: 0;
+}
+
+.tx-pager small {
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-pager .tx-icon {
+  color: var(--tx-accent);
+  transition: transform 180ms var(--tx-ease);
+}
+
+.tx-pager[data-side='next']:hover .tx-icon {
+  transform: translateX(2px);
+}
+
+.tx-pager[data-side='previous']:hover .tx-icon {
+  transform: translateX(-2px);
+}
+
+/* ---- diagrams: drawn on the paper, captioned underneath ---------------- */
+
+.tx-diagram {
+  margin: 1.5rem 0 1.75rem;
+}
+
+.tx-diagram figcaption {
+  margin-top: 0.75rem;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  line-height: 1.45;
+}
+
+.tx-loop,
+.tx-pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tx-pipeline {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* A node: its name, who or where, and one line about it. */
+.tx-loop li,
+.tx-pipeline li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem 0.75rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-wash);
+  font-size: var(--tx-t-sm);
+  line-height: 1.4;
+}
+
+.tx-loop li[data-who='agent'] {
+  border-color: var(--tx-accent);
+  border-style: dashed;
+  background: var(--tx-card);
+}
+
+.tx-loop li + li::before,
+.tx-pipeline li + li::before {
+  content: '';
+  position: absolute;
+  left: calc(-0.75rem - 1px);
+  top: 50%;
+  width: 0.75rem;
+  border-top: 1.5px solid var(--tx-line-2);
+}
+
+.tx-loop b,
+.tx-pipeline b {
+  color: var(--tx-ink);
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-node-n {
+  margin-right: 0.375rem;
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+  font-weight: 600;
+}
+
+.tx-node-who {
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-semi);
+}
+
+.tx-loop li[data-who='agent'] .tx-node-who {
+  color: var(--tx-accent-deep);
+}
+
+.tx-node-text {
+  margin-top: 0.25rem;
+  color: var(--tx-body);
+}
+
+/* The task state machine, as a diagram and as the stepper's progress bar. */
+.tx-track-line {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem 1.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tx-state;
+}
+
+.tx-state {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.125rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+}
+
+.tx-track-line .tx-state {
+  counter-increment: tx-state;
+}
+
+.tx-track-line .tx-state + .tx-state::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.125rem - 1px);
+  top: 50%;
+  width: 1.125rem;
+  border-top: 1.5px solid var(--tx-line-2);
+}
+
+.tx-track-line .tx-state + .tx-state::after {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: calc(50% - 3.25px);
+  border: 4px solid transparent;
+  border-right: 0;
+  border-left: 6px solid var(--tx-line-2);
+}
+
+.tx-state-name {
+  color: var(--tx-ink);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tx-track-line .tx-state-name::before {
+  content: counter(tx-state) ' ';
+  color: var(--tx-muted);
+  font-weight: 500;
+}
+
+.tx-state-name .tx-icon {
+  display: inline-block;
+  margin-right: 0.375rem;
+  color: var(--tx-good);
+  stroke-width: 2.2;
+  vertical-align: -1px;
+}
+
+.tx-state-role {
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  line-height: 1.3;
+}
+
+.tx-state[data-mark='past'] {
+  background: var(--tx-wash);
+}
+
+.tx-track-line .tx-state[data-mark='past'] .tx-state-name::before {
+  content: none;
+}
+
+.tx-state[data-mark='now'] {
+  border-color: var(--tx-accent);
+  background: var(--tx-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--tx-accent);
+}
+
+.tx-state[data-mark='ahead'] {
+  border-style: dashed;
+  background: none;
+}
+
+.tx-state[data-mark='ahead'] .tx-state-name {
+  color: var(--tx-muted);
+}
+
+.tx-state[data-mark='stuck'] {
+  border-color: var(--tx-bad);
+  background: var(--tx-bad-wash);
+}
+
+.tx-track .tx-track-exit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+  margin: 0.75rem 0 0;
+}
+
+.tx-state-blocked {
+  min-height: 2.125rem;
+  padding: 0.25rem 0.625rem;
+  border-style: dashed;
+}
+
+.tx-state-blocked[data-mark='now'] {
+  border-color: var(--tx-bad);
+  border-style: solid;
+  background: var(--tx-bad);
+  box-shadow: none;
+}
+
+.tx-state-blocked[data-mark='now'] .tx-state-name {
+  color: var(--tx-on-bad);
+}
+
+.tx-track-note {
+  flex: 1 1 14rem;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  line-height: 1.4;
+}
+
+.tx-duties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.tx-duties section {
+  padding: 0.875rem 1rem 1rem;
+  border: 1px dashed var(--tx-accent);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+}
+
+.tx-duties section[data-who='supervisor'] {
+  border: 1px solid var(--tx-line-2);
+  background: var(--tx-wash);
+}
+
+.tx-duties h3 {
+  margin: 0 0 0.375rem;
+  font-size: var(--tx-t-xs);
+  letter-spacing: var(--tx-track-caps);
+  text-transform: uppercase;
+}
+
+.tx-duties p {
+  margin: 0;
+  font-size: var(--tx-t-md);
+  line-height: 1.55;
+}
+
+.tx-roles {
+  margin: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--tx-line);
+}
+
+.tx-roles > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--tx-line);
+}
+
+.tx-roles dt {
+  color: var(--tx-ink);
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-roles dd {
+  margin: 0;
+  font-size: var(--tx-t-md);
+  line-height: 1.55;
+}
+
+.tx-roles dd .tx-list {
+  margin: 0.25rem 0 0;
+}
+
+.tx-roles dd .tx-list li {
+  margin-bottom: 0.125rem;
+}
+
+/* The prompt, top to bottom: one sheet, six layers. */
+.tx-layers {
+  margin: 1.25rem 0 1.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-card);
+  list-style: none;
+}
+
+.tx-layers li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-top: 1px solid var(--tx-line);
+  font-size: var(--tx-t-md);
+  line-height: 1.45;
+}
+
+.tx-layers li:first-child {
+  border-top: 0;
+}
+
+.tx-layers li[data-kept] {
+  border-top-color: var(--tx-accent-line);
+  background: var(--tx-accent-wash);
+}
+
+.tx-layers li[data-kept] + li:not([data-kept]) {
+  border-top-color: var(--tx-accent-line);
+}
+
+.tx-layer-n {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--tx-ink);
+  color: var(--tx-page);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+  font-weight: 600;
+}
+
+.tx-layer-body {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.tx-layers b {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-layer-flag {
+  color: var(--tx-accent-deep);
+  font-size: var(--tx-t-micro);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tx-fanin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.tx-fanin-work,
+.tx-fanin-land {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tx-fanin-work li {
+  display: grid;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--tx-accent);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  line-height: 1.35;
+}
+
+.tx-fanin-work b {
+  color: var(--tx-ink);
+  font-size: var(--tx-t-ui);
+}
+
+.tx-fanin-join {
+  position: relative;
+  align-self: stretch;
+}
+
+.tx-fanin-join::before {
+  content: '';
+  position: absolute;
+  left: 0.375rem;
+  top: 16%;
+  bottom: 16%;
+  width: calc(50% - 0.375rem);
+  border: 1.5px solid var(--tx-line-2);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+}
+
+.tx-fanin-join::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  right: 0.375rem;
+  top: 50%;
+  border-top: 1.5px solid var(--tx-line-2);
+}
+
+.tx-fanin-land {
+  counter-reset: tx-land;
+}
+
+.tx-fanin-land li {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-wash);
+  color: var(--tx-ink);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-bold);
+  counter-increment: tx-land;
+}
+
+.tx-fanin-land li::before {
+  content: counter(tx-land);
+  margin-right: 0.5rem;
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+  font-weight: 600;
+}
+
+.tx-doc-stats {
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--tx-line);
+}
+
+.tx-doc-stats .stat-label,
+.tx-doc-stats .stat-note {
+  font-size: var(--tx-t-xs);
+}
+
+.tx-doc-stats .stat-value {
+  font-size: var(--tx-t-stat);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-head);
+}
+
+/* ---- the Runs tab ------------------------------------------------------
+ * A tool, so it is denser than the pages round it. The stepper stands on the
+ * paper; only the cycle's log is framed.
+ */
+
+.tx-runs-head,
+.tx-tf-head {
+  max-width: var(--tx-measure);
+}
+
+.tx-runs-head {
+  margin-bottom: 1.5rem;
+}
+
+.tx-runs-head h2,
+.tx-tf-head h2 {
+  margin: 0 0 0.5rem;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-title);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-head);
+  line-height: 1.15;
+}
+
+.tx-runs-head p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.tx-runs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19.5rem;
+  align-items: start;
+  gap: 1.5rem 2rem;
+}
+
+.tx-runs-side {
+  position: sticky;
+  top: var(--tx-stick);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tx-run {
+  scroll-margin-top: var(--tx-stick);
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tx-task-title {
+  margin: 0 0 0.375rem;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-tagline);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-sub);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.tx-task-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin: 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+}
+
+.tx-task-id code {
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--tx-r-sm);
+  background: var(--tx-wash-2);
+  color: var(--tx-ink);
+  font-family: var(--tx-mono);
+  font-weight: 600;
+}
+
+/* Says that what follows is drawn or made up, not measured. */
+.tx-flag {
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: 999px;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-micro);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-caps);
+  text-transform: uppercase;
+}
+
+.tx-controls {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 6;
+  padding: 0.625rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-wash);
+  box-shadow: var(--tx-shadow-lift);
+}
+
+/* While it is stuck, nothing shows through the gap under the tab bar. */
+.tx-controls::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: calc(100% + 1px);
+  height: 0.5rem;
+  background: var(--tx-page);
+}
+
+.tx-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.tx-controls-main,
+.tx-faults {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tx-fault {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  border: 1px solid var(--tx-bad-line);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-card);
+  color: var(--tx-bad);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-black);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 130ms linear, background-color 130ms linear;
+}
+
+.tx-fault:hover:not(:disabled) {
+  border-color: var(--tx-bad);
+}
+
+.tx-fault:active:not(:disabled) {
+  background: var(--tx-bad-wash);
+}
+
+/* A fault already played into this cycle. It has happened and cannot be taken
+   back, so the button is not held down: it is free to arm the next cycle. */
+.tx-fault[data-struck] {
+  border-color: var(--tx-bad);
+  background: var(--tx-bad-wash);
+}
+
+.tx-fault[aria-pressed='true'] {
+  border-color: var(--tx-bad);
+  background: var(--tx-bad);
+  color: var(--tx-on-bad);
+}
+
+.tx-fault:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tx-armed {
+  margin: -0.375rem 0 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.tx-armed[data-on] {
+  color: var(--tx-bad);
+  font-weight: var(--tx-w-bold);
+}
+
+/* The first lesson. It rides with the controls, so that what to try is always
+   beside the buttons that do it, and what to notice beside the log that shows
+   it. Its four marks are the task's own: done, now, still ahead. */
+.tx-coach {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.375rem 0.875rem;
+  margin-top: 0.625rem;
+  padding: 0.625rem 0.25rem 0.125rem;
+  border-top: 1px solid var(--tx-line-2);
+}
+
+.tx-coach-pips {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tx-coach-pips li {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1px solid var(--tx-line-2);
+  border-radius: 50%;
+  background: var(--tx-card);
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tx-coach-pips li[data-mark='past'] {
+  border-color: var(--tx-good-line);
+  background: var(--tx-good-wash);
+  color: var(--tx-good);
+}
+
+.tx-coach-pips li[data-mark='past'] .tx-icon {
+  stroke-width: 2.2;
+}
+
+.tx-coach-pips li[data-mark='now'] {
+  border-color: var(--tx-accent);
+  background: var(--tx-accent-wash);
+  box-shadow: inset 0 0 0 1px var(--tx-accent);
+  color: var(--tx-accent-deep);
+}
+
+.tx-coach-pips li[data-mark='ahead'] {
+  border-style: dashed;
+  background: none;
+}
+
+.tx-coach-say {
+  margin: 0;
+  color: var(--tx-body);
+  font-size: var(--tx-t-ui);
+  line-height: 1.45;
+}
+
+.tx-coach-part {
+  display: block;
+  max-width: 44rem;
+  text-wrap: pretty;
+}
+
+.tx-coach-part + .tx-coach-part {
+  margin-top: 0.25rem;
+}
+
+.tx-coach-say b {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-black);
+}
+
+/* What was just learned arrives the way a new step of the log does. */
+.tx-coach-turn {
+  display: block;
+  animation: tx-arrive 320ms var(--tx-ease);
+}
+
+.tx-coach-body {
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.tx-coach-hide {
+  min-height: 1.875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  font-weight: var(--tx-w-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tx-coach-hide:hover {
+  color: var(--tx-ink);
+}
+
+.tx-coach-back {
+  margin: -0.5rem 0 0;
+  font-size: var(--tx-t-sm);
+}
+
+/* With the lesson riding along the controls are taller, and a step brought
+   into view has to clear them. */
+.tx-runs[data-coach] :is(.tx-step, .tx-verdict) {
+  scroll-margin-top: 14.5rem;
+}
+
+.tx-cycle {
+  overflow: hidden;
+  border: 1px solid var(--tx-line-2);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-card);
+}
+
+.tx-cycle-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--tx-line);
+  background: var(--tx-wash);
+}
+
+.tx-cycle-head p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  margin: 0;
+  font-size: var(--tx-t-ui);
+}
+
+.tx-cycle-head b {
+  color: var(--tx-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--tx-w-black);
+}
+
+.tx-cycle-head code {
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+}
+
+.tx-role {
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--tx-ink);
+  color: var(--tx-page);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.875rem minmax(0, 1fr);
+  padding: 0.75rem 1rem 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-micro);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-caps);
+  text-transform: uppercase;
+}
+
+.tx-lanes span:last-child {
+  grid-column: 3;
+}
+
+.tx-steps-log {
+  margin: 0;
+  padding: 0.25rem 1rem 1rem;
+  list-style: none;
+}
+
+.tx-step {
+  position: relative;
+  scroll-margin: 9rem 0 6.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.875rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.tx-step::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 0.75px);
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--tx-line-2);
+}
+
+.tx-step:first-child::before {
+  top: 1.25rem;
+}
+
+.tx-step:last-child::before {
+  bottom: auto;
+  height: 1.25rem;
+}
+
+.tx-step-dot {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.9375rem;
+  border: 1.5px solid var(--tx-line-2);
+  border-radius: 50%;
+  background: var(--tx-card);
+}
+
+.tx-step[data-happened] .tx-step-dot {
+  border-color: var(--tx-ink);
+  background: var(--tx-ink);
+}
+
+.tx-step[data-happened][data-tone='bad'] .tx-step-dot {
+  border-color: var(--tx-bad);
+  background: var(--tx-bad);
+}
+
+.tx-step[data-happened][data-tone='good'] .tx-step-dot {
+  border-color: var(--tx-good);
+  background: var(--tx-good);
+}
+
+/* What has not happened yet is dashed and empty; what has, is solid. */
+.tx-step-body {
+  grid-row: 1;
+  min-width: 0;
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+}
+
+.tx-step[data-lane='supervisor'] .tx-step-body {
+  grid-column: 1;
+}
+
+.tx-step[data-lane='agent'] .tx-step-body {
+  grid-column: 3;
+}
+
+.tx-step[data-happened] .tx-step-body {
+  border-style: solid;
+}
+
+.tx-step[data-happened][data-lane='supervisor'] .tx-step-body {
+  background: var(--tx-wash);
+}
+
+.tx-step[data-tone='bad'] .tx-step-body {
+  border-color: var(--tx-bad-line);
+}
+
+.tx-step[data-happened][data-tone='bad'] .tx-step-body {
+  background: var(--tx-bad-wash);
+}
+
+.tx-step[data-happened][data-tone='good'] .tx-step-body {
+  border-color: var(--tx-good-line);
+  background: var(--tx-good-wash);
+}
+
+.tx-step[data-latest] .tx-step-body {
+  border-color: var(--tx-accent);
+  box-shadow: inset 0 0 0 1px var(--tx-accent);
+  animation: tx-arrive 320ms var(--tx-ease);
+}
+
+.tx-step[data-latest][data-tone='bad'] .tx-step-body {
+  border-color: var(--tx-bad);
+  box-shadow: inset 0 0 0 1px var(--tx-bad);
+}
+
+.tx-step[data-latest][data-tone='good'] .tx-step-body {
+  border-color: var(--tx-good);
+  box-shadow: inset 0 0 0 1px var(--tx-good);
+}
+
+@keyframes tx-arrive {
+  from {
+    opacity: 0.4;
+    transform: translateY(4px);
+  }
+}
+
+/* Whose step it is. Two lanes say so on a wide screen, so there it is for
+   screen readers only; in one column it is written out. */
+.tx-step-who {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tx-step-title {
+  margin: 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-bold);
+  line-height: 1.35;
+}
+
+.tx-step[data-happened] .tx-step-title {
+  color: var(--tx-ink);
+}
+
+.tx-step[data-tone='bad'] .tx-step-title {
+  color: var(--tx-bad);
+}
+
+.tx-step[data-happened][data-tone='good'] .tx-step-title {
+  color: var(--tx-good);
+}
+
+.tx-step-text {
+  margin: 0.25rem 0 0;
+  color: var(--tx-body);
+  font-size: var(--tx-t-sm);
+  line-height: 1.5;
+}
+
+.tx-verdict {
+  scroll-margin: 9rem 0 6.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem 1.125rem;
+  border: 1px solid var(--tx-good-line);
+  border-radius: var(--tx-r-lg);
+  background: var(--tx-good-wash);
+}
+
+.tx-verdict[data-status='Blocked'] {
+  border-color: var(--tx-bad-line);
+  background: var(--tx-bad-wash);
+}
+
+.tx-verdict b {
+  color: var(--tx-ink);
+  font-size: var(--tx-t-h3);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--tx-w-black);
+}
+
+.tx-verdict p {
+  max-width: var(--tx-measure);
+  margin: 0;
+  font-size: var(--tx-t-md);
+  line-height: 1.55;
+}
+
+.tx-gauges {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0;
+}
+
+.tx-gauges dt {
+  margin-bottom: 0.25rem;
+  color: var(--tx-body);
+  font-size: var(--tx-t-sm);
+  font-weight: var(--tx-w-semi);
+  line-height: 1.35;
+}
+
+.tx-gauges dd {
+  margin: 0;
+}
+
+.tx-gauge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--tx-line);
+}
+
+.tx-gauge-row dt {
+  margin: 0;
+}
+
+.tx-gauge-row dd {
+  color: var(--tx-ink);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-ui);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tx-history {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tx-history li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--tx-t-ui);
+}
+
+.tx-history-n {
+  color: var(--tx-muted);
+  font-family: var(--tx-mono);
+  font-size: var(--tx-t-xs);
+}
+
+.tx-history-role {
+  color: var(--tx-ink);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-runs-more blockquote {
+  position: relative;
+  margin: 0 0 0.75rem;
+  padding-left: 2rem;
+}
+
+.tx-runs-more blockquote::before {
+  left: 0;
+  top: -0.125rem;
+  font-size: 2.25rem;
+}
+
+.tx-runs-more blockquote p {
+  color: var(--tx-ink);
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-bold);
+  line-height: 1.4;
+}
+
+.tx-runs-more blockquote footer {
+  margin-top: 0.25rem;
+  color: var(--tx-accent-deep);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-runs-more p {
+  margin: 0;
+  font-size: var(--tx-t-ui);
+  line-height: 1.5;
+}
+
+/* ---- the TestFlight tab ------------------------------------------------
+ * The opening lines, then the form, then the detail: that is the order in the
+ * document and on a narrow screen. On a wide one the form stands beside both.
+ */
+
+.tx-tf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  grid-template-areas:
+    'head form'
+    'info form';
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 0 3rem;
+}
+
+.tx-tf-head {
+  grid-area: head;
+}
+
+.tx-tf-head .tx-lede {
+  margin: 0;
+}
+
+.tx-tf-channels {
+  margin-top: 1.25rem;
+}
+
+.tx-tf-channels > div {
+  font-size: var(--tx-t-md);
+}
+
+.tx-tf-info {
+  grid-area: info;
+}
+
+.tx-form-panel {
+  grid-area: form;
+  position: sticky;
+  top: var(--tx-stick);
+  padding: 1.25rem;
+}
+
+.tx-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.tx-form h3,
+.tx-sent h3 {
+  margin: 0;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-h3);
+  font-weight: var(--tx-w-black);
+  letter-spacing: var(--tx-track-sub);
+}
+
+.tx-field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tx-field > label,
+.tx-field legend {
+  padding: 0;
+  color: var(--tx-ink);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-black);
+}
+
+.tx-field legend {
+  margin-bottom: 0.375rem;
+}
+
+.tx-field > label span {
+  margin-left: 0.375rem;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-xs);
+  font-weight: var(--tx-w-semi);
+}
+
+.tx-field :is(input[type='text'], input[type='email'], textarea) {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--tx-rest);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-page);
+  color: var(--tx-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  transition: border-color 130ms linear;
+}
+
+.tx-field :is(input[type='text'], input[type='email'], textarea):hover {
+  border-color: var(--tx-ink);
+}
+
+.tx-field textarea {
+  min-height: 5.625rem;
+  resize: vertical;
+}
+
+.tx-field ::placeholder {
+  color: var(--tx-hint);
+  opacity: 1;
+}
+
+.tx-field[data-invalid] :is(input[type='text'], input[type='email']) {
+  border-color: var(--tx-bad);
+  box-shadow: inset 0 0 0 1px var(--tx-bad);
+}
+
+.tx-hint {
+  margin: 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  line-height: 1.4;
+}
+
+.tx-error {
+  margin: 0;
+  color: var(--tx-bad);
+  font-size: var(--tx-t-sm);
+  font-weight: var(--tx-w-bold);
+}
+
+.tx-choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.tx-choice-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--tx-rest);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-page);
+  color: var(--tx-ink);
+  font-size: var(--tx-t-md);
+  font-weight: var(--tx-w-bold);
+  cursor: pointer;
+  transition: border-color 130ms linear;
+}
+
+.tx-choice-row label:hover {
+  border-color: var(--tx-ink);
+}
+
+.tx-choice-row label:has(input:checked) {
+  border-color: var(--tx-ink);
+  background: var(--tx-card);
+  box-shadow: inset 0 0 0 1px var(--tx-ink);
+}
+
+.tx-choice-row label:has(input:focus-visible) {
+  outline: 2px solid var(--tx-accent);
+  outline-offset: 2px;
+}
+
+.tx-choice-row input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--tx-ink);
+}
+
+.tx-choice-row input:focus-visible {
+  outline: none;
+}
+
+.tx-choice[data-invalid] .tx-choice-row label {
+  border-color: var(--tx-bad);
+  box-shadow: inset 0 0 0 1px var(--tx-bad);
+}
+
+.tx-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.tx-fail {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--tx-bad-line);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-bad-wash);
+  color: var(--tx-bad);
+  font-size: var(--tx-t-ui);
+  font-weight: var(--tx-w-bold);
+  line-height: 1.45;
+}
+
+/* The failure and, right under it, the way on from this floor. */
+.tx-fail-box {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+}
+
+.tx-fail-box .tx-fail {
+  justify-self: stretch;
+}
+
+.tx-form-note {
+  margin: -0.375rem 0 0;
+  color: var(--tx-muted);
+  font-size: var(--tx-t-sm);
+  text-align: center;
+}
+
+.tx-sent {
+  scroll-margin: 6rem 0 7rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.traxii .tx-sent:focus-visible {
+  outline-offset: 0.625rem;
+  border-radius: var(--tx-r-sm);
+}
+
+.tx-sent p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.tx-sent-mark {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--tx-good-line);
+  border-radius: 50%;
+  background: var(--tx-good-wash);
+  color: var(--tx-good);
+}
+
+.tx-dry {
+  padding: 0.625rem 0.75rem;
+  border: 1px dashed var(--tx-line-2);
+  border-radius: var(--tx-r-md);
+  background: var(--tx-wash);
+  font-size: var(--tx-t-ui);
+}
+
+/* ---- narrower screens -------------------------------------------------- */
+
+@media (max-width: 62rem) {
+  /* A narrow window is as often half of a wide screen as it is a small one,
+     and its small print is read from the same chair. The two smallest sizes
+     go up a step each; faces, weights and tracking stay as they are. */
+  .traxii {
+    --tx-t-micro: 0.78125rem;
+    --tx-t-xs: 0.8125rem;
+  }
+
+  /* The small print the building sets, not this floor: column heads, the bar
+     over a code block and the code in it, a chart's hover label. */
+  .traxii .datatable th,
+  .traxii .code-bar {
+    font-size: var(--tx-t-micro);
+  }
+
+  .tx-doc .code pre code {
+    font-size: 1em;
+  }
+
+  .traxii [data-tip]:hover::after {
+    font-size: var(--tx-t-xs);
+  }
+
+  .tx-card-grid,
+  .tx-runs-grid,
+  .tx-tf {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    grid-template-rows: none;
+    gap: 1.5rem;
+  }
+
+  /* One column: the opening, the key figures, the rest of the account, then
+     the other boxes. The rail's two halves take their places in it. */
+  .tx-rail {
+    display: contents;
+  }
+
+  .tx-card-open,
+  .tx-card-main,
+  .tx-rail-top,
+  .tx-rail-rest,
+  .tx-tf-head,
+  .tx-tf-info,
+  .tx-form-panel {
+    grid-area: auto;
+  }
+
+  .tx-card-open {
+    order: 1;
+  }
+
+  .tx-rail-top {
+    order: 2;
+  }
+
+  .tx-card-main {
+    order: 3;
+  }
+
+  .tx-rail-rest {
+    order: 4;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-items: start;
+  }
+
+  .tx-card-main > h2:first-child {
+    margin-top: 0.5rem;
+  }
+
+  .tx-runs-side {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-items: start;
+  }
+
+  .tx-form-panel {
+    position: static;
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  /* Too narrow for the card's one line to share a column with the figure: the
+     line runs the full width under the name, and the tags, the two buttons and
+     the way into the stepper stand beside the figure under it. */
+  .tx-head-inner {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-areas:
+      'mono  title title'
+      'point point point'
+      'main  main  loop'
+      'acts  acts  loop'
+      'deep  deep  loop';
+  }
+
+  .tx-tagline,
+  .tx-proof {
+    max-width: 40rem;
+  }
+
+  .tx-orbit-plate {
+    aspect-ratio: 1.85 / 1;
+  }
+
+  .tx-orbit-title {
+    display: none;
+  }
+}
+
+@media (max-width: 56rem) {
+  .tx-docs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tx-docnav {
+    display: none;
+  }
+
+  .tx-docselect {
+    display: grid;
+  }
+
+  .tx-loop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+
+  .tx-loop li + li::before {
+    left: 1.25rem;
+    top: calc(-0.625rem - 1px);
+    width: 0;
+    height: 0.625rem;
+    border-top: 0;
+    border-left: 1.5px solid var(--tx-line-2);
+  }
+}
+
+@media (max-width: 46rem) {
+  .tx-brand-what,
+  .tx-top-nav button:not(:first-child),
+  .tx-private-more,
+  .tx-meta-kind {
+    display: none;
+  }
+
+  .tx-head {
+    padding: 1.25rem 0 1.125rem;
+  }
+
+  /* The name beside its mark, then everything else at the full width: the
+     card's one line, the drawing straight after it, so that the two are what
+     shows through the cab's doors, then what there is to press, and the
+     card's tags last. In the page's own order the tags still come first. */
+  .tx-head-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'mono title'
+      'point point'
+      'loop loop'
+      'acts acts'
+      'deep deep'
+      'main main';
+    column-gap: 0.875rem;
+    /* Where a browser can, the keyboard takes them in the order they are drawn. */
+    reading-flow: grid-rows;
+  }
+
+  .tx-deep {
+    max-width: none;
+    margin-top: 0.875rem;
+  }
+
+  .tx-head-main {
+    margin-top: 1rem;
+  }
+
+  /* On a phone the tags keep the smallest size the floor sets, so that they
+     keep to their two rows. */
+  .tx-tag {
+    font-size: 0.75rem;
+  }
+
+  .tx-monogram {
+    width: 44px;
+    height: 44px;
+    margin-top: 0.25rem;
+  }
+
+  .tx-tagline {
+    margin: 0.625rem 0 0.5rem;
+  }
+
+  .tx-proof {
+    margin-bottom: 0;
+  }
+
+  .tx-tag {
+    min-height: 1.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .tx-meta {
+    margin-top: 0.75rem;
+  }
+
+  .tx-head-actions {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1rem;
+  }
+
+  .tx-orbit {
+    margin-top: 1rem;
+  }
+
+  /* On a phone the pause is its sign alone, so the key keeps to two lines. */
+  .tx-orbit-pause {
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .tx-orbit-pause-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tx-orbit-pause .tx-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tx-stage {
+    padding-top: 1.5rem;
+  }
+
+  .tx-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tx-track-line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 1rem;
+  }
+
+  .tx-track-line .tx-state:nth-child(odd)::before,
+  .tx-track-line .tx-state:nth-child(odd)::after {
+    display: none;
+  }
+
+  .tx-track-line .tx-state + .tx-state::before {
+    left: calc(-1rem - 1px);
+    width: 1rem;
+  }
+
+  .tx-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+
+  .tx-pipeline li + li::before {
+    left: 1.25rem;
+    top: calc(-0.625rem - 1px);
+    width: 0;
+    height: 0.625rem;
+    border-top: 0;
+    border-left: 1.5px solid var(--tx-line-2);
+  }
+
+  .tx-roles > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tx-controls-main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .tx-controls-main .tx-btn {
+    padding-inline: 0.375rem;
+  }
+
+  .tx-kbd {
+    display: none;
+  }
+
+  .tx-faults {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .tx-fault {
+    padding-inline: 0.5rem;
+    font-size: var(--tx-t-sm);
+  }
+
+  .tx-step,
+  .tx-verdict {
+    scroll-margin-top: 12rem;
+  }
+
+  /* The lesson under three and two buttons: its marks and its way out share a
+     line, and what it says has the whole width under them. Where a browser
+     can, the keyboard takes them in that order too. */
+  .tx-coach {
+    grid-template-columns: minmax(0, 1fr) auto;
+    reading-flow: grid-rows;
+  }
+
+  .tx-coach-pips {
+    align-self: center;
+  }
+
+  .tx-coach-body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .tx-runs[data-coach] :is(.tx-step, .tx-verdict) {
+    scroll-margin-top: 21rem;
+  }
+
+  /* One lane on a phone: every step says whose it is instead. */
+  .tx-lanes {
+    display: none;
+  }
+
+  .tx-steps-log {
+    padding-top: 0.625rem;
+  }
+
+  .tx-step {
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+  }
+
+  .tx-step::before {
+    left: calc(0.75rem - 0.75px);
+  }
+
+  .tx-step-dot {
+    grid-column: 1;
+  }
+
+  .tx-step[data-lane] .tx-step-body {
+    grid-column: 2;
+  }
+
+  .tx-step-who {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-right: 0.5rem;
+    overflow: visible;
+    clip-path: none;
+    color: var(--tx-muted);
+    font-size: var(--tx-t-xs);
+    font-weight: var(--tx-w-semi);
+  }
+
+  .tx-step[data-lane='agent'] .tx-step-who {
+    color: var(--tx-accent-deep);
+  }
+
+  .tx-doc-pager {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tx-pager[data-side='next'] {
+    grid-column: 1;
+  }
+
+  .tx-doc-pager > span {
+    display: none;
+  }
+
+  .tx-fanin {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+  }
+
+  .tx-fanin-join {
+    display: none;
+  }
+
+  .tx-layers li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .tx-layer-flag {
+    grid-column: 2;
+  }
+
+}
+
+/* On a phone the way into the stepper is its drawing and its name. The line
+   under the name is left to the tab it leads to, which says it first thing. */
+@media (max-width: 30rem) {
+  .tx-deep-words span {
+    display: none;
+  }
+}
+
+/* The narrowest of the two-column headers: the card's column is at its
+   least, so the strip is its drawing, drawn smaller, and its name. */
+@media (min-width: 60.01rem) and (max-width: 71.99rem) {
+  .tx-deep-art {
+    width: 7rem;
+  }
+
+  .tx-deep-words span {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .traxii {
+    --tx-gutter: 0.875rem;
+  }
+
+  .tx-top-nav {
+    display: none;
+  }
+
+  .traxii .tabs {
+    gap: 0;
+    margin-inline: -0.5rem;
+  }
+
+  .traxii .tab {
+    padding: 0 0.5rem;
+    font-size: var(--tx-t-ui);
+  }
+
+  .tx-head-actions,
+  .tx-choice-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tx-orbit-tag[data-at='log'] {
+    display: none;
+  }
+}
+
+/* A finger needs more room than a cursor. */
+@media (pointer: coarse) {
+  .tx-link,
+  .tx-orbit-pause,
+  .tx-coach-hide,
+  .tx-top-nav button,
+  .tx-docnav button {
+    min-height: 2.75rem;
+  }
+
+  /* The lesson's way out is one short word once the lesson is done. */
+  .tx-coach-hide {
+    min-width: 2.75rem;
+  }
+
+  .tx-coach-back .tx-inline {
+    margin-block: 0;
+    padding-block: 0.75rem;
+  }
+
+  .traxii .figure-switch button {
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tx-btn,
+  .tx-fault,
+  .tx-top-nav button,
+  .traxii .tab,
+  .tx-docnav button,
+  .tx-orbit-tag,
+  .tx-orbit-cap,
+  .tx-orbit-pause,
+  .tx-pager,
+  .tx-pager .tx-icon,
+  .tx-link .tx-icon,
+  .tx-field :is(input, textarea),
+  .tx-choice-row label {
+    transition: none;
+  }
+
+  .tx-link:hover .tx-icon,
+  .tx-pager:hover .tx-icon {
+    transform: none;
+  }
+
+  .tx-step[data-latest] .tx-step-body,
+  .tx-coach-turn {
+    animation: none;
+  }
+
+  /* The cue in the header holds still, as the finished drawing: the line
+     whole, every step inked, a landed cycle at rest on the log. */
+  .tx-deep-line,
+  .tx-deep-station,
+  .tx-deep-hoop,
+  .tx-deep-rider {
+    animation: none;
+  }
+
+  .tx-deep,
+  .tx-deep > .tx-icon {
+    transition: none;
+  }
+
+  .tx-deep:is(:hover, :focus-visible) > .tx-icon {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tx-state[data-mark='now'],
+  .tx-step[data-latest] .tx-step-body {
+    outline: 2px solid Highlight;
+  }
+}

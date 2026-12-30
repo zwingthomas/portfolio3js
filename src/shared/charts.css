@@ -1,0 +1,561 @@
+/* Chart tokens. Light is the default; a floor on a dark surface sets
+   data-viz="dark" on its root and its own --viz-surface. The series colours
+   are the validated categorical palette, each mode with its own steps. */
+:root {
+  --viz-surface: #ffffff;
+  --viz-ink: #1b1f24;
+  --viz-muted: #5a6470;
+  --viz-grid: #e4e8ee;
+  --viz-axis: #bcc4ce;
+  --viz-track: #eef1f5;
+  --viz-tip: #1b1f24;
+  --viz-tip-ink: #ffffff;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --status-good: #0aac23;
+  --status-warning: #fbb315;
+  --status-serious: #f18a59;
+  --status-critical: #dc3c3d;
+  --status-idle: #8b95a1;
+  /* The same states as a small icon on a light panel, where the fills above
+     are too pale to see: each is 3:1 or better on white. */
+  --status-warning-mark: #a86400;
+  --status-serious-mark: #c2571e;
+  --status-idle-mark: #6b7684;
+}
+
+[data-viz='dark'] {
+  --viz-surface: #14161a;
+  --viz-ink: #e9edf2;
+  --viz-muted: #9ca7b3;
+  --viz-grid: #282e37;
+  --viz-axis: #414a56;
+  --viz-track: #22272f;
+  --viz-tip: #f2f4f7;
+  --viz-tip-ink: #14161a;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --status-warning-mark: var(--status-warning);
+  --status-serious-mark: var(--status-serious);
+  --status-idle-mark: var(--status-idle);
+}
+
+/* ---- figure ------------------------------------------------------------ */
+
+.figure {
+  margin: 0;
+  color: var(--viz-ink);
+}
+
+.figure-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.figure-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.figure-flag {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--viz-axis);
+  border-radius: 999px;
+  color: var(--viz-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.figure-lede {
+  margin: 0.25rem 0 0;
+  color: var(--viz-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.figure-note {
+  margin-top: 0.8rem;
+  color: var(--viz-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.figure-switch {
+  flex: none;
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--viz-grid);
+  border-radius: 8px;
+}
+
+.figure-switch button {
+  min-height: 1.75rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--viz-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.figure-switch button[aria-pressed='true'] {
+  background: var(--viz-track);
+  color: var(--viz-ink);
+}
+
+.figure-switch button:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 1px;
+}
+
+@media (pointer: coarse) {
+  .figure-switch button {
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+  }
+}
+
+/* ---- hover readout on a mark ------------------------------------------- */
+
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 6;
+  width: max-content;
+  max-width: min(20rem, 76vw);
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  background: var(--viz-tip);
+  color: var(--viz-tip-ink);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* ---- legend ------------------------------------------------------------ */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  list-style: none;
+  color: var(--viz-ink);
+  font-size: 0.78rem;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-value {
+  color: var(--viz-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- bar list ---------------------------------------------------------- */
+
+.barlist {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barlist-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, var(--barlist-label, 32%)) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.barlist[data-layout='stacked'] .barlist-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+}
+
+.barlist[data-layout='stacked'] .barlist-label {
+  grid-column: 1 / -1;
+}
+
+.barlist-label {
+  color: var(--viz-ink);
+  line-height: 1.3;
+}
+
+.barlist-label small {
+  display: block;
+  color: var(--viz-muted);
+  font-size: 0.74rem;
+}
+
+.barlist-track {
+  display: block;
+  height: var(--bar, 14px);
+  border-left: 1px solid var(--viz-axis);
+}
+
+.barlist-bar {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: 0 4px 4px 0;
+  transition: width 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.barlist-value {
+  min-width: 2.2rem;
+  color: var(--viz-ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ---- stacked bar ------------------------------------------------------- */
+
+.stacked-bar {
+  display: flex;
+  gap: 2px;
+  height: var(--bar, 18px);
+  margin-bottom: 0.7rem;
+}
+
+.stacked-part {
+  min-width: 3px;
+  flex-basis: 0;
+}
+
+.stacked-part:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.stacked-part:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+.stacked-part:only-child {
+  border-radius: 4px;
+}
+
+.stacked .legend {
+  margin-bottom: 0;
+}
+
+/* ---- line chart -------------------------------------------------------- */
+
+.linechart-frame {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+.linechart-frame svg {
+  display: block;
+  overflow: visible;
+}
+
+.viz-grid {
+  stroke: var(--viz-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.viz-axis {
+  stroke: var(--viz-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.viz-cross {
+  stroke: var(--viz-axis);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.viz-tick {
+  fill: var(--viz-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viz-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.viz-dot {
+  stroke: var(--viz-surface);
+  stroke-width: 2;
+}
+
+.viz-readout {
+  position: absolute;
+  top: 0;
+  z-index: 4;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 6.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: var(--viz-tip);
+  color: var(--viz-tip-ink);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.viz-readout strong {
+  font-weight: 650;
+}
+
+.viz-readout span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.viz-readout i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.viz-readout b {
+  margin-left: auto;
+  padding-left: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sparkline {
+  overflow: visible;
+}
+
+/* ---- stat tiles -------------------------------------------------------- */
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.75rem;
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--viz-ink);
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--viz-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stat-value {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.stat-unit {
+  margin-left: 0.25rem;
+  color: var(--viz-muted);
+  font-size: 0.45em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.stat-note {
+  margin: 0;
+  color: var(--viz-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+/* ---- meter ------------------------------------------------------------- */
+
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.meter-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--viz-track);
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  transition: width 320ms ease-out;
+}
+
+.meter-value {
+  flex: none;
+  color: var(--viz-ink);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ---- status ------------------------------------------------------------ */
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--viz-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.status svg {
+  flex: none;
+  color: var(--status-idle-mark);
+}
+
+.status[data-tone='good'] svg {
+  color: var(--status-good);
+}
+
+.status[data-tone='warning'] svg {
+  color: var(--status-warning-mark);
+}
+
+.status[data-tone='serious'] svg {
+  color: var(--status-serious-mark);
+}
+
+.status[data-tone='critical'] svg {
+  color: var(--status-critical);
+}
+
+/* ---- table twin -------------------------------------------------------- */
+
+.datatable-wrap {
+  overflow-x: auto;
+}
+
+.datatable-wrap:focus-visible {
+  outline: 2px solid var(--viz-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.datatable {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--viz-ink);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.datatable caption {
+  padding-bottom: 0.5rem;
+  color: var(--viz-muted);
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.datatable th,
+.datatable td {
+  padding: 0.45rem 0.75rem 0.45rem 0;
+  border-bottom: 1px solid var(--viz-grid);
+  text-align: left;
+  vertical-align: top;
+}
+
+.datatable th {
+  color: var(--viz-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.datatable [data-align='end'] {
+  padding-right: 0;
+  padding-left: 0.75rem;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barlist-bar,
+  .meter-fill {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .barlist-bar,
+  .stacked-part,
+  .meter-fill,
+  .legend-swatch {
+    forced-color-adjust: none;
+  }
+}

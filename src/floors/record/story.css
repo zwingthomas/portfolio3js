@@ -1,0 +1,637 @@
+/* Track Record: the story, and its lesson.
+ *
+ * The record in plain words. Where the console is a tool, this is a page to
+ * read: one question to a section, the question standing in the margin and
+ * its answer beside it as a plate (plate.css). It opens on the questions
+ * themselves, set as a ledger with the size of each answer leading the line.
+ */
+
+/* ---- the questions ------------------------------------------------------- */
+
+.rec-index ul {
+  display: grid;
+  border-top: 1px solid var(--rec-ink);
+}
+
+.rec-index-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.2rem clamp(0.75rem, 2vw, 1.5rem);
+  width: 100%;
+  padding: clamp(0.7rem, 1.4vw, 0.95rem) 0.4rem clamp(0.7rem, 1.4vw, 0.95rem) 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--rec-line);
+  background: none;
+  color: var(--rec-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms linear;
+}
+
+.rec-index-row:hover {
+  background: var(--rec-panel);
+}
+
+/* The row reaches the page's edges: its ring is drawn inside it. */
+.rec .rec-index-row:focus-visible {
+  outline-offset: -2px;
+}
+
+/* How large the answer is, and in a few words what it holds. The figures of
+   every line stand on one right-hand edge, as in a ledger. */
+.rec-index-a {
+  display: grid;
+  grid-template-columns: clamp(2.4rem, 5vw, 3.4rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0 0.7rem;
+  color: var(--rec-muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.rec-index-n {
+  color: var(--rec-ink);
+  font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.024em;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.rec-index-n svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  margin-left: auto;
+  color: var(--rec-accent);
+  stroke-width: 1.1;
+  transform: translateY(0.14em);
+}
+
+.rec-index-q {
+  font-size: clamp(1.08rem, 0.95rem + 0.75vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+  transition: color 120ms linear;
+}
+
+.rec-index-row:hover .rec-index-q {
+  color: var(--rec-accent-dark);
+}
+
+.rec-index-go {
+  align-self: center;
+  color: var(--rec-accent);
+  transform: rotate(90deg);
+  transition: transform 160ms var(--rec-ease);
+}
+
+.rec-index-row:hover .rec-index-go {
+  transform: rotate(90deg) translateX(3px);
+}
+
+/* In a narrow window the answer goes under its question, figure first. */
+@media (max-width: 47.99rem) {
+  .rec-index-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rec-index-a {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0 0.4rem;
+  }
+
+  .rec-index-n {
+    text-align: left;
+  }
+
+  .rec-index-n svg {
+    margin-left: 0;
+  }
+
+  .rec-index-go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---- a question and its answer ------------------------------------------- */
+
+.rec-chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  padding-top: clamp(1.5rem, 3.4vw, 2.5rem);
+  border-top: 1px solid var(--rec-line-2);
+}
+
+.rec-chapter-ask {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.6rem;
+}
+
+.rec .rec-chapter-ask h2 {
+  border-radius: 4px;
+  font-size: clamp(1.4rem, 1.15rem + 1.15vw, 1.95rem);
+  letter-spacing: -0.024em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.rec-chapter-ask p {
+  max-width: 52ch;
+  color: var(--rec-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.rec-chapter-sql {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+}
+
+.rec-chapter-sql svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  transition: transform 160ms var(--rec-ease);
+}
+
+.rec-chapter-sql:hover svg {
+  transform: translateX(3px);
+}
+
+.rec-chapter-answer {
+  min-width: 0;
+}
+
+.rec-chapter-more {
+  margin-top: 0.9rem;
+}
+
+/* The question stands in the margin and stays in view while its answer is
+   read. */
+@media (min-width: 62rem) {
+  .rec-chapter {
+    grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  }
+
+  .rec-chapter-ask {
+    position: sticky;
+    top: 4.6rem;
+  }
+}
+
+/* ---- the lesson ---------------------------------------------------------- */
+
+.rec-lesson {
+  display: grid;
+  gap: 1.1rem;
+  padding-top: clamp(1.5rem, 3.4vw, 2.5rem);
+  border-top: 1px solid var(--rec-line-2);
+}
+
+.rec .rec-lesson-head h2 {
+  width: fit-content;
+  border-radius: 4px;
+  font-size: clamp(1.4rem, 1.15rem + 1.15vw, 1.95rem);
+  letter-spacing: -0.024em;
+  line-height: 1.12;
+}
+
+.rec-lesson-head p {
+  max-width: 68ch;
+  margin-top: 0.5rem;
+  color: var(--rec-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.rec-lesson-box {
+  overflow: hidden;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(22 26 31 / 0.05), 0 14px 34px -20px rgb(22 26 31 / 0.28);
+}
+
+/* The four moves, in order: done, the one to make now, and still to come. */
+.rec-lesson-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--rec-line);
+  background: var(--rec-panel);
+}
+
+.rec-lesson-rail li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  color: var(--rec-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.rec-lesson-rail li + li {
+  border-left: 1px solid var(--rec-line);
+}
+
+.rec-lesson-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  font-weight: 500;
+}
+
+.rec-lesson-rail li[data-state='now'] {
+  background: #ffffff;
+  box-shadow: inset 0 2px 0 var(--rec-accent);
+  color: var(--rec-ink);
+  font-weight: 600;
+}
+
+.rec-lesson-rail li[data-state='now'] .rec-lesson-n {
+  border-color: var(--rec-accent);
+  background: var(--rec-accent);
+  color: #ffffff;
+}
+
+.rec-lesson-rail li[data-state='done'] {
+  color: var(--rec-ink-2);
+}
+
+.rec-lesson-rail li[data-state='done'] .rec-lesson-n {
+  border-color: var(--rec-accent);
+  color: var(--rec-accent-dark);
+}
+
+.rec-lesson-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rec-lesson-do,
+.rec-lesson-see {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  min-width: 0;
+  padding: clamp(0.9rem, 2.2vw, 1.4rem);
+}
+
+.rec-lesson-see {
+  background: #fbfbfc;
+}
+
+/* What to do, and what the word for it means. Its height is held, so the
+   controls under it do not jump as one move gives way to the next. */
+.rec-lesson-say {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  min-height: 8.2rem;
+}
+
+.rec-lesson-ask {
+  max-width: 58ch;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.rec-lesson-ask b {
+  font-weight: 600;
+}
+
+.rec-lesson-means {
+  max-width: 58ch;
+  color: var(--rec-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.rec-lesson-label {
+  margin-bottom: 0.45rem;
+  color: var(--rec-muted);
+  font-size: var(--rec-fine);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* The query, a clause to a line, with the same thing in plain words under
+   each. */
+.rec-lesson-query ol {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--rec-line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.rec-lesson-clause {
+  display: grid;
+  gap: 0.05rem;
+}
+
+.rec-lesson-clause code {
+  font-family: var(--rec-mono);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.rec-lesson-clause mark {
+  padding: 0.05rem 0.2rem;
+  border-radius: 4px;
+  background: var(--rec-accent-soft);
+  color: inherit;
+}
+
+.rec-lesson-gloss {
+  color: var(--rec-muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A clause that has just been added, and a word that has just changed, are
+     marked for a moment. */
+  .rec-lesson-clause {
+    animation: rec-settle 420ms var(--rec-ease) backwards;
+  }
+
+  .rec-lesson-clause mark {
+    animation: rec-marked 900ms ease-out;
+  }
+}
+
+@keyframes rec-marked {
+  from {
+    background: var(--rec-accent);
+    color: #ffffff;
+  }
+}
+
+.rec-lesson-controls {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.rec-lesson-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.rec-lesson-pick {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.rec-lesson-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rec-lesson-next {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--rec-line);
+}
+
+.rec-lesson-next .rec-run {
+  gap: 0.5rem;
+  padding: 0 0.8rem 0 0.95rem;
+}
+
+.rec-lesson-next .rec-run svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* The table, a slip to a row, under the category each row carries. A row the
+   answer came from is lit; the rest stand back. */
+.rec-lesson-table {
+  margin: 0;
+}
+
+.rec-lesson-shelves {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rec-lesson-shelves > li {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.rec-lesson-cat {
+  color: var(--rec-ink-2);
+  font-size: var(--rec-small);
+  font-weight: 500;
+}
+
+.rec-lesson-shelves ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rec-lesson-shelves ul li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.14rem 0.55rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--rec-ink-2);
+  font-size: var(--rec-small);
+  line-height: 1.45;
+  transition: border-color 220ms linear, background-color 220ms linear, color 220ms linear;
+}
+
+.rec-lesson-shelves ul li b {
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  font-weight: 500;
+}
+
+.rec-lesson-table[data-ran] .rec-lesson-shelves ul li:not([data-lit]) {
+  border-color: var(--rec-line);
+  border-style: dashed;
+  background: none;
+  color: var(--rec-faint);
+}
+
+.rec-lesson-table[data-ran] .rec-lesson-shelves ul li[data-lit] {
+  border-color: var(--rec-accent);
+  background: var(--rec-accent-soft);
+  color: var(--rec-ink);
+}
+
+.rec-lesson-table[data-ran] .rec-lesson-shelves ul li[data-lit] b {
+  color: var(--rec-accent-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A run passes over the table, shelf by shelf. */
+  .rec-lesson-table[data-ran] .rec-lesson-shelves ul li[data-lit] {
+    animation: rec-lit 420ms var(--rec-ease) backwards;
+    animation-delay: calc(min(var(--i, 0), 12) * 28ms);
+  }
+}
+
+@keyframes rec-lit {
+  from {
+    border-color: var(--rec-line-2);
+    background: #ffffff;
+    transform: translateY(2px);
+  }
+}
+
+.rec-lesson-answer .rec-grid {
+  max-height: 17.5rem;
+  border: 1px solid var(--rec-line);
+  border-radius: 8px;
+}
+
+.rec-lesson-wait {
+  padding: 1.6rem 1rem;
+  border: 1px dashed var(--rec-line-2);
+  border-radius: 8px;
+  color: var(--rec-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+@media (min-width: 60rem) {
+  .rec-lesson-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rec-lesson-see {
+    border-left: 1px solid var(--rec-line);
+  }
+}
+
+/* One column: the table sits between the query and the buttons that change
+   it, so a press shows above the thumb and the answer under it. */
+@media (max-width: 59.99rem) {
+  .rec-lesson-stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rec-lesson-do,
+  .rec-lesson-see {
+    display: contents;
+  }
+
+  .rec-lesson-stage > * > * {
+    padding: 0 clamp(0.9rem, 2.2vw, 1.4rem);
+  }
+
+  .rec-lesson-say {
+    order: 1;
+    min-height: 0;
+    margin-top: clamp(0.9rem, 2.2vw, 1.4rem);
+  }
+
+  .rec-lesson-query {
+    order: 2;
+    margin-top: 1rem;
+  }
+
+  .rec-lesson-table {
+    order: 3;
+    margin-top: 1rem;
+    padding-top: 0.9rem !important;
+    padding-bottom: 0.9rem !important;
+    border-top: 1px solid var(--rec-line);
+    border-bottom: 1px solid var(--rec-line);
+    background: #fbfbfc;
+  }
+
+  .rec-lesson-controls {
+    order: 4;
+    margin-top: 1rem;
+  }
+
+  .rec-lesson-answer {
+    order: 5;
+    margin: 1rem 0 clamp(0.9rem, 2.2vw, 1.4rem);
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .rec-lesson-rail li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    padding: 0.5rem 0.55rem;
+  }
+}
+
+/* ---- the last word ------------------------------------------------------- */
+
+.rec-close {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding-top: clamp(1.5rem, 3.4vw, 2.5rem);
+  border-top: 1px solid var(--rec-line-2);
+}
+
+.rec-close p:not(.rec-elsewhere) {
+  max-width: 62ch;
+  color: var(--rec-ink-2);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.rec-close .rec-elsewhere {
+  margin-top: 0.6rem;
+}
+
+.rec-close .rec-run {
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.4rem;
+  padding: 0 0.9rem 0 1.05rem;
+  font-size: 0.95rem;
+}
+
+.rec-close .rec-run svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media print {
+  .rec-chapter-ask {
+    position: static;
+  }
+}

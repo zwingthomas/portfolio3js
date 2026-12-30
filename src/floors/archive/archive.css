@@ -1,0 +1,3418 @@
+/* The Archive: an engineer's green computation pad kept as a
+   notebook. Prose is set in a bookish system serif, everything the machine
+   says in JetBrains Mono. Three inks: graphite, ballpoint blue, red pencil.
+   Blue is always something counted (a commit, a segment delivered); red is
+   always a mark made on top (a repository created, a packet lost, a date). */
+.archive {
+  --ar-paper: #eef2e4;
+  --ar-paper-deep: #e2e9d5;
+  --ar-sheet: #f8faf2;
+  --ar-code: #e4ebd7;
+  --ar-rule: #c3d0b6;
+  --ar-rule-soft: #d8e1cb;
+  --ar-green: #2c6a4c;
+  --ar-green-deep: #1c4735;
+  --ar-graphite: #232823;
+  --ar-muted: #556054;
+  --ar-pencil: #788474;
+  --ar-ink: #1f3d8a;
+  --ar-ink-wash: #e3e8f3;
+  --ar-red: #b0361f;
+  --ar-red-soft: #d67864;
+  --ar-bar: #1b4433;
+  --ar-bar-ink: #eef2e4;
+  --ar-bar-muted: #a8c4b0;
+  --ar-white: #fff;
+  --ar-string: #1f6240;
+  --ar-tape: #e9dea4;
+  --ar-red-wash: color-mix(in srgb, var(--ar-red) 8%, transparent);
+  --ar-ink-tint: color-mix(in srgb, var(--ar-ink) 7%, transparent);
+  --ar-grid: color-mix(in srgb, var(--ar-green) 11%, transparent);
+  --ar-grid-fine: color-mix(in srgb, var(--ar-green) 5.5%, transparent);
+  --ar-shadow-near: color-mix(in srgb, var(--ar-green-deep) 8%, transparent);
+  --ar-shadow-far: color-mix(in srgb, var(--ar-green-deep) 50%, transparent);
+  --ar-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", P052, "URW Palladio L", Georgia, serif;
+  --ar-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ar-gutter: 6rem;
+  --ar-gap: 1.1rem;
+
+  --viz-surface: var(--ar-sheet);
+  --viz-ink: var(--ar-graphite);
+  --viz-muted: var(--ar-muted);
+  --viz-grid: #dde5d0;
+  --viz-axis: #b4c1a8;
+  --viz-track: #e7eddb;
+  --viz-tip: #232823;
+  --viz-tip-ink: #f8faf2;
+
+  --landing-bg: var(--ar-paper-deep);
+  --landing-ink: var(--ar-graphite);
+  --landing-muted: var(--ar-muted);
+  --landing-line: var(--ar-rule);
+  --landing-accent: var(--ar-green);
+  --landing-card: var(--ar-sheet);
+  --landing-radius: 3px;
+
+  background-color: var(--ar-paper);
+  background-image:
+    linear-gradient(to right, var(--ar-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ar-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--ar-grid-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ar-grid-fine) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: -1px -1px;
+  color: var(--ar-graphite);
+  accent-color: var(--ar-ink);
+  font-family: var(--ar-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Selected text is run over with the highlighter. */
+.archive ::selection {
+  background: var(--ar-tape);
+  color: var(--ar-graphite);
+}
+
+.archive :is(h1, h2, .figure-title, .ar-lede) {
+  text-wrap: balance;
+}
+
+.archive p {
+  text-wrap: pretty;
+}
+
+.archive :is(button, a, select, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--ar-ink);
+  outline-offset: 2px;
+}
+
+/* The contents row hands the keyboard to the cell it went to. The ring is
+   drawn on that cell's opening mark, not round the whole cell. */
+.archive :is(.ar-hero, .ar-cell):focus {
+  outline: none;
+}
+
+.archive .ar-hero:focus-visible h1,
+.archive .ar-cell[data-kind='text']:focus-visible h2,
+.archive .ar-cell:focus-visible > .ar-row:first-child .ar-prompt > span {
+  outline: 2px solid var(--ar-ink);
+  outline-offset: 3px;
+}
+
+.ar-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ar-icon {
+  flex: none;
+  display: block;
+}
+
+/* ---------- the notebook's bar -------------------------------------------- */
+
+.ar-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  background: var(--ar-bar);
+  color: var(--ar-bar-ink);
+  font: 500 0.76rem/1 var(--ar-mono);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.18);
+}
+
+.ar-bar-row,
+.ar-toc-row {
+  width: min(76rem, 100% - 3rem);
+  margin: 0 auto;
+}
+
+.ar-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-height: 2.6rem;
+}
+
+.ar-file {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.ar-file b {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.ar-file span {
+  margin-left: -0.45rem;
+  color: var(--ar-bar-muted);
+}
+
+.ar-kernel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 auto 0 0;
+  padding-left: 1.1rem;
+  border-left: 1px solid color-mix(in srgb, var(--ar-bar-ink) 20%, transparent);
+  color: var(--ar-bar-muted);
+}
+
+.ar-kernel i {
+  width: 0.56rem;
+  height: 0.56rem;
+  border: 1.5px solid var(--ar-bar-ink);
+  border-radius: 50%;
+}
+
+.ar-kernel[data-busy] i {
+  background: var(--ar-bar-ink);
+}
+
+.ar-kernel [role='status'] {
+  color: var(--ar-bar-ink);
+}
+
+.ar-kernel [role='status']::before {
+  content: "· ";
+  color: var(--ar-bar-muted);
+}
+
+.ar-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.8rem;
+  padding: 0 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--ar-bar-ink) 30%, transparent);
+  border-radius: 2px;
+  background: none;
+  color: var(--ar-bar-ink);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ar-bar button:is(:hover, :focus-visible) {
+  border-color: var(--ar-bar-ink);
+}
+
+.ar-bar button:focus-visible {
+  outline-color: var(--ar-bar-ink);
+}
+
+.ar-bar .ar-runall {
+  border-color: var(--ar-bar-ink);
+  background: var(--ar-bar-ink);
+  color: var(--ar-bar);
+  font-weight: 700;
+}
+
+.ar-bar .ar-runall[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.ar-bar-nav {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.ar-toc {
+  border-top: 1px solid color-mix(in srgb, var(--ar-bar-ink) 14%, transparent);
+  background: rgb(0 0 0 / 0.16);
+}
+
+.ar-toc-row {
+  display: flex;
+  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ar-toc-row::-webkit-scrollbar {
+  display: none;
+}
+
+.ar-toc-row button {
+  flex: none;
+  min-height: 2.1rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--ar-bar-muted);
+}
+
+.ar-toc-row button:first-child {
+  margin-left: -0.75rem;
+}
+
+.ar-toc-row button:is(:hover, :focus-visible) {
+  color: var(--ar-bar-ink);
+}
+
+.ar-toc-row button[aria-current] {
+  border-bottom-color: var(--ar-bar-ink);
+  color: var(--ar-bar-ink);
+}
+
+.ar-toc-row button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- the pad -------------------------------------------------------- */
+
+.ar-pad {
+  width: min(76rem, 100% - 3rem);
+  margin: 0 auto;
+  padding: 1.75rem 0 4.5rem;
+}
+
+.ar-hero,
+.ar-cell {
+  scroll-margin-top: 6.25rem;
+}
+
+/* The pad's title block: a row of boxes, the way a computation sheet opens. */
+.ar-block {
+  display: grid;
+  grid-template-columns: 0.8fr 1.7fr 1.15fr 1fr 0.7fr;
+  margin: 0;
+  border-top: 2px solid var(--ar-green);
+  border-bottom: 1px solid var(--ar-green);
+  background: color-mix(in srgb, var(--ar-sheet) 55%, transparent);
+}
+
+.ar-block div {
+  padding: 0.5rem 0.9rem 0.55rem;
+  border-left: 1px solid var(--ar-green);
+}
+
+.ar-block div:first-child {
+  border-left: 0;
+  padding-left: 0.2rem;
+}
+
+.ar-block dt {
+  color: var(--ar-green);
+  font: 650 0.66rem/1.3 var(--ar-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ar-block dd {
+  margin: 0.1rem 0 0;
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.ar-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 2.75rem;
+  align-items: start;
+  margin-top: 2.25rem;
+}
+
+.ar-hero h1 {
+  margin: 0;
+  font-size: clamp(3.4rem, 2rem + 5vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+}
+
+.ar-lede {
+  max-width: 35rem;
+  margin: 1.35rem 0 0;
+  font-size: 1.32rem;
+  line-height: 1.42;
+}
+
+/* ---------- the way on: the input line of the cell a visitor can break ------ */
+
+/* A code cell in one line: its prompt, a comment that says what to do, the
+   call, and the run button. Pressing it goes to that cell and runs it. It is
+   typed out once when the visitor walks in and then lies still; under the
+   pointer or the keyboard it is ruled round in ink, as a running cell is. */
+.ar-jump {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(100%, 30rem);
+  margin-top: 1.3rem;
+  padding: 0.5rem 0.6rem 0.55rem 0.85rem;
+  border: 1px solid var(--ar-rule);
+  border-radius: 0;
+  background: var(--ar-code);
+  color: var(--ar-graphite);
+  font: 500 0.8rem/1.55 var(--ar-mono);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ar-jump:is(:hover, :focus-visible) {
+  border-color: var(--ar-ink);
+}
+
+.ar-jump-in {
+  align-self: start;
+  color: var(--ar-ink);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.68;
+  white-space: nowrap;
+}
+
+.ar-jump-code {
+  display: grid;
+  min-width: 0;
+}
+
+.ar-jump-note {
+  color: var(--ar-muted);
+  font-style: italic;
+}
+
+.ar-jump-call {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ar-jump-call [data-token='number'] {
+  color: var(--ar-red);
+}
+
+.ar-jump-call [data-token='call'] {
+  font-weight: 700;
+}
+
+.ar-jump-run {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding-left: 1px;
+  border: 1px solid var(--ar-ink);
+  border-radius: 50%;
+  background: var(--ar-sheet);
+  color: var(--ar-ink);
+  transition:
+    background-color 140ms linear,
+    color 140ms linear;
+}
+
+.ar-jump:is(:hover, :focus-visible) .ar-jump-run {
+  background: var(--ar-ink);
+  color: var(--ar-white);
+}
+
+/* Standing in the room: the comment is typed, then the call, a letter at a
+   step, and the run button is pressed once. Seen through the doors the line
+   is already written. */
+.archive:not(.archive-away) .ar-jump-note {
+  animation: ar-typed 520ms steps(13, end) 700ms both;
+}
+
+.archive:not(.archive-away) .ar-jump-call {
+  animation: ar-typed 760ms steps(19, end) 1250ms both;
+}
+
+.archive:not(.archive-away) .ar-jump-run {
+  animation: ar-pressed 520ms cubic-bezier(0.16, 1, 0.3, 1) 2080ms;
+}
+
+@keyframes ar-typed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes ar-pressed {
+  from {
+    background: var(--ar-ink);
+    color: var(--ar-white);
+    scale: 0.86;
+  }
+}
+
+/* ---------- what carried over: the notebook's finding, up front ------------- */
+
+.ar-carried {
+  margin-top: 1.6rem;
+}
+
+.ar-carried ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ticked in red pencil: a mark made on reading back. */
+.ar-carried li {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.32rem 0.15rem 0.34rem 0;
+  border-bottom: 1px solid var(--ar-rule);
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+.ar-carried .ar-icon {
+  align-self: center;
+  color: var(--ar-red);
+}
+
+.ar-key {
+  margin-top: 2rem;
+}
+
+.ar-carried + .ar-key {
+  margin-top: 1.6rem;
+}
+
+.ar-key-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1.5px solid var(--ar-graphite);
+  font: 650 0.66rem/1.3 var(--ar-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ar-key-title span:last-child {
+  color: var(--ar-muted);
+}
+
+/* Each half of the title is one phrase: in a narrow column the second goes
+   under the first whole, and neither is broken in two. */
+.ar-key-title {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+}
+
+.ar-key-title span {
+  white-space: nowrap;
+}
+
+.ar-key ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-key button {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr) auto 4.4rem;
+  gap: 0.5rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 2.06rem;
+  padding: 0.2rem 0.15rem 0.2rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--ar-rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.96rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ar-key button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-key button:is(:hover, :focus-visible) {
+  background: var(--ar-red-wash);
+}
+
+.ar-key button:is(:hover, :focus-visible) span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ar-key b {
+  color: var(--ar-red);
+  font: 700 0.74rem var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ar-key em {
+  color: var(--ar-muted);
+  font-size: 0.9rem;
+}
+
+.ar-key i {
+  color: var(--ar-muted);
+  font: 500 0.68rem var(--ar-mono);
+  text-align: right;
+}
+
+/* ---------- Plate 1 --------------------------------------------------------- */
+
+.ar-plate {
+  margin: 0;
+}
+
+.ar-plate-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--ar-graphite);
+  font-size: 1.02rem;
+  font-style: italic;
+}
+
+.ar-plate-head b {
+  font: 650 0.66rem/1.3 var(--ar-mono);
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* The plate's own control: step the coil round to each project in turn. */
+.ar-tour {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.6rem;
+  padding-top: 0.55rem;
+}
+
+.ar-tour button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--ar-graphite);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  color: var(--ar-graphite);
+  cursor: pointer;
+}
+
+.ar-tour button:is(:hover, :focus-visible) {
+  background: var(--ar-code);
+}
+
+.ar-tour [data-way='back'] .ar-icon {
+  rotate: 90deg;
+}
+
+.ar-tour [data-way='on'] .ar-icon {
+  rotate: -90deg;
+}
+
+.ar-tour-now {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0 0 0 0.45rem;
+  font-size: 1.02rem;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.ar-tour-now b {
+  color: var(--ar-red);
+  font: 700 0.74rem var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ar-tour-now span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ar-tour-now i {
+  overflow: hidden;
+  color: var(--ar-muted);
+  font: 500 0.68rem var(--ar-mono);
+  text-overflow: ellipsis;
+}
+
+.ar-tour-now em {
+  color: var(--ar-muted);
+}
+
+.ar-tour .ar-tour-open {
+  width: auto;
+  padding: 0 0.7rem;
+  font: 600 0.72rem/1 var(--ar-mono);
+  white-space: nowrap;
+}
+
+.ar-plate-stage {
+  width: 100%;
+  height: clamp(30rem, 49vw, 39.5rem);
+}
+
+/* The one entrance on the floor: the plate is drawn from 2018 upward. */
+.ar-plate-stage .stage-canvas {
+  clip-path: inset(100% 0 0 0);
+  transition:
+    opacity 500ms ease-out,
+    clip-path 1500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ar-plate-stage[data-ready] .stage-canvas {
+  clip-path: inset(0 0 0 0);
+}
+
+.ar-plate-labels {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease-out 450ms;
+}
+
+/* If no drawing has come after six seconds, say why and where to look. */
+.ar-plate-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 2rem;
+  color: var(--ar-muted);
+  font-size: 0.96rem;
+  font-style: italic;
+  text-align: center;
+  opacity: 0;
+  animation: ar-wait 400ms ease-out 6s forwards;
+}
+
+.ar-plate-stage[data-ready] .ar-plate-wait {
+  display: none;
+}
+
+@keyframes ar-wait {
+  to {
+    opacity: 1;
+  }
+}
+
+.stage[data-ready] .ar-plate-labels {
+  opacity: 1;
+}
+
+.ar-plate-labels span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.ar-plate-year {
+  translate: -100% -50%;
+  color: var(--ar-graphite);
+  font: 500 0.68rem/1 var(--ar-mono);
+  letter-spacing: 0.02em;
+}
+
+.ar-plate-year[data-after] {
+  color: var(--ar-red);
+}
+
+.ar-plate-month {
+  translate: -50% -50%;
+  color: var(--ar-muted);
+  font: 600 0.66rem/1 var(--ar-mono);
+}
+
+.ar-plate-no {
+  translate: -50% -50%;
+  padding: 0.16rem 0.3rem;
+  border-radius: 999px;
+  color: var(--ar-red);
+  font: 700 0.66rem/1 var(--ar-mono);
+  text-align: center;
+  text-shadow:
+    0 0 2px var(--ar-paper),
+    0 0 2px var(--ar-paper),
+    0 0 3px var(--ar-paper);
+}
+
+.ar-plate-no[data-on] {
+  background: var(--ar-red);
+  color: var(--ar-white);
+  text-shadow: none;
+}
+
+.ar-plate figcaption {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--ar-rule);
+}
+
+.ar-plate figcaption p {
+  max-width: 30rem;
+  margin: 0.55rem 0 0;
+  color: var(--ar-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 0.7rem/1.4 var(--ar-mono);
+}
+
+.ar-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ar-legend i {
+  flex: none;
+  position: relative;
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.ar-legend i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.ar-legend [data-mark='bead']::before {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ar-graphite);
+}
+
+.ar-legend [data-mark='bar']::before {
+  width: 1.5px;
+  height: 0.85rem;
+  background: var(--ar-ink);
+}
+
+.ar-legend [data-mark='bar']::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ar-ink);
+  translate: -50% 0;
+}
+
+.ar-legend [data-mark='ring']::before {
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1.5px solid var(--ar-red);
+  border-radius: 50%;
+}
+
+.ar-legend [data-mark='chord']::before {
+  width: 1rem;
+  height: 1px;
+  background: var(--ar-graphite);
+  rotate: -24deg;
+}
+
+/* ---------- cells ------------------------------------------------------------ */
+
+.ar-cells {
+  position: relative;
+  margin-top: 3.25rem;
+  padding-top: 0.5rem;
+}
+
+/* The pad's red margin rule, with the prompts and dates to its left. */
+.ar-cells::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--ar-gutter) + var(--ar-gap) / 2);
+  border-left: 1px solid var(--ar-red-soft);
+  opacity: 0.7;
+}
+
+.ar-cell + .ar-cell {
+  margin-top: 2.5rem;
+}
+
+.ar-cell[data-kind='text'] + .ar-cell[data-kind='code'] {
+  margin-top: 1.6rem;
+}
+
+.ar-row {
+  display: grid;
+  grid-template-columns: var(--ar-gutter) minmax(0, 1fr);
+  column-gap: var(--ar-gap);
+  align-items: start;
+}
+
+.ar-row[data-part='out'] {
+  margin-top: 0.7rem;
+}
+
+.ar-prompt {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  font: 600 0.74rem/1 var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ar-prompt[data-kind='in'] {
+  color: var(--ar-ink);
+}
+
+.ar-prompt[data-kind='out'] {
+  min-height: 3rem;
+  color: var(--ar-red);
+}
+
+.ar-run {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0 0 1px;
+  border: 1px solid var(--ar-ink);
+  border-radius: 50%;
+  background: var(--ar-sheet);
+  color: var(--ar-ink);
+  cursor: pointer;
+}
+
+.ar-run:is(:hover, :focus-visible) {
+  background: var(--ar-ink);
+  color: var(--ar-white);
+}
+
+.ar-code {
+  margin: 0;
+  padding: 0.62rem 1rem 0.66rem;
+  border: 1px solid var(--ar-rule);
+  background: var(--ar-code);
+  color: var(--ar-graphite);
+  font: 500 0.8rem/1.6 var(--ar-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.ar-code code {
+  font: inherit;
+}
+
+/* A running cell is ruled round in ink until it has finished. */
+.ar-cell[data-busy] .ar-code {
+  border-color: var(--ar-ink);
+}
+
+.ar-code [data-token='comment'] {
+  color: var(--ar-muted);
+  font-style: italic;
+}
+
+.ar-code [data-token='string'] {
+  color: var(--ar-string);
+}
+
+.ar-code [data-token='number'] {
+  color: var(--ar-red);
+}
+
+.ar-code [data-token='keyword'] {
+  color: var(--ar-ink);
+  font-weight: 650;
+}
+
+.ar-code [data-token='call'] {
+  font-weight: 700;
+}
+
+/* What a cell put out: a sheet of plain paper laid on the pad. */
+.ar-output {
+  min-width: 0;
+  padding: 1.3rem 1.45rem 1.4rem;
+  border: 1px solid var(--ar-rule);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  box-shadow:
+    0 1px 0 var(--ar-shadow-near),
+    0 10px 22px -18px var(--ar-shadow-far);
+}
+
+.ar-output[data-flip='0'] {
+  animation: ar-inked-a 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ar-output[data-flip='1'] {
+  animation: ar-inked-b 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ar-inked-a {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ar-inked-b {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* A date stamped in the margin. */
+.ar-stamp {
+  justify-self: end;
+  margin: 0.55rem 0 0;
+  padding: 0.22rem 0.4rem 0.2rem;
+  border: 1.5px solid var(--ar-red);
+  border-radius: 2px;
+  color: var(--ar-red);
+  font: 700 0.66rem/1.25 var(--ar-mono);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -4deg;
+}
+
+.ar-stamp:empty {
+  visibility: hidden;
+}
+
+/* The reading column: about seventy characters of the serif to a line. */
+.ar-prose > :is(h2, p) {
+  max-width: 34rem;
+}
+
+.ar-prose h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.15;
+}
+
+.ar-prose p {
+  margin: 0.8rem 0 0;
+}
+
+.ar-prose > p:first-child {
+  margin-top: 0.35rem;
+}
+
+.ar-prose code {
+  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--ar-rule);
+  border-radius: 2px;
+  background: var(--ar-code);
+  font: 500 0.82em var(--ar-mono);
+}
+
+/* A reference to another floor, set in the sentence. */
+.ar-ref {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ar-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.ar-ref:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- taped-in screenshots ------------------------------------------- */
+
+.ar-album {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2rem;
+  align-items: start;
+  max-width: 58rem;
+  margin-top: 1.9rem;
+}
+
+/* With room to spare the screenshots are taped beside what is written about
+   them, the way they would be in the margin of a page. */
+@media (min-width: 1081px) {
+  .ar-prose:has(> .ar-album) {
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    column-gap: 3rem;
+    align-items: start;
+  }
+
+  .ar-prose:has(> .ar-album) > :is(h2, p) {
+    grid-column: 1;
+  }
+
+  .ar-prose > .ar-album {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    max-width: 31rem;
+    margin-top: 0.5rem;
+  }
+}
+
+.ar-taped {
+  position: relative;
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.6rem;
+  border: 1px solid var(--ar-rule);
+  background: var(--ar-white);
+  box-shadow:
+    0 1px 1px var(--ar-shadow-near),
+    0 12px 22px -16px var(--ar-shadow-far);
+  rotate: -0.7deg;
+}
+
+.ar-taped[data-turn='right'] {
+  rotate: 0.6deg;
+}
+
+.ar-taped img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ar-rule-soft);
+}
+
+.ar-taped figcaption {
+  margin-top: 0.5rem;
+  color: var(--ar-muted);
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.ar-tape {
+  position: absolute;
+  top: -0.55rem;
+  left: 1.1rem;
+  z-index: 1;
+  width: 4.2rem;
+  height: 1.15rem;
+  background: color-mix(in srgb, var(--ar-tape) 72%, transparent);
+  box-shadow: 0 1px 1px rgb(60 50 10 / 0.14);
+  rotate: -5deg;
+}
+
+.ar-tape[data-corner='end'] {
+  left: auto;
+  right: 1.1rem;
+  rotate: 4deg;
+}
+
+/* ---------- figures and inputs ---------------------------------------------- */
+
+.archive .figure-title {
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.archive .figure-lede {
+  max-width: 31rem;
+  font-size: 0.94rem;
+}
+
+.archive .figure-switch button,
+.archive .figure-flag,
+.archive .legend,
+.archive .datatable,
+.archive .barlist-value,
+.archive :is(.viz-tick, .stat-label, .stat-note) {
+  font-family: var(--ar-mono);
+}
+
+/* Notes under a figure are sentences, so they are set in the reading face. */
+.archive .figure-note,
+.ar-lookups figcaption,
+.ar-table-note {
+  max-width: 30rem;
+  color: var(--ar-muted);
+  font: 400 0.84rem/1.5 var(--ar-serif);
+}
+
+.archive .figure-switch {
+  border-radius: 2px;
+}
+
+.archive .figure-switch button {
+  position: relative;
+  border-radius: 1px;
+  font-size: 0.7rem;
+}
+
+.archive .figure-switch button:focus-visible {
+  outline-color: var(--ar-ink);
+}
+
+.archive .legend {
+  font-size: 0.7rem;
+}
+
+.archive .legend-swatch {
+  border-radius: 1px;
+}
+
+.archive .datatable {
+  font-size: 0.76rem;
+}
+
+.archive .datatable :is(th, td) {
+  padding-right: 1.1rem;
+  padding-left: 0;
+}
+
+.archive .datatable :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.ar-runs .datatable {
+  width: auto;
+  min-width: min(100%, 44rem);
+}
+
+.archive .viz-tick {
+  fill: var(--ar-muted);
+  font-size: 0.66rem;
+}
+
+.archive .barlist-row {
+  font-size: 0.92rem;
+}
+
+.archive .barlist-value {
+  font-size: 0.76rem;
+}
+
+.ar-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.ar-input {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  color: var(--ar-graphite);
+  font: 500 0.74rem/1 var(--ar-mono);
+}
+
+.ar-figure > .figure-body > .ar-input {
+  margin-bottom: 0.9rem;
+}
+
+.ar-input-name {
+  margin-right: 0.6rem;
+  color: var(--ar-muted);
+  font-style: italic;
+}
+
+.ar-input button {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--ar-pencil);
+  border-radius: 0;
+  background: var(--ar-sheet);
+  color: var(--ar-graphite);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ar-input button + button {
+  margin-left: -1px;
+}
+
+.ar-input button:is(:hover, :focus-visible) {
+  position: relative;
+  border-color: var(--ar-graphite);
+}
+
+.ar-input button[aria-pressed='true'] {
+  position: relative;
+  border-color: var(--ar-graphite);
+  background: var(--ar-graphite);
+  color: var(--ar-sheet);
+}
+
+.ar-input button[aria-disabled='true'] {
+  border-color: var(--ar-pencil);
+  color: var(--ar-pencil);
+  cursor: default;
+}
+
+.ar-input .ar-nudge {
+  width: 2rem;
+  padding: 0;
+  font-size: 1rem;
+}
+
+.ar-input-value {
+  min-width: 2.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ar-input input[type='range'] {
+  width: 8.5rem;
+  accent-color: var(--ar-ink);
+}
+
+.ar-input select {
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ar-pencil);
+  border-radius: 0;
+  background: var(--ar-sheet);
+  color: inherit;
+  font: inherit;
+}
+
+/* A phone enlarges the whole page when a field whose text is under 16px takes
+   the keyboard, so under a finger the menu's text is that size. */
+@media (pointer: coarse) {
+  .ar-input select {
+    font-size: 1rem;
+  }
+
+  /* The lesson's own controls are a finger's height on any touch screen,
+     a wide tablet's included. */
+  .ar-jump,
+  .ar-proc-now .ar-btn {
+    min-height: 2.75rem;
+  }
+
+  .ar-proc-more .ar-ref {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+.ar-inputs-count {
+  margin: 0 0 0 auto;
+  color: var(--ar-muted);
+  font: 500 0.72rem var(--ar-mono);
+}
+
+.ar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.2rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ar-graphite);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  color: var(--ar-graphite);
+  font: 600 0.74rem/1 var(--ar-mono);
+  cursor: pointer;
+}
+
+.ar-btn:is(:hover, :focus-visible) {
+  background: var(--ar-code);
+}
+
+.ar-btn[data-kind='primary'] {
+  border-color: var(--ar-green-deep);
+  background: var(--ar-green-deep);
+  color: var(--ar-paper);
+}
+
+.ar-btn[data-kind='primary']:is(:hover, :focus-visible) {
+  background: var(--ar-green);
+}
+
+.ar-btn[data-kind='cut'] {
+  border-color: var(--ar-red);
+  color: var(--ar-red);
+}
+
+.ar-btn[data-kind='cut']:is(:hover, :focus-visible) {
+  background: var(--ar-red-wash);
+}
+
+.ar-btn[data-kind='quiet'] {
+  min-height: 1.8rem;
+  padding: 0 0.5rem;
+  border-color: transparent;
+  background: none;
+  color: var(--ar-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Nothing to do just now. The button keeps the keyboard's focus all the same. */
+.archive .ar-btn[aria-disabled='true'] {
+  border-color: var(--ar-rule);
+  background: none;
+  color: var(--ar-pencil);
+  cursor: default;
+}
+
+/* ---------- Out[1]: the count ------------------------------------------------ */
+
+/* Printed the way a notebook prints a record: a name, a value, a remark. */
+.ar-summary {
+  border-collapse: collapse;
+  margin: -0.2rem 0;
+}
+
+.ar-summary :is(th, td) {
+  padding: 0.34rem 0;
+  border-bottom: 1px solid var(--ar-rule-soft);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.ar-summary tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.ar-summary th {
+  padding-right: 2.25rem;
+  color: var(--ar-muted);
+  font: 500 0.76rem/1.5 var(--ar-mono);
+  white-space: nowrap;
+}
+
+.ar-summary td b {
+  display: inline-block;
+  min-width: 6rem;
+  margin-right: 1.5rem;
+  font: 650 0.86rem/1.5 var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ar-summary td span {
+  color: var(--ar-muted);
+  font-size: 0.94rem;
+}
+
+/* ---------- Out[2]: the sliding window --------------------------------------- */
+
+.ar-lab {
+  --ar-tick: 210ms;
+}
+
+.ar-board {
+  --gap: 4px;
+  --cell: 2.2rem;
+  --packet: 1.6rem;
+  --frame: 4px;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid var(--ar-rule);
+  background-color: var(--ar-paper);
+  background-image:
+    linear-gradient(to right, var(--ar-grid-fine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ar-grid-fine) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+.ar-board-side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.85rem;
+  margin: 0;
+  color: var(--ar-muted);
+  font: 500 0.72rem/1.4 var(--ar-mono);
+}
+
+.ar-board-side b {
+  color: var(--ar-graphite);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* A container, so the window's frame can be moved in units of its width. */
+.ar-board-track {
+  position: relative;
+  margin: 0.6rem 0;
+  container-type: inline-size;
+}
+
+.ar-board-row {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-board-row li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--cell);
+  overflow: hidden;
+  border: 1px solid var(--ar-rule);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  color: var(--ar-muted);
+  font: 600 0.72rem/1 var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 160ms linear,
+    border-color 160ms linear,
+    color 160ms linear;
+}
+
+.ar-board-row li[data-state='next'] {
+  border-color: var(--ar-graphite);
+  color: var(--ar-graphite);
+}
+
+.ar-board-row li[data-state='flying'] {
+  border-color: var(--ar-ink);
+  background: var(--ar-ink-wash);
+  color: var(--ar-ink);
+}
+
+.ar-board-row li[data-state='late'] {
+  border: 1.5px dashed var(--ar-red);
+  color: var(--ar-red);
+}
+
+.ar-board-row li:is([data-state='acked'], [data-state='delivered']) {
+  border-color: var(--ar-ink);
+  background: var(--ar-ink);
+  color: var(--ar-white);
+}
+
+.ar-board-row li[data-state='held'] {
+  border-color: var(--ar-ink);
+  background:
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ar-ink) 24%, transparent) 0 2px, transparent 2px 6px),
+    var(--ar-sheet);
+  color: var(--ar-ink);
+}
+
+/* How long the segment has left before it times out. */
+.ar-board-row li i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--ar-ink);
+  scale: var(--left) 1;
+  transform-origin: left;
+  transition: scale var(--ar-tick) linear;
+}
+
+.ar-board-row li sup {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  color: var(--ar-red);
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.ar-board-window {
+  position: absolute;
+  top: calc(-1 * var(--frame) - 1px);
+  bottom: calc(-1 * var(--frame) - 1px);
+  left: calc(-1 * var(--frame));
+  width: calc(var(--size) * (100cqw + var(--gap)) / 16 - var(--gap) + 2 * var(--frame));
+  border: 2px solid var(--ar-graphite);
+  border-radius: 4px;
+  pointer-events: none;
+  translate: calc(var(--from) * (100cqw + var(--gap)) / 16) 0;
+  transition:
+    translate var(--ar-tick) cubic-bezier(0.16, 1, 0.3, 1),
+    width var(--ar-tick) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ar-wire {
+  --travel: calc(var(--packet) * 3 + 1.8rem);
+  position: relative;
+  height: calc(var(--travel) + var(--packet));
+  margin: 0.15rem 0;
+}
+
+/* --col is the column's number, 0 to 15, set inline on each of these. */
+.ar-wire-lane,
+.ar-packet,
+.ar-ghost {
+  position: absolute;
+  left: calc(var(--col) * (100% + var(--gap)) / 16);
+  width: calc((100% - 15 * var(--gap)) / 16);
+}
+
+.ar-wire-lane {
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(var(--ar-rule), var(--ar-rule)) center / 1px 100% no-repeat;
+  opacity: 0.75;
+}
+
+.ar-packet,
+.ar-ghost {
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: var(--packet);
+  translate: 0 calc(var(--along) * var(--travel));
+}
+
+.ar-packet {
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 700 0.7rem/1 var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: translate var(--ar-tick) linear;
+}
+
+.ar-packet span {
+  display: grid;
+  grid-auto-flow: column;
+  place-content: center;
+  width: min(100%, 2.15rem);
+  height: 100%;
+  border: 2px solid var(--ar-ink);
+  border-radius: 3px;
+  background: var(--ar-ink);
+  color: var(--ar-white);
+}
+
+.ar-packet[data-again] span {
+  background: var(--ar-sheet);
+  color: var(--ar-ink);
+}
+
+.ar-packet[data-kind='ack'] {
+  z-index: 2;
+  font-size: 0.64rem;
+}
+
+.ar-packet[data-kind='ack'] span {
+  width: min(100%, 2.3rem);
+  height: 86%;
+  border: 1.5px solid var(--ar-graphite);
+  border-radius: 999px;
+  background: var(--ar-sheet);
+  color: var(--ar-graphite);
+}
+
+.ar-packet .ar-icon {
+  margin-right: 1px;
+}
+
+/* Under the pointer a packet is ringed in red: this is the one to go. */
+.ar-packet:hover span {
+  outline: 2px solid var(--ar-red);
+  outline-offset: 1px;
+}
+
+.ar-ghost {
+  z-index: 3;
+  color: var(--ar-red);
+  pointer-events: none;
+  animation: ar-gone calc(var(--ar-tick) * 2.6) ease-out forwards;
+}
+
+.ar-ghost[data-by='hand'] .ar-icon {
+  padding: 3px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--ar-red);
+  color: var(--ar-white);
+}
+
+@keyframes ar-gone {
+  0% {
+    opacity: 1;
+    scale: 1.25;
+  }
+  60% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+.ar-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.ar-lab-gap {
+  flex: 1 1 1rem;
+}
+
+.ar-lab-hint,
+.ar-lab-mode {
+  max-width: 31rem;
+  margin: 0.6rem 0 0;
+  color: var(--ar-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.ar-lab-mode {
+  margin: -0.35rem 0 1rem;
+}
+
+/* ---------- the procedure: four things to try with the cell ------------------ */
+
+/* A list of steps with a box to tick beside each, the next one's instruction
+   with the one button that does it, and a line for what was noticed. Every
+   part keeps its height, so the board under it does not move as the visitor
+   works down the list. */
+.ar-proc {
+  margin: 0 0 1rem;
+}
+
+.ar-proc-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--ar-rule);
+  list-style: none;
+}
+
+.ar-proc-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.3rem;
+  color: var(--ar-muted);
+  font-size: 0.96rem;
+  line-height: 1.2;
+}
+
+.ar-proc-steps li:is([data-now], [data-done]) {
+  color: var(--ar-graphite);
+}
+
+.ar-proc-steps li[data-now] {
+  font-weight: 700;
+}
+
+.ar-proc-box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--ar-pencil);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  color: var(--ar-red);
+}
+
+.ar-proc-steps li[data-now] .ar-proc-box {
+  border-color: var(--ar-graphite);
+}
+
+/* Done: ticked in red pencil, the way a mark is made on top of a figure. */
+.ar-proc-steps li[data-done] .ar-proc-box {
+  border-color: var(--ar-red);
+}
+
+.ar-proc-box .ar-icon {
+  animation: ar-ticked 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ar-ticked {
+  from {
+    opacity: 0;
+    rotate: -14deg;
+    scale: 0.4;
+  }
+}
+
+.ar-proc-now {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  min-height: 3.6rem;
+  padding: 0.6rem 0 0.25rem;
+}
+
+.ar-proc-ask {
+  flex: 1 1 18rem;
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.ar-proc-now .ar-btn {
+  flex: none;
+}
+
+.ar-proc-see {
+  max-width: 46rem;
+  /* Room for the longest note, so the board under it never moves. */
+  min-height: 2.9em;
+  margin: 0.2rem 0 0;
+  color: var(--ar-graphite);
+  font-size: 0.94rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.ar-proc-see[data-empty] {
+  color: var(--ar-muted);
+}
+
+.ar-proc-see b {
+  margin-right: 0.3rem;
+  color: var(--ar-red);
+  font: 700 0.66rem/1 var(--ar-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* How the lesson closes: this was the first rung. */
+.ar-proc-more {
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ar-rule);
+  color: var(--ar-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* The acknowledgement in the sentence looks like the one on the wire. */
+.ar-lab-ack {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 0.34rem;
+  border: 1.5px solid var(--ar-graphite);
+  border-radius: 999px;
+  background: var(--ar-sheet);
+  color: var(--ar-graphite);
+  font: 700 0.64rem/1.5 var(--ar-mono);
+  vertical-align: 0.08em;
+}
+
+.ar-meters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 1.2rem 0 0;
+  border-top: 1.5px solid var(--ar-graphite);
+  border-bottom: 1px solid var(--ar-rule);
+}
+
+.ar-meters div {
+  padding: 0.5rem 0.8rem 0.55rem;
+  border-left: 1px solid var(--ar-rule);
+}
+
+.ar-meters div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.ar-meters dt {
+  color: var(--ar-muted);
+  font: 600 0.66rem/1.3 var(--ar-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ar-meters dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.ar-meters small {
+  color: var(--ar-muted);
+  font-size: 0.55em;
+}
+
+.ar-lab-line {
+  min-height: 1.5em;
+  margin: 0.7rem 0 0;
+  color: var(--ar-graphite);
+  font: 500 0.76rem/1.5 var(--ar-mono);
+}
+
+.ar-lab-result {
+  max-width: 34rem;
+  margin: 0.35rem 0 0;
+  font-size: 1.02rem;
+  font-style: italic;
+}
+
+.ar-lab-result:empty {
+  display: none;
+}
+
+.ar-lab > .ar-figure {
+  margin-top: 1.6rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--ar-rule);
+}
+
+.ar-seq-key {
+  margin-bottom: 0.5rem;
+}
+
+.ar-seq-key i {
+  width: 1.5rem;
+}
+
+.ar-seq-key i::before {
+  width: 100%;
+  height: 0;
+  border-top: 2px solid var(--ar-ink);
+}
+
+.ar-seq-key [data-mark='ideal']::before {
+  border-top: 1.5px dashed var(--ar-graphite);
+}
+
+.ar-seq-key [data-mark='earlier']::before {
+  border-top: 1px solid var(--ar-pencil);
+}
+
+.ar-seq-frame svg {
+  display: block;
+  overflow: visible;
+}
+
+.ar-seq-line {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.ar-seq-line[data-kind='now'] {
+  stroke: var(--ar-ink);
+  stroke-width: 2;
+}
+
+.ar-seq-line[data-kind='ideal'] {
+  stroke: var(--ar-graphite);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.ar-seq-line[data-kind='earlier'] {
+  stroke: var(--ar-pencil);
+  stroke-width: 1;
+}
+
+.ar-seq-dot {
+  fill: var(--ar-ink);
+  stroke: var(--ar-sheet);
+  stroke-width: 2;
+}
+
+.ar-runs {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ar-rule);
+}
+
+.ar-runs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 1.8rem;
+}
+
+.ar-runs-title {
+  margin: 0;
+  font-size: 1.14rem;
+  font-weight: 700;
+}
+
+.ar-runs-empty {
+  margin: 0.3rem 0 0;
+  color: var(--ar-muted);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+/* ---------- Out[3]: the timeline --------------------------------------------- */
+
+.ar-raster svg {
+  display: block;
+  overflow: visible;
+}
+
+.ar-raster-grid {
+  stroke: var(--viz-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.ar-raster-grid[data-strong] {
+  stroke: var(--viz-axis);
+}
+
+.ar-raster-tick {
+  fill: var(--ar-muted);
+  font: 500 0.66rem var(--ar-mono);
+}
+
+.ar-raster-tick[data-strong] {
+  fill: var(--ar-graphite);
+  font-weight: 700;
+}
+
+.ar-raster-row {
+  outline: none;
+}
+
+.ar-raster-hit {
+  fill: transparent;
+}
+
+.ar-raster-row:is([data-on], :focus-visible) .ar-raster-hit {
+  fill: var(--ar-ink-tint);
+}
+
+.ar-raster-row:focus-visible .ar-raster-hit {
+  stroke: var(--ar-ink);
+  stroke-width: 1.5;
+}
+
+.ar-raster-name {
+  fill: var(--ar-graphite);
+  font-size: 0.86rem;
+}
+
+.ar-raster-no {
+  fill: var(--ar-red);
+  font: 700 0.66rem var(--ar-mono);
+}
+
+.ar-raster-life {
+  stroke: var(--ar-pencil);
+  stroke-width: 1;
+}
+
+.ar-raster-life[data-private] {
+  stroke-dasharray: 2 4;
+}
+
+.ar-raster-day {
+  fill: var(--ar-ink);
+}
+
+.ar-raster-ring {
+  fill: var(--ar-sheet);
+  stroke: var(--ar-red);
+  stroke-width: 1.5;
+}
+
+.ar-raster-private {
+  fill: var(--ar-muted);
+  font: 500 0.66rem var(--ar-mono);
+}
+
+.ar-raster-note line {
+  stroke: var(--ar-red);
+  stroke-width: 1;
+}
+
+.ar-raster-note text {
+  fill: var(--ar-red);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.ar-raster-note text[data-quiet] {
+  fill: var(--ar-muted);
+  font-size: 0.82rem;
+}
+
+.ar-readout {
+  min-height: 2.9em;
+  margin: 0.5rem 0 0;
+  color: var(--ar-graphite);
+  font: 500 0.72rem/1.45 var(--ar-mono);
+}
+
+/* Until a row is chosen this line is an instruction, not a reading. */
+.ar-readout[data-idle] {
+  color: var(--ar-muted);
+  font: italic 400 0.9rem/1.4 var(--ar-serif);
+}
+
+/* ---------- Out[4]: the pipeline --------------------------------------------- */
+
+.ar-pipeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.ar-pipeline .barlist {
+  --barlist-label: 46%;
+}
+
+.ar-pipeline-side {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: 0.6rem;
+}
+
+.ar-lookups {
+  margin: 0;
+}
+
+.ar-lookups-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.14rem;
+  font-weight: 700;
+}
+
+.ar-lookups-strip {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 2.4rem));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-lookups-strip li,
+.ar-lookups-key i {
+  border: 1.5px solid var(--ar-ink);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  color: var(--ar-ink);
+}
+
+.ar-lookups-strip li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font: 700 0.66rem/1 var(--ar-mono);
+}
+
+.ar-lookups-strip li span {
+  padding: 1px 2px;
+  border-radius: 2px;
+}
+
+:is(.ar-lookups-strip li, .ar-lookups-key i)[data-cloud='Azure'] {
+  background: var(--ar-ink);
+  color: var(--ar-white);
+}
+
+:is(.ar-lookups-strip li, .ar-lookups-key i)[data-cloud='AWS'] {
+  background:
+    repeating-linear-gradient(-45deg, color-mix(in srgb, var(--ar-ink) 50%, transparent) 0 1.5px, transparent 1.5px 5px),
+    var(--ar-sheet);
+}
+
+.ar-lookups-strip li[data-cloud='AWS'] span {
+  background: var(--ar-sheet);
+}
+
+.ar-lookups-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 500 0.72rem/1.4 var(--ar-mono);
+}
+
+.ar-lookups-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ar-lookups-key i {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.ar-lookups figcaption {
+  margin-top: 0.6rem;
+}
+
+/* ---------- Out[5]: tools by year --------------------------------------------- */
+
+.ar-grid-wrap,
+.ar-table-wrap,
+.archive .datatable-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ar-pencil) transparent;
+}
+
+.ar-grid-wrap {
+  overflow-x: auto;
+}
+
+/* Seen from the cab, through the doors, no scroller of this floor shows a bar. */
+.archive-away :is(.ar-grid-wrap, .ar-table-wrap, .datatable-wrap) {
+  scrollbar-width: none;
+}
+
+.archive-away :is(.ar-grid-wrap, .ar-table-wrap, .datatable-wrap)::-webkit-scrollbar {
+  display: none;
+}
+
+.ar-grid {
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.ar-grid :is(th, td) {
+  padding: 0.3rem 1.5rem 0.3rem 0;
+  border-bottom: 1px solid var(--ar-rule-soft);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.ar-grid thead th {
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--ar-graphite);
+  color: var(--ar-muted);
+  font: 600 0.68rem/1.2 var(--ar-mono);
+  letter-spacing: 0.06em;
+}
+
+.ar-grid tbody th {
+  padding-right: 1.6rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.ar-grid [data-gap] {
+  padding-left: 1.4rem;
+  border-left: 1px dashed var(--ar-pencil);
+}
+
+.ar-grid [data-total] {
+  padding-right: 0;
+  white-space: nowrap;
+  color: var(--ar-muted);
+  font: 600 0.74rem var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ar-grid tr[data-once] :is(th, td) {
+  border-bottom: 0;
+  color: var(--ar-muted);
+  font-style: italic;
+}
+
+.ar-grid tr[data-once] small {
+  margin-left: 0.4rem;
+  font: 600 0.68rem var(--ar-mono);
+  font-style: normal;
+}
+
+.ar-units {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.ar-units i {
+  width: 0.86rem;
+  height: 0.86rem;
+  border: 1.5px solid var(--ar-ink);
+  border-radius: 1px;
+  background: var(--ar-ink);
+}
+
+.ar-units[data-hollow] i {
+  background: none;
+  border-color: var(--ar-pencil);
+}
+
+/* ---------- Out[6]: the table -------------------------------------------------- */
+
+.ar-table-wrap {
+  overflow-x: auto;
+}
+
+.ar-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ar-table :is(th, td) {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--ar-rule-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ar-table [data-align='end'] {
+  padding-right: 0;
+  padding-left: 1rem;
+  text-align: right;
+}
+
+.ar-table thead th {
+  padding-top: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1.5px solid var(--ar-graphite);
+  color: var(--ar-muted);
+  font: 600 0.66rem/1.3 var(--ar-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ar-table tbody td {
+  font: 500 0.78rem/1.7 var(--ar-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ar-table tbody th {
+  font-weight: 400;
+}
+
+.ar-table .ar-table-no {
+  padding-left: 0;
+  padding-right: 0.9rem;
+  color: var(--ar-red);
+  font-weight: 700;
+}
+
+.ar-table thead th:first-child {
+  padding-left: 0;
+  padding-right: 0.9rem;
+}
+
+.ar-table-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ar-graphite);
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The whole of a project's cell opens it, not only the letters of its name. */
+.ar-table-main {
+  position: relative;
+}
+
+.ar-table-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ar-table-name > span:first-of-type {
+  overflow-wrap: anywhere;
+}
+
+/* Words a row needs once its column headings are out of sight, on a phone. */
+.ar-table-word {
+  display: none;
+  font: inherit;
+}
+
+.ar-table-name .ar-icon {
+  color: var(--ar-muted);
+  transition: rotate 160ms ease-out;
+  rotate: -90deg;
+}
+
+.ar-table-name[aria-expanded='true'] .ar-icon:first-child {
+  rotate: 0deg;
+}
+
+.ar-table-name:is(:hover, :focus-visible) > span:first-of-type {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ar-table-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--ar-pencil);
+  border-radius: 2px;
+  color: var(--ar-muted);
+  font: 600 0.66rem/1.2 var(--ar-mono);
+}
+
+.ar-table-tag .ar-icon {
+  rotate: none;
+}
+
+.ar-table-what {
+  display: block;
+  max-width: 31rem;
+  margin: 0.1rem 0 0 1.2rem;
+  color: var(--ar-muted);
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.ar-table-commits span {
+  display: block;
+}
+
+.ar-table-commits i {
+  display: block;
+  height: 3px;
+  margin: 1px 0 0 auto;
+  border-radius: 2px 0 0 2px;
+  background: var(--ar-ink);
+}
+
+.ar-table-none {
+  color: var(--ar-muted);
+  font-style: italic;
+}
+
+.ar-table tr[data-open] :is(th, td) {
+  border-bottom-color: transparent;
+}
+
+.ar-table tr[id] {
+  scroll-margin-top: 6.25rem;
+}
+
+.ar-table tr.ar-table-detail td {
+  padding: 0 0 1.3rem;
+  white-space: normal;
+}
+
+.ar-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 2rem;
+  margin-left: 2.7rem;
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--ar-rule);
+  background: var(--ar-code);
+  font-family: var(--ar-serif);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.ar-detail-text p {
+  max-width: 32rem;
+  margin: 0 0 0.7rem;
+}
+
+.ar-detail-text .ar-detail-source {
+  margin: 0;
+  color: var(--ar-muted);
+  font: 500 0.7rem/1.5 var(--ar-mono);
+}
+
+.ar-detail-facts {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  margin: 0;
+}
+
+.ar-detail-facts dt {
+  color: var(--ar-muted);
+  font: 600 0.66rem/1.3 var(--ar-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ar-detail-facts dd {
+  margin: 0.05rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.ar-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-chips li {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--ar-pencil);
+  border-radius: 2px;
+  background: var(--ar-sheet);
+  font: 500 0.68rem/1.4 var(--ar-mono);
+}
+
+.ar-detail-links {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+  margin-top: 0.3rem;
+  font-size: 0.94rem;
+}
+
+.ar-detail-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  color: var(--ar-ink);
+  font: 600 0.74rem/1.4 var(--ar-mono);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ar-detail-links a:is(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+
+.ar-detail-links p {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--ar-muted);
+  font-style: italic;
+}
+
+.ar-detail-links .ar-ref {
+  text-align: left;
+}
+
+.ar-table-note {
+  margin: 0.9rem 0 0;
+}
+
+/* ---------- Out[7]: where this points ------------------------------------------ */
+
+.ar-next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.25rem;
+  margin: -0.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ar-next li {
+  border-bottom: 1px solid var(--ar-rule);
+}
+
+.ar-next li:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.ar-next button {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+  gap: 0.1rem 0.9rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.9rem 0.4rem 0.95rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ar-next-key {
+  grid-row: span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1.5px solid var(--ar-graphite);
+  border-radius: 50%;
+  font: 700 0.95rem/1 var(--ar-mono);
+}
+
+.ar-next-name {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.ar-next-genre {
+  color: var(--ar-muted);
+  font: 600 0.66rem/1.3 var(--ar-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ar-next-why {
+  grid-column: 2 / -1;
+  color: var(--ar-muted);
+  font-size: 0.94rem;
+  line-height: 1.4;
+}
+
+.ar-next button:is(:hover, :focus-visible) .ar-next-key {
+  background: var(--ar-graphite);
+  color: var(--ar-sheet);
+}
+
+.ar-next button:is(:hover, :focus-visible) .ar-next-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+/* ---------- narrower ------------------------------------------------------------ */
+
+/* Half a window, or a phone. The smallest type on the pad comes up to 12px
+   and the next sizes a step with it: the labels in capitals, the lettering on
+   the plate, the numbers in the boxes and packets of the sliding window, the
+   legends, the marks on the charts' axes and the notes in the tables. Each
+   keeps its face, its weight and its letterspacing. */
+@media (max-width: 1080px) {
+  .ar-block dt,
+  .ar-key-title,
+  .ar-plate-head b,
+  .ar-stamp,
+  .ar-board-side b,
+  .ar-meters dt,
+  .ar-proc-see b,
+  .ar-raster-tick,
+  .ar-raster-no,
+  .ar-raster-private,
+  .ar-lookups-strip li,
+  .ar-table thead th,
+  .ar-table-tag,
+  .ar-detail-facts dt,
+  .ar-next-genre,
+  .ar-plate-year,
+  .ar-plate-month,
+  .ar-plate-no,
+  .ar-key i,
+  .ar-tour-now i,
+  .ar-grid thead th,
+  .ar-grid tr[data-once] small,
+  .ar-chips li,
+  .archive .viz-tick,
+  .archive .figure-flag,
+  .archive .datatable th {
+    font-size: 0.75rem;
+  }
+
+  .ar-legend,
+  .archive .legend,
+  .archive .figure-switch button,
+  .ar-detail-text .ar-detail-source,
+  .ar-tour .ar-tour-open,
+  .ar-inputs-count,
+  .ar-board-side,
+  .ar-lookups-key,
+  .ar-readout:not([data-idle]),
+  .archive [data-tip]:hover::after {
+    font-size: 0.78rem;
+  }
+
+  .ar-key b,
+  .ar-tour-now b,
+  .ar-prompt,
+  .ar-jump-in,
+  .ar-input,
+  .ar-btn,
+  .ar-grid [data-total],
+  .ar-detail-links a {
+    font-size: 0.8rem;
+  }
+
+  /* The numbers in the sender's and receiver's boxes, in the packets on the
+     wire, and the one in the sentence that explains an acknowledgement. */
+  .ar-board-row li,
+  .ar-packet {
+    font-size: 0.78rem;
+  }
+
+  .ar-packet[data-kind='ack'],
+  .ar-lab-ack {
+    font-size: 0.75rem;
+  }
+
+  .ar-board-row li sup {
+    font-size: 0.66rem;
+  }
+
+  .ar-hero-grid {
+    gap: 2rem;
+  }
+
+  .ar-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ar-bar-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .archive {
+    --ar-gutter: 0px;
+    --ar-gap: 0px;
+    font-size: 1rem;
+  }
+
+  .ar-bar-row,
+  .ar-toc-row,
+  .ar-pad {
+    width: calc(100% - 2rem);
+  }
+
+  .ar-pad {
+    padding-top: 1.25rem;
+  }
+
+  .ar-kernel-name,
+  .ar-kernel-what {
+    display: none;
+  }
+
+  .ar-kernel [role='status']::before {
+    content: none;
+  }
+
+  .ar-bar-row {
+    gap: 0.8rem;
+    min-height: 2.75rem;
+  }
+
+  .ar-kernel {
+    padding-left: 0.8rem;
+  }
+
+  /* For a finger every control is 44px tall, or has 44px of reach: the small
+     ones keep their size and are given a larger place to land. */
+  .ar-bar .ar-runall,
+  .ar-run {
+    position: relative;
+  }
+
+  .ar-bar .ar-runall {
+    min-height: 2rem;
+  }
+
+  .ar-bar .ar-runall::after,
+  .ar-run::after,
+  .ar-packet::after,
+  .archive .figure-switch button::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  .ar-run::after {
+    inset: -6px;
+  }
+
+  .ar-bar .ar-toc-row button {
+    min-height: 2.75rem;
+  }
+
+  /* One row still: the sheet's number is on the dock at the foot of the page. */
+  .ar-block {
+    grid-template-columns: 0.7fr 1.3fr 1.1fr 1fr;
+  }
+
+  .ar-block div {
+    padding: 0.4rem 0.7rem 0.45rem;
+  }
+
+  .ar-block div:last-child {
+    display: none;
+  }
+
+  .ar-block dd {
+    font-size: 0.94rem;
+  }
+
+  /* The plate comes straight after the opening lines, before its key. */
+  .ar-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 1.6rem;
+  }
+
+  .ar-hero-text {
+    display: contents;
+  }
+
+  .ar-plate {
+    order: 5;
+    margin-top: 1.6rem;
+  }
+
+  .ar-carried {
+    order: 6;
+    margin-top: 1.75rem;
+  }
+
+  .ar-key,
+  .ar-carried + .ar-key {
+    order: 6;
+    margin-top: 1.75rem;
+  }
+
+  .ar-jump {
+    margin-top: 1.1rem;
+  }
+
+  .ar-jump-run {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .ar-carried li {
+    padding-block: 0.55rem;
+  }
+
+  .ar-hero h1 {
+    font-size: clamp(3.1rem, 17vw, 4.6rem);
+  }
+
+  .ar-lede {
+    font-size: 1.16rem;
+  }
+
+  .ar-plate-stage {
+    height: clamp(24rem, 122vw, 34rem);
+  }
+
+  .ar-key button {
+    grid-template-columns: 1.7rem minmax(0, 1fr) 4.4rem;
+    min-height: 2.75rem;
+  }
+
+  .ar-key em {
+    display: none;
+  }
+
+  .ar-cells {
+    margin-top: 2.5rem;
+  }
+
+  .ar-cells::before {
+    content: none;
+  }
+
+  .ar-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ar-prompt {
+    justify-content: flex-start;
+    min-height: 2.4rem;
+  }
+
+  .ar-prompt[data-kind='out'] {
+    min-height: 1.9rem;
+  }
+
+  .ar-run {
+    order: 2;
+    width: 2rem;
+    height: 2rem;
+    margin-left: auto;
+  }
+
+  /* A figure's lede runs the full width, under its title and its switch. */
+  .archive .figure-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem 0.8rem;
+  }
+
+  .archive .figure-heading {
+    display: contents;
+  }
+
+  .archive .figure-title {
+    grid-area: 1 / 1;
+  }
+
+  .archive .figure-switch {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+
+  .archive .figure-lede {
+    grid-area: 2 / 1 / 3 / -1;
+    margin-top: 0;
+  }
+
+  /* With no margin to stand in, a date is stamped in the corner of its cell,
+     beside the heading and not over it. */
+  .ar-cell[data-kind='text'] .ar-row {
+    position: relative;
+  }
+
+  .ar-stamp {
+    position: absolute;
+    top: 0.2rem;
+    right: 0;
+    margin: 0;
+  }
+
+  .ar-stamp:empty {
+    display: none;
+  }
+
+  .ar-stamp:not(:empty) + .ar-prose > h2 {
+    padding-right: 6.75rem;
+  }
+
+  .ar-prose h2 {
+    font-size: 1.62rem;
+  }
+
+  .ar-output {
+    padding: 1rem 0.85rem 1.1rem;
+  }
+
+  .ar-album {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .ar-input button,
+  .ar-input select,
+  .ar-input input[type='range'],
+  .ar-btn,
+  .ar-btn[data-kind='quiet'] {
+    min-height: 2.75rem;
+  }
+
+  .ar-tour {
+    min-height: 3.3rem;
+  }
+
+  .ar-tour button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .ar-tour-now {
+    flex-wrap: wrap;
+    row-gap: 0;
+    white-space: normal;
+  }
+
+  .ar-tour-now i {
+    flex-basis: 100%;
+  }
+
+  .ar-input .ar-nudge {
+    width: 2.75rem;
+  }
+
+  .ar-inputs-count {
+    margin-left: 0;
+  }
+
+  .ar-board {
+    --gap: 2px;
+    --cell: 1.75rem;
+    --packet: 1.3rem;
+    --frame: 3px;
+    padding: 0.7rem 0.5rem 0.75rem;
+  }
+
+  /* Sixteen boxes share the pad's width, so their numbers are sized from
+     it: 12px wherever two digits fit a box, and never less than they were. */
+  .ar-wire {
+    container-type: inline-size;
+  }
+
+  .ar-board-row li {
+    border-radius: 1px;
+    font-size: clamp(0.6rem, 3.9cqw, 0.78rem);
+  }
+
+  .ar-board-row li sup {
+    display: none;
+  }
+
+  .ar-board-window {
+    border-width: 1.5px;
+  }
+
+  .ar-packet {
+    font-size: clamp(0.6rem, 3.7cqw, 0.78rem);
+    letter-spacing: -0.04em;
+  }
+
+  .ar-packet span {
+    border-width: 1.5px;
+    border-radius: 2px;
+  }
+
+  .ar-packet[data-kind='ack'] {
+    font-size: clamp(0.58rem, 3.5cqw, 0.75rem);
+  }
+
+  .ar-packet .ar-icon {
+    display: none;
+  }
+
+  /* The two that take a packet off the wire start a row of their own. */
+  .ar-lab-gap {
+    flex: 0 0 100%;
+    height: 0;
+  }
+
+  .ar-meters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ar-meters div {
+    padding: 0.45rem 0.6rem 0.5rem;
+  }
+
+  .ar-meters div:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ar-meters div:nth-child(n + 4) {
+    border-top: 1px solid var(--ar-rule);
+  }
+
+  .ar-meters dd {
+    font-size: 1.45rem;
+  }
+
+  .ar-pipeline .barlist {
+    --barlist-label: 44%;
+  }
+
+  .ar-grid {
+    font-size: 0.88rem;
+  }
+
+  .ar-grid :is(th, td) {
+    padding-right: 0.6rem;
+  }
+
+  .ar-grid tbody th {
+    padding-right: 0.7rem;
+  }
+
+  .ar-grid [data-gap] {
+    padding-left: 0.6rem;
+  }
+
+  .ar-units i {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .ar-table [data-wide] {
+    display: none;
+  }
+
+  .ar-table :is(th, td) {
+    padding-right: 0.6rem;
+  }
+
+  .ar-table [data-align='end'] {
+    padding-left: 0.5rem;
+  }
+
+  .ar-table .ar-table-no,
+  .ar-table thead th:first-child {
+    padding-right: 0.5rem;
+  }
+
+  .ar-table-name {
+    font-size: 1rem;
+  }
+
+  .ar-table-what {
+    margin-left: 0;
+    font-size: 0.9rem;
+  }
+
+  .ar-table tbody td {
+    font-size: 0.78rem;
+  }
+
+  /* The procedure: two steps to a row, and the note has more lines to run to. */
+  .ar-proc-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ar-proc-steps li {
+    min-height: 2.5rem;
+  }
+
+  .ar-proc-see {
+    min-height: 4.3em;
+  }
+
+  .ar-proc-ask {
+    min-height: 2.8em;
+  }
+
+  .ar-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-left: 0;
+    padding: 0.85rem 0.85rem 0.95rem;
+  }
+
+  .ar-next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ar-next li:nth-last-child(2) {
+    border-bottom: 1px solid var(--ar-rule);
+  }
+}
+
+/* A tablet held upright: the plate and its key side by side, as on a desk. */
+@media (min-width: 680px) and (max-width: 860px) {
+  .ar-hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .ar-hero h1,
+  .ar-lede,
+  .ar-jump {
+    grid-column: 1 / -1;
+  }
+
+  /* The plate down the left; what carried over, then the key, down the right. */
+  .ar-plate {
+    grid-column: 1;
+    grid-row: 4 / span 2;
+  }
+
+  .ar-carried {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    margin-top: 1.6rem;
+  }
+
+  .ar-key,
+  .ar-carried + .ar-key {
+    grid-column: 2;
+    grid-row: 5;
+    align-self: start;
+    margin-top: 1.4rem;
+  }
+}
+
+/* A phone: each project is a short block, not a row squeezed into columns.
+   The table keeps its roles in the markup, so it is still read as a table. */
+@media (max-width: 620px) {
+  /* The title block keeps who and when; the lede under it says what. */
+  .ar-block {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ar-block div:nth-child(2),
+  .ar-block div:nth-child(3) {
+    display: none;
+  }
+
+  .ar-hero-grid {
+    margin-top: 1.25rem;
+  }
+
+  .ar-hero h1 {
+    font-size: clamp(3rem, 15.5vw, 4.2rem);
+  }
+
+  /* A hair smaller, the opening line is two lines on most phones, not three. */
+  .ar-lede {
+    font-size: 1.12rem;
+  }
+
+  /* A phone has no room for the prompt beside the call, and none to spare
+     above the plate. */
+  .ar-jump {
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    margin-top: 0.9rem;
+    padding-left: 0.75rem;
+  }
+
+  .ar-plate {
+    margin-top: 1rem;
+  }
+
+  .ar-jump-in {
+    display: none;
+  }
+
+  .ar-proc-now .ar-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .ar-proc-see {
+    min-height: 5.7em;
+  }
+
+  .ar-proc-ask {
+    min-height: 4.2em;
+  }
+
+  .ar-summary {
+    width: 100%;
+  }
+
+  /* The value stands at the right with its remark under it. */
+  .ar-summary th {
+    padding-right: 0.9rem;
+    white-space: normal;
+    vertical-align: top;
+  }
+
+  .ar-summary td {
+    text-align: right;
+  }
+
+  .ar-summary td b,
+  .ar-summary td span {
+    display: block;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .ar-summary td span {
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  /* Run, step and start over share one row; the two that drop a packet
+     take the next. */
+  .ar-lab-actions {
+    gap: 0.4rem;
+  }
+
+  .ar-lab-actions .ar-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 0.5rem;
+  }
+
+  .ar-table,
+  .ar-table tbody,
+  .ar-table tbody :is(th, td) {
+    display: block;
+  }
+
+  .ar-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ar-table tbody tr {
+    display: grid;
+    grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+    column-gap: 0.5rem;
+    padding: 0.7rem 0 0.75rem;
+    border-bottom: 1px solid var(--ar-rule-soft);
+  }
+
+  .ar-table tbody tr[data-open] {
+    border-bottom-color: transparent;
+  }
+
+  .ar-table tbody :is(th, td),
+  .ar-table tbody [data-align='end'] {
+    padding: 0;
+    border: 0;
+  }
+
+  .ar-table tbody [data-wide] {
+    display: none;
+  }
+
+  .ar-table tbody .ar-table-no {
+    grid-area: 1 / 1;
+    padding-top: 0.22rem;
+    text-align: left;
+  }
+
+  .ar-table-main {
+    grid-area: 1 / 2 / 2 / -1;
+  }
+
+  .ar-table tbody .ar-table-date {
+    grid-area: 2 / 2;
+    margin-top: 0.3rem;
+    color: var(--ar-muted);
+  }
+
+  .ar-table tbody .ar-table-commits {
+    grid-area: 2 / 3;
+    margin-top: 0.3rem;
+  }
+
+  .ar-table-word {
+    display: inline;
+  }
+
+  .ar-table-commits i {
+    max-width: 7rem;
+  }
+
+  .ar-table tbody tr.ar-table-detail {
+    display: block;
+    padding: 0 0 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-output[data-flip],
+  .ar-ghost,
+  .archive:not(.archive-away) .ar-jump-note,
+  .archive:not(.archive-away) .ar-jump-call,
+  .archive:not(.archive-away) .ar-jump-run,
+  .ar-proc-box .ar-icon {
+    animation: none;
+  }
+
+  .ar-jump-run {
+    transition: none;
+  }
+
+  .ar-packet,
+  .ar-board-window,
+  .ar-board-row li,
+  .ar-board-row li i,
+  .ar-plate-labels,
+  .ar-table-name .ar-icon {
+    transition: none;
+  }
+
+  /* The plate is simply there. */
+  .ar-plate-stage .stage-canvas {
+    clip-path: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ar-board-row li:is([data-state='acked'], [data-state='delivered']),
+  .ar-raster-day,
+  .ar-units i,
+  .ar-table-commits i {
+    forced-color-adjust: none;
+  }
+}

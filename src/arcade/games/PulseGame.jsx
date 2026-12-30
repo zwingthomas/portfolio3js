@@ -616,7 +616,6 @@ export default function PulseGame({ onExit }) {
     };
     // mount-once: live values (reducedMotion / onExit) are read via refs so the
     // loop never tears down mid-run.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleExit = useCallback(() => {

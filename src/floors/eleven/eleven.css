@@ -1,0 +1,2478 @@
+/* Floor 5 · Elevator11 · a research brief.
+ *
+ * Two inks on paper. Newsreader carries the text and the headlines, Inter the
+ * labels and captions, JetBrains Mono only what is measured or typed (the
+ * plate's readout, a seed, a key).
+ *
+ * The red is the second ink and it has three jobs: the brief's numbering
+ * (section marks, figure and table numbers), links and focus, and the one
+ * thing in a figure the reader is asked to look at. It is not used to
+ * decorate.
+ *
+ * Layout: a masthead, a hero with the lead plate, then a reading column with
+ * margin notes on wide screens. Figures are printed on plates, which run wider
+ * than the text. Tables and end matter sit on the page itself, between rules.
+ */
+
+.eleven {
+  --paper: #f3ecdf;
+  --plate: #faf6ec;
+  --ink: #1c1915;
+  --ink-2: #4a4338;
+  --muted: #5f5749;
+  --accent: #9a2d1e;
+  --line: color-mix(in srgb, var(--ink) 15%, transparent); /* a rule between rows */
+  --line-2: color-mix(in srgb, var(--ink) 30%, transparent); /* a rule between parts, the edge of a plate */
+  --line-3: color-mix(in srgb, var(--ink) 55%, transparent); /* the edge of a control: 3 to 1 on paper */
+  --wash: color-mix(in srgb, var(--accent) 7%, transparent);
+  --serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gutter: clamp(1.15rem, 4.5vw, 3.25rem);
+
+  /* Small type, by job. In rem, so it holds still while the text scales. */
+  --fs-micro: 0.66rem; /* a figure or two inside a chip */
+  --fs-label: 0.7rem; /* capitals, letterspaced: labels, column heads, the contents bar */
+  --fs-fine: 0.74rem; /* the small print inside a row: a unit, an axis number */
+  --fs-caption: 0.8rem; /* captions, notes on figures, legends, fine print */
+  --fs-ui: 0.84rem; /* a figure's lede, a status line */
+  --caps: 0.13em; /* letterspacing for a label in capitals */
+  --caps-tight: 0.09em; /* and for capitals inside a button, a tag or a readout */
+
+  --landing-bg: #eae1cf;
+  --landing-ink: var(--ink);
+  --landing-muted: #564e41;
+  --landing-line: color-mix(in srgb, var(--ink) 25%, transparent);
+  --landing-accent: var(--accent);
+  --landing-card: #f6f0e3;
+  --landing-radius: 3px;
+
+  --viz-surface: var(--plate);
+  --viz-ink: var(--ink);
+  --viz-muted: var(--muted);
+  --viz-grid: #e3d9c6;
+  --viz-axis: #8f8169;
+  --viz-track: #ece3d1;
+  --viz-tip: var(--ink);
+  --viz-tip-ink: var(--plate);
+  /* Two series, the brief's two inks. */
+  --series-1: var(--ink);
+  --series-2: var(--accent);
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.08rem, 0.98rem + 0.38vw, 1.22rem);
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  line-height: 1.58;
+}
+
+.eleven ::selection {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.e11-wrap {
+  width: min(70rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Seen small through the cab doors, the page shows no scrollbars of its own. */
+.e11-away :is(.e11-contents-row, .e11-table-wrap, .datatable-wrap) {
+  overflow: hidden;
+}
+
+/* ---- small parts ----------------------------------------------------------- */
+
+.e11-label {
+  margin: 0;
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1.35 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+/* The number of a figure, plate or table, run in ahead of its title. */
+.e11-label-no {
+  margin-right: 0.4em;
+  color: var(--accent);
+  font: 700 var(--fs-label) / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.eleven a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+.eleven a:hover {
+  color: var(--accent);
+}
+
+.e11-link {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.e11-link:hover {
+  color: var(--accent);
+}
+
+.e11-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.72rem / 1.2 var(--sans);
+  letter-spacing: var(--caps-tight);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear, border-color 120ms linear;
+}
+
+.e11-button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--plate);
+}
+
+.e11-button[data-primary] {
+  background: var(--ink);
+  color: var(--plate);
+}
+
+.e11-button[data-primary]:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* A lesser button, for a choice that sits beside a line of text. */
+.e11-button[data-quiet] {
+  min-height: 2.25rem;
+  padding: 0 0.7rem;
+  border-color: var(--line-3);
+  font-size: var(--fs-label);
+}
+
+.e11-button:disabled {
+  border-color: var(--line-2);
+  color: var(--muted);
+  cursor: default;
+}
+
+.eleven :is(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.e11-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* A plate: the lighter paper a figure is printed on. */
+.e11-plate {
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  border: 1px solid var(--line-2);
+  border-top: 2px solid var(--ink);
+  background: var(--plate);
+}
+
+/* ---- masthead -------------------------------------------------------------- */
+
+.e11-mast {
+  border-top: 5px solid var(--ink);
+}
+
+.e11-mast-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0 0.75rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.e11-mast-row::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.e11-wordmark {
+  margin: 0;
+  font: 640 clamp(1.5rem, 1.25rem + 1vw, 1.95rem) / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.018em;
+}
+
+.e11-wordmark span {
+  color: var(--accent);
+}
+
+.e11-mast-meta {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--ink-2);
+  font: 600 var(--fs-label) / 1.35 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.e11-mast-meta span {
+  margin-left: 0.55em;
+  padding-left: 0.65em;
+  border-left: 1px solid var(--line-2);
+}
+
+.e11-mast-meta[data-end] {
+  text-align: right;
+}
+
+/* ---- contents bar ---------------------------------------------------------- */
+
+.e11-contents {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  margin-top: 4px;
+  border-bottom: 1px solid var(--line-2);
+  background: var(--paper);
+}
+
+.e11-contents-row {
+  --fade: 2.75rem;
+  position: relative;
+  display: flex;
+  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.e11-contents-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Where the row runs on past its edge, the edge fades. */
+.e11-contents-row[data-more-end] {
+  mask-image: linear-gradient(to left, transparent, #000 var(--fade));
+}
+
+.e11-contents-row[data-more-start] {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade));
+}
+
+.e11-contents-row[data-more-start][data-more-end] {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+
+.e11-contents button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.e11-contents button:first-child {
+  margin-left: -0.75rem;
+}
+
+.e11-contents button span {
+  color: var(--accent);
+}
+
+.e11-contents button:hover,
+.e11-contents button[aria-current] {
+  color: var(--ink);
+}
+
+.e11-contents button[aria-current] {
+  border-bottom-color: var(--accent);
+}
+
+.e11-contents button:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---- hero ------------------------------------------------------------------ */
+
+/* One column, in reading order: headline, what the company is, the plate, who
+   wrote it. From 60rem the plate stands beside the rest. On a phone it comes
+   straight after the headline, so it is the first thing through the doors. */
+.e11-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(2.1rem, 5vw, 4rem) clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.e11-hero-figure {
+  margin-top: clamp(1.25rem, 3.5vw, 2rem);
+}
+
+.e11-hero h1 {
+  margin: 0;
+  font: 500 clamp(2.85rem, 1.5rem + 5.9vw, 5.7rem) / 0.95 var(--serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.e11-standfirst {
+  max-width: 35rem;
+  margin: clamp(1.1rem, 2.4vw, 1.6rem) 0 0;
+  color: var(--ink);
+  font-size: clamp(1.2rem, 1.04rem + 0.78vw, 1.52rem);
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.e11-byline {
+  display: grid;
+  gap: 0.3rem;
+  margin: clamp(1.25rem, 2.6vw, 1.8rem) 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line-2);
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+.e11-byline div {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.e11-byline dt {
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1.35 var(--sans);
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.e11-byline dd {
+  margin: 0;
+}
+
+.e11-hero-actions {
+  margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+/* ---- the way down: from the opening lines to Exhibit A ---------------------- */
+
+/* A car in a shaft of six landings, the exhibit's own. It rides to the bottom
+   once when the reader walks in and waits there with its doors open, in the
+   second ink, as the game's car does at a stop: the exhibit is down the page.
+   Under the pointer or the keyboard it is sent for again. */
+.e11-descend {
+  --landing: 0.44rem; /* the height of one landing; the page says how many */
+  --ride: calc(var(--landing) * (var(--landings, 6) - 1));
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem 0.5rem 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms linear;
+}
+
+.e11-descend:hover {
+  background: var(--wash);
+}
+
+.e11-descend-shaft {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(var(--landings, 6), var(--landing));
+  width: 1.1rem;
+  border: 1.5px solid var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.e11-descend-shaft i {
+  border-bottom: 1px solid var(--line-2);
+}
+
+.e11-descend-shaft i:last-of-type {
+  border-bottom: 0;
+}
+
+/* The car's place in the shaft, and its colour: at the top and closed to
+   begin with, at the bottom landing with its doors open to rest. With motion
+   off it is simply there. */
+.e11-descend-shaft b {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--landing);
+  color: var(--accent);
+  transform: translateY(var(--ride));
+}
+
+/* The car itself. Sent for again, it goes up the shaft and comes back; that
+   is its own movement, so letting go does not start the first ride over. */
+.e11-descend-shaft b::after {
+  content: "";
+  display: block;
+  height: 100%;
+  margin-inline: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.eleven:not(.e11-away) .e11-descend-shaft b {
+  animation:
+    e11-descend 1700ms cubic-bezier(0.5, 0, 0.25, 1) 700ms both,
+    e11-doors 300ms linear 2300ms both;
+}
+
+.eleven:not(.e11-away) .e11-descend:is(:hover, :focus-visible) .e11-descend-shaft b::after {
+  animation: e11-recall 1500ms cubic-bezier(0.5, 0, 0.25, 1) both;
+}
+
+@keyframes e11-descend {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@keyframes e11-doors {
+  from {
+    color: var(--ink);
+  }
+}
+
+@keyframes e11-recall {
+  0% {
+    background: var(--ink);
+    transform: translateY(0);
+  }
+  35% {
+    background: var(--ink);
+    transform: translateY(calc(var(--ride) * -1));
+  }
+  88% {
+    background: var(--ink);
+    transform: translateY(0);
+  }
+  100% {
+    background: var(--accent);
+    transform: translateY(0);
+  }
+}
+
+.e11-descend-words {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.e11-descend-title {
+  font: 600 1.08rem / 1.2 var(--serif);
+  letter-spacing: -0.006em;
+}
+
+.e11-descend-what {
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1.35 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps-tight);
+  text-transform: uppercase;
+}
+
+/* How a toy closes: it was the simple version, and the page goes on. */
+.e11-onward {
+  color: var(--ink-2);
+}
+
+.dsp-onward {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-2);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+.e11-onward .e11-link {
+  margin-right: 0.6rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- plate 1: the relief ---------------------------------------------------- */
+
+/* The one thing to do on the first screen: set the smaller reward. The thumb
+   is the plate's own reward mark, so it is plain what is being held. */
+.e11-dial {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+.e11-dial label {
+  font: 600 var(--fs-ui) / 1.3 var(--sans);
+}
+
+.e11-dial output {
+  min-width: 3.2em;
+  font: 600 var(--fs-ui) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.e11-dial input {
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.e11-dial input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.e11-dial input::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.e11-dial input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: calc(1px - 0.6rem);
+  border: 3px solid var(--plate);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.e11-dial input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid var(--plate);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+/* What is happening on the plate, said in a sentence. */
+.e11-dial-says {
+  grid-column: 1 / -1;
+  min-height: 1.45em;
+  margin: 0;
+  color: var(--ink-2);
+  font: 400 var(--fs-ui) / 1.45 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Nothing to set until there is a plate to set it on. */
+.e11-relief:has(.e11-relief-stage:not([data-ready])) .e11-dial {
+  visibility: hidden;
+}
+
+/* The drawing takes its height from its width, never from the room. */
+.e11-relief-stage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+/* One line of running commentary, written by the scene as it plays. */
+.e11-relief-readout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  color: var(--muted);
+  font: 500 var(--fs-label) / 1.3 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--caps-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Until the scene writes its first line, the readout says the plate is on its
+   way. If it has not arrived after a while, it says why instead. */
+.e11-relief-wait {
+  animation: e11-leave 1ms 6s forwards;
+}
+
+.e11-relief-lost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(30rem, 78vw);
+  visibility: hidden;
+  font: 400 var(--fs-caption) / 1.45 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+  animation: e11-arrive 1ms 6s forwards;
+}
+
+@keyframes e11-leave {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes e11-arrive {
+  to {
+    visibility: visible;
+  }
+}
+
+/* Labels the scene pins to points on the surface. */
+.e11-relief-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  padding: 0.12rem 0.24rem;
+  background: color-mix(in srgb, var(--plate) 80%, transparent);
+  color: var(--ink);
+  font: 650 var(--fs-label) / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.e11-relief-tag[data-kind='reward'] {
+  color: var(--accent);
+}
+
+/* A label hangs off its point by the edge nearest to it, so its type can
+   change size without sliding onto the mark. */
+.e11-relief-tag[data-relief='start'] {
+  translate: 0 -50%;
+}
+
+.e11-relief-tag[data-relief='small'],
+.e11-relief-tag[data-kind='scale'] {
+  translate: -100% -50%;
+}
+
+/* The numbers on the height scale. */
+.e11-relief-tag[data-kind='scale'] {
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 var(--fs-label) / 1 var(--mono);
+  letter-spacing: 0.02em;
+}
+
+.e11-relief-stage:not([data-ready]) .e11-relief-tag {
+  visibility: hidden;
+}
+
+/* ---- the reading column ---------------------------------------------------- */
+
+.e11-article {
+  --col-no: 4.75rem;
+  /* About seventy characters of Newsreader. */
+  --col-text: 29.5em;
+  --col-gap: 4rem;
+  --col-note: 19rem;
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid var(--ink);
+}
+
+.e11-row {
+  display: grid;
+  grid-template-columns: minmax(0, var(--col-text));
+  justify-content: center;
+}
+
+.e11-body > p {
+  margin: 0 0 1.05em;
+  text-wrap: pretty;
+}
+
+.e11-body > :last-child {
+  margin-bottom: 0;
+}
+
+.e11-row + .e11-row {
+  margin-top: 1.05em;
+}
+
+/* The initial, two lines deep. Browsers without initial-letter get a float
+   cut to the same size: cap height of one line plus a capital. */
+.e11-lede .e11-body > p:first-child::first-letter {
+  float: left;
+  margin: 0.22em 0.08em 0 0;
+  font-size: 3.04em;
+  font-weight: 500;
+  line-height: 0.8;
+}
+
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .e11-lede .e11-body > p:first-child::first-letter {
+    float: none;
+    margin: 0 0.09em 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    -webkit-initial-letter: 2;
+    initial-letter: 2;
+  }
+}
+
+/* The longer text, kept whole and one press away. */
+.e11-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font: 600 var(--fs-label) / 1.3 var(--sans);
+  letter-spacing: var(--caps);
+  list-style: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.e11-more summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A small chevron, drawn: it points along the line when shut and down when open. */
+.e11-more summary::before {
+  content: "";
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-left: 0.1rem;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(-45deg);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.e11-more[open] summary::before {
+  transform: translateY(-0.12rem) rotate(45deg);
+}
+
+.e11-more summary:hover {
+  color: var(--accent);
+}
+
+.e11-more-body > :first-child {
+  margin-top: 0.5rem;
+}
+
+.e11-body > .e11-more {
+  margin: -0.35em 0 1.05em;
+}
+
+.e11-body > .e11-more:last-child {
+  margin-bottom: 0;
+}
+
+.e11-more-body > p {
+  margin: 0 0 1.05em;
+  text-wrap: pretty;
+}
+
+.e11-more-body > p:last-child {
+  margin-bottom: 0;
+}
+
+/* A note on the text. Under it on a narrow page, like a footnote; beside it on a wide one. */
+.e11-note {
+  margin: 1.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.84em;
+  line-height: 1.45;
+}
+
+.e11-note::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  margin-bottom: 0.6rem;
+  border-top: 1px solid var(--ink);
+}
+
+.e11-section {
+  margin-top: clamp(2.6rem, 6vw, 4.25rem);
+  scroll-margin-top: 4.25rem;
+}
+
+.e11-heading {
+  margin-bottom: 1.1rem;
+}
+
+.e11-heading h2 {
+  position: relative;
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+  font: 560 clamp(1.62rem, 1.3rem + 1.3vw, 2.2rem) / 1.1 var(--serif);
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+
+/* A heading holds focus after the contents bar has sent the reader to it. */
+.eleven h2[tabindex]:focus-visible {
+  outline-offset: 5px;
+}
+
+/* The section mark, in the second ink: with the title on a narrow page, hung in the margin on a wide one. */
+.e11-no {
+  margin-right: 0.12em;
+  color: var(--accent);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.e11-pull {
+  margin: 1.6em 0 1.65em;
+}
+
+.e11-pull p {
+  margin: 0;
+  font: italic 400 clamp(1.5rem, 1.15rem + 1.5vw, 2.1rem) / 1.17 var(--serif);
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.e11-pull footer {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1.35 var(--sans);
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.e11-wide {
+  margin-block: clamp(1.4rem, 3vw, 2rem);
+}
+
+.e11-sheets {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1rem;
+}
+
+/* ---- tables ---------------------------------------------------------------- */
+
+.e11-table-wrap {
+  overflow-x: auto;
+}
+
+/* A table set on the page: a heavy rule above, a plain one below. */
+.e11-ruled {
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.e11-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.38;
+}
+
+.e11-table caption {
+  padding-bottom: 0.7rem;
+  color: var(--muted);
+  font: 400 var(--fs-caption) / 1.4 var(--sans);
+  text-align: left;
+  caption-side: top;
+}
+
+.e11-table th,
+.e11-table td {
+  padding: 0.62rem 1rem 0.62rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.e11-table tr > :last-child {
+  padding-right: 0;
+}
+
+.e11-table thead th {
+  padding-block: 0 0.45rem;
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1.3 var(--sans);
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.e11-table tbody th {
+  font-weight: 600;
+}
+
+.e11-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.e11-table small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font: 400 var(--fs-fine) / 1.4 var(--sans);
+}
+
+.e11-table [data-align='end'] {
+  text-align: right;
+}
+
+.e11-parts {
+  min-width: 30rem;
+}
+
+.e11-parts tbody th {
+  width: 31%;
+}
+
+/* ---- pictures of the real thing, from the site's gallery --------------------- */
+
+/* In the reading column, with the caption where a note goes. */
+.e11-row.e11-shot {
+  margin: clamp(1.4rem, 3vw, 2rem) 0;
+}
+
+.e11-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-2);
+  border-top: 2px solid var(--ink);
+}
+
+/* The site's own icon, beside its address. */
+.e11-site-icon {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.35em;
+  border-radius: 2px;
+  vertical-align: -0.16em;
+}
+
+/* ---- terms: goals, and the notes about this brief ---------------------------- */
+
+.e11-terms {
+  margin: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.e11-terms > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  padding: 0.75rem 0 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.e11-terms dt {
+  font-weight: 620;
+  line-height: 1.25;
+}
+
+.e11-terms dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.e11-goals {
+  margin: 1.2em 0 1.3em;
+  counter-reset: goal;
+}
+
+.e11-goals > div {
+  counter-increment: goal;
+}
+
+.e11-goals dt {
+  display: grid;
+  grid-template-columns: 2.1em minmax(0, 1fr);
+}
+
+.e11-goals dt::before {
+  content: counter(goal, lower-roman) ".";
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.e11-goals dd {
+  padding-left: 2.1em;
+}
+
+.e11-methods {
+  margin-top: clamp(2.6rem, 6vw, 4rem);
+}
+
+.e11-methods h2 {
+  margin: 0 0 0.7rem;
+  font: 560 1.3rem / 1.2 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.e11-methods dd {
+  max-width: 31em;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+/* ---- the close: who to write to ---------------------------------------------- */
+
+.e11-close {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 0;
+}
+
+.e11-author {
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line-2);
+}
+
+.e11-close h3 {
+  margin: 0 0 0.4rem;
+  font: 620 1.14rem / 1.22 var(--serif);
+}
+
+.e11-close p {
+  margin: 0;
+}
+
+.e11-ask-address {
+  padding-bottom: 0.3rem;
+  font: 500 clamp(1.55rem, 1.05rem + 2.4vw, 2.6rem) / 1.12 var(--serif);
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+}
+
+/* The address is the thing to press, so it is as tall as a button. */
+.eleven .e11-ask-address a {
+  display: inline-block;
+  padding-block: 0.22em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+
+.e11-author .e11-actions {
+  margin-top: 0.9rem;
+}
+
+.e11-colophon {
+  margin: 1.75rem 0 0;
+  color: var(--muted);
+  font: 400 var(--fs-caption) / 1.45 var(--sans);
+}
+
+/* ---- shared chart pieces, in this floor's dress ----------------------------- */
+
+/* A figure's number runs in ahead of its title, as in a caption. */
+.eleven .figure-title {
+  display: block;
+  font: 620 1.14rem / 1.25 var(--serif);
+  font-variant-numeric: lining-nums;
+  text-wrap: pretty;
+}
+
+.eleven .figure-lede,
+.eleven .figure-note {
+  max-width: 33rem;
+}
+
+.eleven .figure-lede {
+  font: 400 var(--fs-ui) / 1.45 var(--sans);
+}
+
+.eleven .figure-note {
+  font: 400 var(--fs-caption) / 1.45 var(--sans);
+}
+
+.eleven .figure-flag {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.14rem 0.4rem;
+  border-color: var(--line-2);
+  border-radius: 2px;
+  color: var(--muted);
+  font: 650 var(--fs-micro) / 1.2 var(--sans);
+  letter-spacing: var(--caps-tight);
+  vertical-align: 0.14em;
+}
+
+.eleven .figure-switch {
+  border-color: var(--line-3);
+  border-radius: 2px;
+}
+
+.eleven .figure-switch button {
+  border-radius: 1px;
+  font-family: var(--sans);
+}
+
+.eleven .figure-switch button:focus-visible {
+  outline-color: var(--accent);
+}
+
+.eleven .figure-switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--plate);
+}
+
+.eleven .barlist {
+  gap: 0.5rem;
+}
+
+.eleven .barlist-row {
+  font: 400 var(--fs-caption) / 1.3 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.eleven .barlist-label small {
+  font-size: var(--fs-fine);
+}
+
+.eleven .barlist-bar {
+  border-radius: 0 2px 2px 0;
+}
+
+.eleven .barlist-value {
+  font-weight: 650;
+}
+
+.eleven .legend,
+.eleven .datatable {
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.eleven .legend {
+  font-size: var(--fs-caption);
+}
+
+.eleven .legend-swatch {
+  border-radius: 2px;
+}
+
+.eleven [data-tip]:hover::after {
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---- Figure 1: the score strip ---------------------------------------------- */
+
+.strip {
+  font: 400 var(--fs-caption) / 1.3 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.strip-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.strip-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.strip-mark,
+.strip-dot i {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--series-1);
+}
+
+.strip-mark[data-kind='reference'],
+.strip-dot[data-kind='reference'] i {
+  border-radius: 1px;
+  background: var(--series-2);
+  transform: rotate(45deg);
+}
+
+.strip-plot {
+  position: relative;
+  margin-inline: 10px;
+}
+
+.strip-grid span {
+  position: absolute;
+  top: 0;
+  bottom: 1.35rem;
+  width: 1px;
+  background: var(--viz-grid);
+}
+
+.strip-row {
+  position: relative;
+}
+
+.strip-row + .strip-row {
+  margin-top: 0.55rem;
+}
+
+.strip-name {
+  position: relative;
+  width: fit-content;
+  margin: 0 0 0 -10px;
+  padding-right: 0.4rem;
+  background: var(--viz-surface);
+  color: var(--ink);
+  font-size: var(--fs-label);
+  font-weight: 650;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.strip-notes {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.3rem -10px 0;
+  color: var(--ink-2);
+  font-size: var(--fs-fine);
+}
+
+.strip-notes span {
+  padding-inline: 0.15rem;
+  background: var(--viz-surface);
+}
+
+.strip-lane {
+  position: relative;
+  height: 3.5rem;
+  border-bottom: 1px solid var(--viz-axis);
+}
+
+.strip-lane::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed var(--viz-grid);
+}
+
+.strip-dot {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 16px;
+  transform: translate(-50%, calc(-50% + var(--lift, 0px)));
+}
+
+.strip-dot i {
+  box-shadow: 0 0 0 2px var(--viz-surface);
+}
+
+.strip-dot:hover {
+  z-index: 3;
+}
+
+.strip-dot:hover i {
+  box-shadow: 0 0 0 2px var(--viz-surface), 0 0 0 3.5px var(--ink);
+}
+
+.strip-dot[data-edge='start']:hover::after {
+  left: 2px;
+  transform: none;
+}
+
+.strip-dot[data-edge='end']:hover::after {
+  right: 2px;
+  left: auto;
+  transform: none;
+}
+
+.strip-axis {
+  position: relative;
+  height: 1.35rem;
+  color: var(--viz-muted);
+  font-size: var(--fs-fine);
+}
+
+.strip-axis span {
+  position: absolute;
+  top: 0.35rem;
+  transform: translateX(-50%);
+}
+
+/* ---- Exhibit A: Elevator Dispatch -------------------------------------------- */
+
+.dsp {
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  border: 1px solid var(--line-2);
+  border-top: 2px solid var(--ink);
+  background: var(--plate);
+  scroll-margin-top: 4.25rem;
+}
+
+.dsp-head h2 {
+  margin: 0;
+  font: 560 clamp(1.7rem, 1.35rem + 1.4vw, 2.3rem) / 1.08 var(--serif);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+/* The exhibit's letter, in the second ink like a section mark. */
+.dsp-exhibit {
+  margin-right: 0.12em;
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.dsp-kind {
+  margin-top: 0.55rem;
+  text-wrap: balance;
+}
+
+.dsp-intro {
+  max-width: 30em;
+  margin: 0.8rem 0 0;
+  text-wrap: pretty;
+}
+
+.dsp-grid,
+.dsp-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.4rem, 3vw, 2.4rem);
+}
+
+.dsp-grid {
+  row-gap: 1.4rem;
+}
+
+.dsp-brief {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+
+.dsp-grader {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-2);
+}
+
+/* The box's own small headings. A figure's title inside it keeps the figure's dress. */
+.dsp h3:not(.figure-title) {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font: 700 var(--fs-label) / 1.3 var(--sans);
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.dsp-rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+  font-size: 0.9em;
+  line-height: 1.42;
+}
+
+.dsp-rules li {
+  position: relative;
+  padding: 0.42rem 0 0.42rem 1.9rem;
+  border-bottom: 1px solid var(--line);
+  counter-increment: rule;
+}
+
+.dsp-rules li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.dsp-rules li::before {
+  content: counter(rule);
+  position: absolute;
+  top: 0.42rem;
+  left: 0;
+  color: var(--accent);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dsp-criteria {
+  font-size: 0.86em;
+}
+
+.dsp-criteria tbody th {
+  min-width: 9.5rem;
+}
+
+.dsp-criteria tbody td {
+  white-space: nowrap;
+}
+
+/* the board */
+
+.dsp-hud {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin: 0 0 0.6rem;
+}
+
+.dsp-hud dt {
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1.3 var(--sans);
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dsp-hud dd {
+  margin: 0.3rem 0 0;
+  font: 560 1.55rem / 1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.dsp-hud dd small {
+  color: var(--muted);
+  font: 500 var(--fs-fine) / 1 var(--sans);
+  letter-spacing: 0;
+}
+
+.dsp-clock {
+  height: 4px;
+  margin-bottom: 0.7rem;
+  background: var(--viz-track);
+}
+
+.dsp-clock span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.dsp-board {
+  --row: clamp(3.1rem, 2.6rem + 1.7vw, 3.6rem);
+  --c-no: 2.1rem;
+  --c-stops: 3rem;
+  --c-shaft: 4.6rem;
+  position: relative;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  background: var(--plate);
+}
+
+.dsp-board:focus-visible {
+  outline-offset: 4px;
+}
+
+.dsp-floor {
+  display: grid;
+  grid-template-columns: var(--c-no) var(--c-stops) var(--c-shaft) minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  height: var(--row);
+  padding: 0 0.6rem 0 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dsp-floor:hover:not(:disabled),
+.dsp-floor[data-next] {
+  background: var(--wash);
+}
+
+.dsp-floor:disabled {
+  cursor: default;
+}
+
+.eleven .dsp-floor:focus-visible {
+  outline-offset: -4px;
+}
+
+.dsp-floor-no {
+  font: 600 1.2rem / 1 var(--serif);
+  font-variant-numeric: lining-nums;
+  text-align: center;
+}
+
+.dsp-floor-stops {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.dsp-floor-stops i {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.2rem;
+  height: 1.2rem;
+  padding: 0 0.18rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--plate);
+  color: var(--ink);
+  font: 700 var(--fs-micro) / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dsp-floor-stops i[data-now] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--plate);
+}
+
+.dsp-shaft {
+  align-self: stretch;
+  border-inline: 1.5px solid var(--ink);
+  background:
+    linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
+    color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.dsp-landing {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 0.6rem;
+  overflow: hidden;
+}
+
+.dsp-rider {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--plate);
+  font: 700 0.72rem / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Late is said twice: in the second ink, and with a ring. */
+.dsp-rider[data-late] {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--plate), 0 0 0 3.5px var(--accent);
+}
+
+.dsp-landing .dsp-rider[data-late] {
+  margin-inline: 2px;
+}
+
+.dsp-more {
+  flex: none;
+  color: var(--ink-2);
+  font: 700 0.72rem / 1 var(--sans);
+}
+
+.dsp-out {
+  padding-left: 0.5rem;
+  color: var(--muted);
+  font: 600 var(--fs-label) / 1 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: var(--caps-tight);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dsp-car {
+  position: absolute;
+  top: 0;
+  left: calc(var(--c-no) + var(--c-stops));
+  z-index: 2;
+  width: var(--c-shaft);
+  height: var(--row);
+  padding: 5px 7px 6px;
+  transform: translateY(calc(var(--row) * var(--car)));
+  transition: transform 200ms linear;
+  pointer-events: none;
+}
+
+.dsp-board[data-still] .dsp-car {
+  transition: none;
+}
+
+.dsp-car-box {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  place-content: center;
+  gap: 2px 4px;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.dsp-board[data-open] .dsp-car-box {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.dsp-car .dsp-rider {
+  width: 1.08rem;
+  height: 1.08rem;
+  background: var(--plate);
+  color: var(--ink);
+  font-size: var(--fs-micro);
+}
+
+.dsp-ground {
+  height: 9px;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 7px);
+  opacity: 0.6;
+}
+
+.dsp-status {
+  min-height: 1.4em;
+  margin: 0.7rem 0 0;
+  color: var(--ink);
+  font: 500 var(--fs-ui) / 1.4 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dsp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.dsp-controls .e11-button {
+  padding-inline: 0.85rem;
+}
+
+/* The seed, and the two ways to change it. */
+.dsp-seed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.9rem;
+}
+
+.dsp-seedline {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: var(--muted);
+  font: 400 var(--fs-caption) / 1.45 var(--sans);
+}
+
+.dsp-seedline b {
+  color: var(--ink);
+  font: 600 var(--fs-fine) / 1 var(--mono);
+}
+
+.dsp-seed-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.dsp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  margin: 1rem 0 0;
+  padding: 0.8rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  color: var(--ink-2);
+  font: 400 var(--fs-caption) / 1.3 var(--sans);
+}
+
+.dsp-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dsp-legend .dsp-rider {
+  width: 1.2rem;
+  height: 1.2rem;
+  font-size: var(--fs-micro);
+}
+
+.dsp-legend .dsp-rider[data-late] {
+  margin-inline: 3px 2px;
+}
+
+.dsp-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 400 var(--fs-caption) / 1.4 var(--sans);
+}
+
+.dsp-keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dsp-keys kbd {
+  display: inline-block;
+  min-width: 1.35rem;
+  padding: 0 0.32rem;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 var(--fs-label) / 1.55 var(--mono);
+  text-align: center;
+}
+
+.dsp-keys kbd:last-of-type {
+  margin-right: 0.15rem;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .dsp-keys {
+    display: none;
+  }
+}
+
+/* the results */
+
+.dsp-results {
+  margin-top: 1.6rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--ink);
+}
+
+.dsp-score {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  margin: 0;
+}
+
+.dsp-score .e11-label {
+  grid-column: 1 / -1;
+  margin-bottom: 0.7rem;
+}
+
+.dsp-score strong {
+  font: 500 clamp(3.6rem, 2.8rem + 3vw, 5rem) / 0.86 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+.dsp-score[data-empty] strong {
+  display: inline-block;
+  width: 1.05em;
+  height: 0.7em;
+  border-bottom: 3px solid var(--line-2);
+}
+
+.dsp-score small {
+  color: var(--muted);
+  font: 500 var(--fs-caption) / 1 var(--sans);
+}
+
+.dsp-verdict-text {
+  margin: 0.8rem 0 0;
+  font-size: 0.96em;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.dsp-marks {
+  margin-top: 1rem;
+  font-size: 0.84em;
+}
+
+.dsp-marks small {
+  display: inline;
+  margin: 0;
+}
+
+.dsp-record {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font: 400 var(--fs-caption) / 1.45 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dsp-claim {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line-2);
+}
+
+.dsp-claim label {
+  display: block;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.dsp-claim-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.dsp-claim input {
+  width: 6rem;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  caret-color: var(--accent);
+  font: 600 1rem / 1 var(--mono);
+}
+
+.dsp-claim input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* The grader's answer to a self-reported score. */
+.dsp-claim-answer {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.8rem 0.65rem;
+  background: var(--wash);
+  font-size: 0.92em;
+  line-height: 1.42;
+}
+
+.dsp-baselines {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line-2);
+}
+
+.dsp-policies {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem 2rem;
+  margin: 0;
+  font-size: 0.86em;
+  line-height: 1.42;
+}
+
+.dsp-policies dt {
+  font-weight: 620;
+}
+
+.dsp-policies dd {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.dsp-fine {
+  max-width: 33rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font: 400 var(--fs-caption) / 1.45 var(--sans);
+}
+
+/* ---- wide screens ---------------------------------------------------------- */
+
+@media (min-width: 46rem) {
+  .dsp-policies {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  .e11-sheets {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  .e11-methods .e11-terms > div {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .e11-close {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .e11-ask {
+    padding-right: 2.25rem;
+  }
+
+  .e11-author {
+    padding: 0 0 0 2.25rem;
+    border-top: 0;
+    border-left: 1px solid var(--line-2);
+  }
+}
+
+@media (min-width: 62rem) {
+  .dsp-grid,
+  .dsp-results {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  }
+
+  /* The board beside the heading: the game is on show before its rules are read. */
+  .dsp-grid {
+    grid-template-rows: auto 1fr;
+  }
+
+  .dsp-head {
+    grid-area: 1 / 1;
+  }
+
+  .dsp-brief {
+    grid-area: 2 / 1;
+  }
+
+  .dsp-play {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  /* The grader, printed in full across the box. */
+  .dsp-grader {
+    grid-area: 3 / 1 / 4 / -1;
+  }
+
+  .dsp-baselines {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 61.99rem) {
+  .dsp-figure {
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--line-2);
+  }
+}
+
+@media (min-width: 60.01rem) {
+  .e11-hero {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    /* Headline, standfirst, the way down, the front matter; the last row
+       takes up whatever the plate is taller by. */
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .e11-hero > * {
+    grid-column: 1;
+  }
+
+  .e11-hero > .e11-hero-figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 72rem) {
+  /* The headline on two lines, and the plate as large as the first screen allows. */
+  .e11-hero {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .e11-hero h1 {
+    font-size: clamp(4.4rem, 6.4vw, 5.25rem);
+  }
+
+  .e11-relief-stage {
+    aspect-ratio: 3 / 2;
+  }
+
+  .e11-article {
+    padding-left: var(--col-no);
+  }
+
+  .e11-row {
+    grid-template-columns: minmax(0, var(--col-text)) minmax(0, var(--col-note));
+    justify-content: start;
+    column-gap: var(--col-gap);
+  }
+
+  .e11-note {
+    align-self: start;
+    margin: 0.42rem 0 0;
+    font-size: 0.8em;
+  }
+
+  .e11-note::before {
+    width: 100%;
+    border-top-color: var(--line-2);
+  }
+
+  .e11-heading h2 {
+    grid-column: 1 / -1;
+  }
+
+  .e11-no {
+    position: absolute;
+    left: calc(-1 * var(--col-no));
+    margin: 0;
+  }
+
+  .e11-wide {
+    max-width: calc(var(--col-text) + var(--col-gap) + var(--col-note));
+  }
+
+  .e11-wide:has(> .dsp) {
+    max-width: none;
+    margin-left: calc(-1 * var(--col-no));
+  }
+}
+
+/* ---- narrow screens -------------------------------------------------------- */
+
+/* Half a window, or a phone. The small type comes up a step, by job, so that
+   nothing on the page is set under 12px: labels in capitals, the numbers on
+   the plate and in the passengers' dots, captions, legends and notes on
+   figures. The faces, weights and letterspacing are the ones above. */
+@media (max-width: 62rem) {
+  .eleven {
+    --fs-micro: 0.75rem;
+    --fs-label: 0.75rem;
+    --fs-fine: 0.78rem;
+    --fs-caption: 0.84rem;
+    --fs-ui: 0.88rem;
+  }
+
+  .e11-button {
+    font-size: 0.76rem;
+  }
+
+  .e11-button[data-quiet] {
+    font-size: var(--fs-label);
+  }
+
+  .eleven .datatable th,
+  .eleven .figure-switch button,
+  .eleven [data-tip]:hover::after {
+    font-size: var(--fs-fine);
+  }
+
+  /* A passenger is a dot with a number in it: both come up, where a landing
+     has the room for six of them. */
+  .dsp-rider {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .dsp-more {
+    font-size: 0.8125rem;
+  }
+
+  /* Four to a car, two by two: the car's own height is the limit. */
+  .dsp-car .dsp-rider {
+    width: 1.12rem;
+    height: 1.12rem;
+    font-size: var(--fs-micro);
+  }
+
+  .dsp-legend .dsp-rider {
+    width: 1.35rem;
+    height: 1.35rem;
+    font-size: var(--fs-micro);
+  }
+
+  .dsp-floor-stops i {
+    min-width: 1.3rem;
+    height: 1.3rem;
+  }
+}
+
+
+@media (max-width: 38rem) {
+  /* The chart/table switch sits beside the title only, so the lede gets the full width. */
+  .eleven .figure-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .eleven .figure-heading {
+    display: contents;
+  }
+
+  .eleven .figure-title {
+    grid-area: 1 / 1;
+  }
+
+  .eleven .figure-switch {
+    grid-area: 1 / 2;
+  }
+
+  .eleven .figure-lede {
+    grid-area: 2 / 1 / 3 / -1;
+    margin-top: 0;
+  }
+
+  .e11-hero {
+    padding-top: 1.35rem;
+  }
+
+  /* What the company builds, and the way down to the exhibit, come before
+     the plate: a phone's first screen says what this is. Its instruction to
+     buyers follows the plate. The paragraph hands its two sentences to the
+     hero's own column to be placed. */
+  .e11-standfirst {
+    display: contents;
+  }
+
+  /* A size down from the wide page's, so the plate is not pushed far. */
+  .e11-standfirst span {
+    display: block;
+    max-width: 35rem;
+    margin-top: 0.9rem;
+    font-size: 1.14rem;
+  }
+
+  /* The exhibit's letter gives way: the line under the title stays one line. */
+  .e11-descend-which {
+    display: none;
+  }
+
+  .e11-standfirst span + span {
+    order: 2;
+    margin-top: 1.5rem;
+  }
+
+  .e11-hero-actions {
+    margin-top: 0.9rem;
+  }
+
+  .e11-hero-figure {
+    order: 1;
+    margin-top: 1.1rem;
+  }
+
+  .e11-byline {
+    order: 3;
+  }
+
+  /* The control goes under the drawing, where a thumb reaches it without covering what it changes. */
+  .e11-relief .figure-body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .e11-dial {
+    order: 1;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin: 0.6rem 0 0;
+  }
+
+  .e11-dial input {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+
+  /* Each row of a table becomes a short entry, every cell under its own label. */
+  .e11-parts,
+  .e11-parts tbody,
+  .e11-parts tr,
+  .e11-parts tbody th,
+  .e11-parts td,
+  .dsp-criteria,
+  .dsp-criteria tbody,
+  .dsp-criteria tbody th {
+    display: block;
+    width: auto;
+    min-width: 0;
+  }
+
+  .e11-parts caption,
+  .dsp-criteria caption {
+    display: block;
+  }
+
+  .e11-parts thead,
+  .dsp-criteria thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .e11-parts tbody tr,
+  .dsp-criteria tbody tr {
+    padding: 0.75rem 0 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .e11-parts tbody tr:first-child,
+  .dsp-criteria tbody tr:first-child {
+    border-top-color: var(--ink);
+  }
+
+  .e11-parts tbody th,
+  .e11-parts td,
+  .dsp-criteria tbody th,
+  .dsp-criteria td {
+    padding: 0;
+    border: 0;
+  }
+
+  .e11-parts td {
+    margin-top: 0.4rem;
+    color: var(--ink-2);
+  }
+
+  /* The three numbers of a criterion in one line, in the same places on every row. */
+  .dsp-criteria tbody tr {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+
+  .dsp-criteria tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .dsp-criteria tbody td[role] {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .e11-parts td::before,
+  .dsp-criteria td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font: 600 var(--fs-label) / 1.5 var(--sans);
+    letter-spacing: var(--caps);
+    text-transform: uppercase;
+  }
+
+  .e11-mast-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .e11-mast-meta:not([data-end]) {
+    display: none;
+  }
+
+  .e11-byline div {
+    grid-template-columns: 5.9rem minmax(0, 1fr);
+  }
+
+  .dsp-board {
+    --c-no: 1.7rem;
+    --c-stops: 2.6rem;
+    --c-shaft: 3.9rem;
+  }
+
+  /* Six dots to a landing leave each one this much; the number in it still
+     comes up to 12px. A wider phone, or half a window, has room for more. */
+  .dsp-landing .dsp-rider {
+    width: 1.26rem;
+    height: 1.26rem;
+    font-size: 0.75rem;
+  }
+
+  @media (min-width: 30rem) {
+    .dsp-landing .dsp-rider {
+      width: 1.5rem;
+      height: 1.5rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  .dsp-landing {
+    gap: 3px;
+    padding-left: 0.4rem;
+  }
+
+  .dsp-floor {
+    padding-right: 0.35rem;
+  }
+
+  .dsp-out {
+    padding-left: 0.25rem;
+    letter-spacing: 0.04em;
+  }
+
+  .dsp-hud dd {
+    font-size: 1.3rem;
+  }
+
+  /* Four labels in capitals share a phone's width with the board under
+     them: set a little closer, they end where it does. */
+  .dsp-hud {
+    column-gap: 0.6rem;
+  }
+
+  .dsp-hud dt {
+    letter-spacing: var(--caps-tight);
+  }
+
+  .dsp-car {
+    padding-inline: 5px;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .e11-mast-meta span,
+  .dsp-out {
+    display: none;
+  }
+
+  /* No room for the switch beside a title: it goes under the lede. */
+  .eleven .figure-title {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+
+  .eleven .figure-switch {
+    grid-area: 3 / 1;
+    justify-self: start;
+  }
+
+  .dsp-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Too narrow for three numbers side by side: one to a line, label then value. */
+  .dsp-criteria tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .dsp-criteria tbody td[role] {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .dsp-criteria tbody th {
+    margin-bottom: 0.3rem;
+  }
+}
+
+/* ---- touch ------------------------------------------------------------------ */
+
+@media (pointer: coarse) {
+  .eleven .figure-switch button {
+    min-height: 2.5rem;
+    padding-inline: 0.7rem;
+  }
+
+  .e11-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .e11-button[data-quiet] {
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e11-button,
+  .e11-descend,
+  .dsp-car,
+  .e11-more summary::before {
+    transition: none;
+  }
+
+  /* The car in the way down is simply at the bottom, with its doors open. */
+  .eleven:not(.e11-away) .e11-descend-shaft b,
+  .eleven:not(.e11-away) .e11-descend:is(:hover, :focus-visible) .e11-descend-shaft b::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .strip-mark,
+  .strip-dot i,
+  .dsp-rider,
+  .dsp-car-box,
+  .dsp-clock span {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,2634 @@
+/* Track Record: a query console, and the same record in plain words.
+ *
+ * A white page, graphite ink and one blue. Type is IBM Plex Sans, with IBM
+ * Plex Mono for anything that is SQL, a name in the schema or a figure in a
+ * grid. Colour is kept for three jobs: the accent (what can be pressed), the
+ * syntax in the editor, and the chart series.
+ *
+ * This sheet is the floor's base and the console. sites.css is the bar's
+ * switch and the page the floor opens on, plate.css the designed view of an
+ * answer, and story.css the story and its lesson.
+ */
+
+.rec {
+  --rec-bg: #ffffff;
+  --rec-panel: #f6f7f9;
+  --rec-sunk: #edeff2;
+  --rec-ink: #161a1f;
+  --rec-ink-2: #333b44;
+  --rec-muted: #56606b;
+  --rec-faint: #68717d;
+  --rec-line: #dfe3e8;
+  --rec-line-2: #c7ced6;
+  --rec-accent: #1a5dc2;
+  --rec-accent-dark: #164ea3;
+  --rec-accent-soft: #edf3fd;
+  --rec-critical: #b3261e;
+  --rec-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rec-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --rec-pad: clamp(0.875rem, 3vw, 2rem);
+  --rec-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The three smallest steps of the type scale: labels set in capitals and
+     type tags, then counts and units, then captions and notes. A narrow
+     window raises all three (see "fine type" at the foot of this sheet). */
+  --rec-fine: 0.68rem;
+  --rec-mini: 0.72rem;
+  --rec-small: 0.78rem;
+
+  --landing-bg: #f6f7f9;
+  --landing-ink: #161a1f;
+  --landing-muted: #56606b;
+  --landing-line: #dfe3e8;
+  --landing-accent: #1a5dc2;
+  --landing-card: #ffffff;
+  --landing-radius: 10px;
+
+  --viz-surface: #ffffff;
+  --viz-ink: #161a1f;
+  --viz-muted: #56606b;
+  --viz-grid: #e6e9ee;
+  --viz-axis: #bfc6cf;
+  --viz-track: #edeff2;
+
+  background: var(--rec-bg);
+  color: var(--rec-ink);
+  font-family: var(--rec-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Zero specificity, so every class below (and the shared chart styles) wins. */
+:where(.rec) :where(h1, h2, h3, p, ul, ol, dl, dd, blockquote, pre, figure) {
+  margin: 0;
+}
+
+:where(.rec) :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.rec :is(button, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--rec-accent);
+  outline-offset: 2px;
+}
+
+/* Whatever the keyboard lands on is scrolled clear of this floor's bar above
+   and of the building's dock below, never under either. */
+.rec :is(button, a, textarea, [tabindex]) {
+  scroll-margin: 4.25rem 0 4.5rem;
+}
+
+.rec ::selection {
+  background: rgb(26 93 194 / 0.2);
+}
+
+/* ---- top bar ------------------------------------------------------------- */
+
+.rec-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--rec-line);
+  background: rgb(255 255 255 / 0.94);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.rec-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: min(80rem, 100%);
+  min-height: 3.25rem;
+  margin: 0 auto;
+  padding: 0 var(--rec-pad);
+}
+
+.rec-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--rec-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rec-brand-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin: 0 -0.35rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rec-brand-home:hover {
+  background: var(--rec-sunk);
+}
+
+.rec-brand svg {
+  flex: none;
+  color: var(--rec-accent);
+}
+
+.rec-brand b {
+  color: var(--rec-accent);
+  font-weight: 500;
+}
+
+.rec-brand-crumb {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--rec-line-2);
+  color: var(--rec-muted);
+  font-weight: 400;
+}
+
+.rec-conn {
+  padding: 0.22rem 0.6rem 0.22rem 0.5rem;
+  border: 1px solid var(--rec-line);
+  border-radius: 999px;
+  background: var(--rec-panel);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.rec-bar-end {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+
+.rec-bar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.rec-bar-jump {
+  min-height: 2.25rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--rec-ink-2);
+  font-size: 0.86rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rec-bar-jump:hover {
+  background: var(--rec-sunk);
+  color: var(--rec-ink);
+}
+
+/* ---- page ---------------------------------------------------------------- */
+
+.rec-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  width: min(80rem, 100%);
+  margin: 0 auto;
+  padding: clamp(1.1rem, 2.6vw, 2rem) var(--rec-pad) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.rec-main > * {
+  min-width: 0;
+}
+
+.rec-console-wrap,
+.rec-views {
+  scroll-margin-top: 4.25rem;
+}
+
+.rec h2 {
+  font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.rec-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+}
+
+/* A heading can take the keyboard after a jump from the bar: its focus ring
+   then fits its words, not the column. */
+.rec-section-head h2 {
+  width: fit-content;
+  border-radius: 3px;
+}
+
+.rec-section-head p {
+  max-width: 72ch;
+  margin-top: 0.3rem;
+  color: var(--rec-muted);
+  font-size: 0.92rem;
+}
+
+.rec-link {
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--rec-accent);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgb(26 93 194 / 0.35);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rec-link:hover {
+  color: var(--rec-accent-dark);
+  text-decoration-color: currentColor;
+}
+
+/* ---- head ---------------------------------------------------------------- */
+
+.rec-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.1rem, 2.4vw, 1.75rem);
+}
+
+.rec-head {
+  display: grid;
+  gap: 1.1rem 3rem;
+}
+
+/* The title takes the keyboard when a visitor changes sites: its focus ring
+   then fits its words, not the column. */
+.rec h1 {
+  width: fit-content;
+  border-radius: 4px;
+  font-size: clamp(1.9rem, 1.45rem + 2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.rec-lede {
+  max-width: 39rem;
+  margin-top: 0.65rem;
+  color: var(--rec-ink-2);
+  font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.06rem);
+  line-height: 1.55;
+}
+
+.rec-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+}
+
+.rec-facts div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.rec-facts dt {
+  color: var(--rec-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rec-facts dd {
+  font-family: var(--rec-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The record as dots. scene.js draws them and this places them: in a slim
+   band under the facts, or beside the title once there is room. */
+.rec-map {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+}
+
+/* The first dot sits on the text's left edge; the stage starts half a rem
+   before it so that dot's glow has room. */
+.rec-map-stage {
+  flex: 0 1 16rem;
+  min-width: 0;
+  height: 2.1rem;
+  margin-left: -0.5rem;
+}
+
+.rec-map-name,
+.rec-map-long {
+  display: none;
+}
+
+/* On a phone the note is a count, set against the right edge like the one
+   in the schema row under it. */
+.rec-map-note {
+  flex: none;
+  margin-left: auto;
+  color: var(--rec-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  .rec-map-stage {
+    flex: none;
+    width: 16rem;
+  }
+
+  .rec-map-note {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-left: 0;
+    white-space: normal;
+  }
+
+  .rec-map-long {
+    display: inline;
+  }
+
+  .rec-map-short {
+    display: none;
+  }
+}
+
+@media (min-width: 62rem) {
+  .rec-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      'main map'
+      'main facts';
+    row-gap: 0.7rem;
+    align-items: end;
+  }
+
+  .rec-head-main {
+    grid-area: main;
+  }
+
+  .rec-facts {
+    grid-area: facts;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+  }
+
+  /* As wide as the facts under it and no wider, whatever the note says. */
+  .rec-map {
+    grid-area: map;
+    align-self: start;
+    gap: 1rem;
+    width: 0;
+    min-width: 100%;
+  }
+
+  .rec-map-stage {
+    width: 17.5rem;
+    height: 5rem;
+    margin-left: 0;
+  }
+
+  /* A name for each line of dots, at the height scene.js draws that line.
+     Where the figure is asked for larger, the names move and grow with it. */
+  .rec-map-name {
+    position: absolute;
+    top: calc(50% + var(--rec-map-line) * var(--rec-map-scale, 1));
+    left: 0;
+    display: block;
+    color: var(--rec-muted);
+    font-family: var(--rec-mono);
+    font-size: var(--rec-map-type, 0.68rem);
+    line-height: 1;
+    transform: translateY(-50%);
+  }
+
+  .rec-map-name[data-read] {
+    color: var(--rec-ink);
+  }
+}
+
+/* The figure is drawn on a canvas, which does not print: its note goes too. */
+@media print {
+  .rec-map {
+    display: none;
+  }
+}
+
+.rec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.85rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--rec-ink-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 120ms linear, background-color 120ms linear, color 120ms linear;
+}
+
+.rec-chip:hover {
+  border-color: var(--rec-accent);
+  background: var(--rec-accent-soft);
+  color: var(--rec-accent-dark);
+}
+
+.rec-chip[aria-pressed='true'] {
+  border-color: var(--rec-accent);
+  background: var(--rec-accent);
+  color: #ffffff;
+}
+
+.rec-chip span {
+  color: var(--rec-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
+.rec-chip[aria-pressed='true'] span {
+  color: #e4edfb;
+}
+
+/* ---- console ------------------------------------------------------------- */
+
+.rec-console {
+  overflow: hidden;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(22 26 31 / 0.05), 0 14px 34px -20px rgb(22 26 31 / 0.28);
+}
+
+/* These run edge to edge inside the console, which clips: ring inside. */
+.rec .rec-grid:focus-visible,
+.rec .rec-reach:focus-visible {
+  outline-offset: -2px;
+}
+
+.rec-console-bar {
+  display: flex;
+  align-items: stretch;
+  min-height: 2.4rem;
+  padding-right: 0.75rem;
+  border-bottom: 1px solid var(--rec-line);
+  background: var(--rec-panel);
+}
+
+/* What the console keeps a press away: the saved queries and the schema. Each
+   button brings its panel out beside the editor and puts it back. */
+.rec-reaches {
+  display: flex;
+  align-items: stretch;
+  margin-right: auto;
+}
+
+.rec-reach {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-right: 1px solid var(--rec-line);
+  background: none;
+  color: var(--rec-ink-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rec-reach svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--rec-muted);
+}
+
+.rec-reach-count {
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  font-weight: 400;
+}
+
+.rec-reach:hover {
+  background: var(--rec-sunk);
+  color: var(--rec-ink);
+}
+
+.rec-reach[aria-expanded='true'] {
+  background: #ffffff;
+  box-shadow: inset 0 -2px 0 var(--rec-accent);
+  color: var(--rec-ink);
+}
+
+.rec-reach[aria-expanded='true'] svg {
+  color: var(--rec-accent);
+}
+
+.rec-console-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: -1px;
+  padding: 0 0.95rem 0 0.8rem;
+  border-right: 1px solid var(--rec-line);
+  background: #ffffff;
+  box-shadow: inset 0 2px 0 var(--rec-accent);
+  font-family: var(--rec-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.rec-console-tab svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--rec-muted);
+}
+
+.rec-console-tab i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rec-muted);
+}
+
+.rec-console-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-left: 0.75rem;
+  color: var(--rec-muted);
+  font-size: 0.76rem;
+}
+
+.rec kbd {
+  min-width: 1.4rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--rec-line-2);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.rec-console-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rec-work {
+  min-width: 0;
+}
+
+/* the panel: saved queries or the schema */
+
+.rec-side {
+  border-bottom: 1px solid var(--rec-line);
+  background: #fbfbfc;
+  animation: rec-panel-out 220ms var(--rec-ease) backwards;
+}
+
+@keyframes rec-panel-out {
+  from {
+    opacity: 0;
+  }
+}
+
+.rec-schema {
+  padding: 0.8rem 0.5rem 0.9rem;
+}
+
+.rec-side-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0 0.4rem 0.45rem;
+  color: var(--rec-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.rec-side-title span {
+  font-family: var(--rec-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.rec-schema-tables {
+  display: grid;
+  gap: 1px;
+}
+
+.rec-schema-table {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  border-radius: 6px;
+}
+
+.rec-schema-table:hover {
+  background: var(--rec-sunk);
+}
+
+.rec-schema-toggle {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--rec-muted);
+  cursor: pointer;
+}
+
+.rec-schema-toggle svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 120ms ease-out;
+}
+
+.rec-schema-toggle[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+
+.rec-schema-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: 1.9rem;
+  padding: 0 0.3rem 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--rec-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rec-schema-name svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--rec-accent);
+}
+
+.rec-schema-name:hover span {
+  color: var(--rec-accent-dark);
+}
+
+.rec-schema-count {
+  padding: 0 0.55rem;
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: 0.7rem;
+}
+
+.rec-schema-columns {
+  margin: 0 0 0.35rem 0.78rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--rec-line);
+}
+
+.rec-schema-columns button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 1.55rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rec-schema-columns button:hover {
+  background: var(--rec-sunk);
+}
+
+.rec-schema-column {
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: 0.78rem;
+}
+
+.rec-schema-type {
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: 0.68rem;
+}
+
+.rec-side-note {
+  margin-top: 0.7rem;
+  padding: 0 0.4rem;
+  color: var(--rec-muted);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+/* The saved queries, as a list: one line each, the one in the editor marked. */
+.rec-savedlist {
+  display: grid;
+  gap: 1px;
+}
+
+.rec-savedlist button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 1.9rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--rec-ink-2);
+  font-size: 0.84rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rec-savedlist button:hover {
+  background: var(--rec-sunk);
+  color: var(--rec-ink);
+}
+
+.rec-savedlist button[aria-current] {
+  background: var(--rec-accent-soft);
+  color: var(--rec-accent-dark);
+  font-weight: 500;
+}
+
+/* Beside the editor once there is room for both. */
+@media (min-width: 64rem) {
+  .rec-console[data-panel] .rec-console-body {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  .rec-side {
+    border-right: 1px solid var(--rec-line);
+    border-bottom: 0;
+  }
+}
+
+/* a label over a row of choices */
+
+.rec-saved-label {
+  margin-right: 0.3rem;
+  color: var(--rec-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* editor */
+
+.rec-editor {
+  --rec-editor-pad: 0.7rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  background: #ffffff;
+  font-family: var(--rec-mono);
+  font-size: var(--rec-editor-size, 0.84rem);
+  line-height: 1.6;
+}
+
+/* A phone enlarges the whole page when a field whose text is under 16px takes
+   the keyboard. Under a finger the editor's text is that size to begin with. */
+@media (pointer: coarse) {
+  .rec-editor {
+    --rec-editor-size: 1rem;
+  }
+}
+
+.rec-editor:focus-within {
+  box-shadow: inset 0 0 0 2px var(--rec-accent);
+}
+
+.rec-editor-gutter {
+  display: grid;
+  align-content: start;
+  min-width: 2.6rem;
+  padding: var(--rec-editor-pad) 0.6rem var(--rec-editor-pad) 0.7rem;
+  border-right: 1px solid var(--rec-line);
+  background: #fbfbfc;
+  color: var(--rec-faint);
+  font-size: 0.74rem;
+  line-height: calc(var(--rec-editor-size, 0.84rem) * 1.6);
+  text-align: right;
+  user-select: none;
+}
+
+.rec-editor-gutter span {
+  display: block;
+}
+
+.rec-editor-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.rec-editor-stack {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  min-height: calc(1.6em * 6 + var(--rec-editor-pad) * 2);
+}
+
+.rec-editor-paint,
+.rec-editor-input {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: var(--rec-editor-pad) 1.25rem var(--rec-editor-pad) 0.8rem;
+  border: 0;
+  font: inherit;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.rec-editor-paint {
+  color: var(--rec-ink);
+  pointer-events: none;
+}
+
+.rec-editor-input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--rec-ink);
+  -webkit-text-fill-color: transparent;
+}
+
+.rec-editor-input::placeholder {
+  color: var(--rec-faint);
+  opacity: 1;
+  -webkit-text-fill-color: var(--rec-faint);
+}
+
+.rec-sql-kw {
+  color: var(--rec-accent);
+  font-weight: 500;
+}
+
+.rec-sql-str {
+  color: #0b6e4f;
+}
+
+.rec-sql-num {
+  color: #7a34d6;
+}
+
+.rec-sql-fn {
+  color: #9a4b00;
+}
+
+.rec-sql-table {
+  font-weight: 500;
+}
+
+.rec-sql-note {
+  color: #5f6975;
+}
+
+.rec-sql-err {
+  text-decoration: underline wavy var(--rec-critical);
+  text-underline-offset: 3px;
+}
+
+/* run bar */
+
+.rec-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid var(--rec-line);
+  border-bottom: 1px solid var(--rec-line);
+  background: var(--rec-panel);
+}
+
+.rec-run {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.1rem;
+  padding: 0 0.95rem 0 0.75rem;
+  border: 1px solid var(--rec-accent-dark);
+  border-radius: 6px;
+  background: var(--rec-accent);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rec-run:hover {
+  background: var(--rec-accent-dark);
+}
+
+.rec-run svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* A blue ring on a blue button reads as one shape: ink for these. */
+.rec .rec-run:focus-visible,
+.rec .rec-chip[aria-pressed='true']:focus-visible {
+  outline-color: var(--rec-ink);
+}
+
+.rec-ghost {
+  min-height: 2.1rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--rec-ink-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rec-ghost:hover {
+  border-color: var(--rec-accent);
+  color: var(--rec-accent-dark);
+}
+
+/* A press is felt: the button gives by a pixel, under a finger as under a
+   mouse. */
+:is(.rec-run, .rec-ghost, .rec-chip, .rec-view-open, .rec-bar-jump, .rec-reach, .rec-switch button):active {
+  transform: translateY(1px);
+}
+
+.rec-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.7rem;
+  min-width: 0;
+  color: var(--rec-muted);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-status > * + * {
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--rec-line-2);
+}
+
+/* The far end of the run bar: what can be done with the answer. */
+.rec-tools-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+/* Display: the answer set as a page (plate.css). It is the next thing to
+   press after Run, so it carries the accent, and it shows a new answer has
+   landed by settling into place each time one does. */
+.rec-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.8rem 0 0.65rem;
+  border-color: var(--rec-accent);
+  background: var(--rec-accent-soft);
+  color: var(--rec-accent-dark);
+  font-weight: 600;
+}
+
+.rec-display svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.rec-display:hover {
+  background: #e2ecfc;
+}
+
+.rec-display[data-beat='0'] {
+  animation: rec-landed-a 420ms var(--rec-ease);
+}
+
+.rec-display[data-beat='1'] {
+  animation: rec-landed-b 420ms var(--rec-ease);
+}
+
+@keyframes rec-landed-a {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@keyframes rec-landed-b {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+.rec-display-none {
+  color: var(--rec-muted);
+  font-size: var(--rec-small);
+}
+
+.rec-won:empty {
+  display: none;
+}
+
+.rec-won p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--rec-line);
+  background: #f3faf4;
+  font-size: 0.84rem;
+}
+
+.rec-won p > span:last-child {
+  color: var(--rec-ink-2);
+}
+
+.rec-console-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.15rem 1.5rem;
+  padding: 0.42rem 0.8rem;
+  border-top: 1px solid var(--rec-line);
+  background: var(--rec-panel);
+  color: var(--rec-muted);
+  font-size: 0.72rem;
+}
+
+.rec-console-foot span:first-child {
+  font-family: var(--rec-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+}
+
+/* The clause list would break mid-clause on a phone; the saved query
+   "What can I type?" covers it there. */
+@media (max-width: 39.99rem) {
+  .rec-console-foot span:first-child {
+    display: none;
+  }
+}
+
+/* results */
+
+.rec-grid {
+  max-height: min(31rem, 74vh);
+  overflow: auto;
+  background: #ffffff;
+}
+
+/* Where a scrollbar is always drawn, it is a thin one in the console's grey. */
+.rec-grid,
+.rec-editor-scroll,
+.rec-problem-where {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rec-line-2) transparent;
+}
+
+/* Seen small through the elevator doors, the floor shows no scrollbars at all. */
+.rec-doorway :is(.rec-grid, .rec-editor-scroll, .rec-problem-where) {
+  scrollbar-width: none;
+}
+
+.rec-doorway :is(.rec-grid, .rec-editor-scroll, .rec-problem-where)::-webkit-scrollbar {
+  display: none;
+}
+
+.rec-grid table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.rec-grid :is(th, td) {
+  padding: 0.42rem 0.8rem;
+  border-bottom: 1px solid var(--rec-line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.rec-grid :is(th, td) + :is(th, td) {
+  border-left: 1px solid #eceef2;
+}
+
+.rec-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom-color: var(--rec-line-2);
+  background: var(--rec-panel);
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+/* The sticky header paints over the top of the grid's focus ring: draw that
+   edge on the header itself. */
+.rec-grid:focus-visible thead th {
+  box-shadow: inset 0 2px 0 var(--rec-accent);
+}
+
+.rec-grid:focus-visible thead th:first-child {
+  box-shadow:
+    inset 0 2px 0 var(--rec-accent),
+    inset 2px 0 0 var(--rec-accent);
+}
+
+.rec-grid:focus-visible thead th:last-child {
+  box-shadow:
+    inset 0 2px 0 var(--rec-accent),
+    inset -2px 0 0 var(--rec-accent);
+}
+
+.rec-grid [data-type='number'] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rec-grid td.rec-grid-n,
+.rec-grid th.rec-grid-n {
+  width: 1%;
+  padding-right: 0.6rem;
+  padding-left: 0.75rem;
+  background: #fbfbfc;
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: 0.7rem;
+  line-height: calc(0.8125rem * 1.45);
+  text-align: right;
+  user-select: none;
+}
+
+.rec-grid th.rec-grid-n {
+  background: var(--rec-panel);
+}
+
+.rec-grid tbody tr:hover td:not(.rec-grid-n) {
+  background: #f7faff;
+}
+
+.rec-grid tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rec-grid td[data-fit] {
+  white-space: normal;
+}
+
+.rec-cell-text,
+.rec-long {
+  min-width: min(12rem, 52vw);
+  max-width: 34rem;
+}
+
+.rec-grid td[data-fit='long'] :is(.rec-cell-text, .rec-long) {
+  min-width: min(21rem, 64vw);
+}
+
+.rec-long-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.rec-long[data-over] .rec-long-text {
+  cursor: pointer;
+}
+
+.rec-long[data-open] .rec-long-text {
+  display: block;
+  overflow: visible;
+  white-space: pre-line;
+}
+
+.rec-long-more {
+  display: block;
+  min-height: 1.3rem;
+  margin-top: 0.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--rec-accent);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rec-long-more:hover {
+  color: var(--rec-accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rec-null {
+  color: var(--rec-faint);
+  font-family: var(--rec-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.rec-grid-empty {
+  padding: 2.25rem 1rem;
+  color: var(--rec-muted);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.rec-grid-empty p:first-child {
+  margin-bottom: 0.2rem;
+  color: var(--rec-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* A very long answer is drawn as far as its first few hundred rows. This is
+   the line under the grid that says how many more there are. */
+.rec-grid-more {
+  padding: 0.55rem 0.8rem;
+  border-top: 1px solid var(--rec-line);
+  background: var(--rec-panel);
+  color: var(--rec-muted);
+  font-size: 0.8rem;
+}
+
+/* a query that did not run */
+
+/* The badge in the run bar says what kind of stop this is; the panel only
+   has to say why, where and what to try. */
+.rec-problem {
+  padding: 1rem 1.1rem 1.2rem;
+  background: #ffffff;
+}
+
+.rec-problem-message {
+  max-width: 46rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rec-problem-where {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.8rem 0.6rem;
+  overflow-x: auto;
+  border: 1px solid var(--rec-line);
+  border-radius: 6px;
+  background: var(--rec-panel);
+  font-family: var(--rec-mono);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.rec-problem-at {
+  color: var(--rec-muted);
+  font-size: 0.7rem;
+}
+
+.rec-problem-where b {
+  color: var(--rec-critical);
+}
+
+.rec-problem-hint {
+  max-width: 46rem;
+  margin-top: 0.7rem;
+  color: var(--rec-ink-2);
+  font-size: 0.88rem;
+}
+
+/* ---- challenges ---------------------------------------------------------- */
+
+.rec-tally {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 19rem);
+}
+
+.rec-tally .meter {
+  flex: 1;
+}
+
+.rec-challenge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 0.75rem;
+}
+
+.rec-challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 0.95rem 0.7rem;
+  border: 1px solid var(--rec-line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.rec-challenge[data-solved] {
+  background: var(--rec-panel);
+}
+
+.rec-challenge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rec-challenge-n {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 50%;
+  background: #ffffff;
+  font-family: var(--rec-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.rec-challenge-ask {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.rec-challenge-hint {
+  padding: 0.5rem 0.6rem;
+  border-radius: 6px;
+  background: var(--rec-sunk);
+  color: var(--rec-ink-2);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.rec-challenge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: auto;
+}
+
+/* ---- saved views --------------------------------------------------------- */
+
+.rec-view-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.rec-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--rec-line);
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.rec-view-query {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0.5rem 0.55rem 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--rec-line);
+  border-radius: 9px 9px 0 0;
+  background: var(--rec-panel);
+}
+
+.rec-view-tag {
+  flex: none;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rec-view-query code {
+  flex: 1 1 100%;
+  order: 3;
+  min-width: 0;
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rec-view-open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.75rem;
+  margin-left: auto;
+  padding: 0 0.5rem 0 0.6rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--rec-ink-2);
+  font-size: 0.74rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rec-view-open:hover {
+  border-color: var(--rec-accent);
+  color: var(--rec-accent-dark);
+}
+
+.rec-view-open svg {
+  width: 12px;
+  height: 12px;
+}
+
+.rec-view-body {
+  flex: 1;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.25rem;
+}
+
+.rec-view-title,
+.rec .figure-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rec-view-lede {
+  margin-top: 0.25rem;
+  color: var(--rec-muted);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.rec .figure-switch button:focus-visible {
+  outline-color: var(--rec-accent);
+}
+
+@media (min-width: 40rem) {
+  .rec-view-query {
+    flex-wrap: nowrap;
+    align-items: start;
+  }
+
+  .rec-view-tag {
+    margin-top: 0.22rem;
+  }
+
+  .rec-view-query code {
+    flex: 1 1 auto;
+    order: 0;
+    padding-top: 0.14rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .rec-view-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      'timeline timeline'
+      'skills pairs'
+      'skills stops'
+      'credentials credentials'
+      'results results'
+      'testimonials testimonials';
+  }
+
+  .rec-view[data-slot='stops'] {
+    grid-area: stops;
+  }
+
+  .rec-view[data-slot='timeline'] {
+    grid-area: timeline;
+  }
+
+  .rec-view[data-slot='skills'] {
+    grid-area: skills;
+  }
+
+  .rec-view[data-slot='pairs'] {
+    grid-area: pairs;
+  }
+
+  .rec-view[data-slot='credentials'] {
+    grid-area: credentials;
+  }
+
+  .rec-view[data-slot='results'] {
+    grid-area: results;
+  }
+
+  .rec-view[data-slot='testimonials'] {
+    grid-area: testimonials;
+  }
+
+  /* On its own row, the two credentials sit side by side. */
+  .rec-view[data-slot='credentials'] .rec-creds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2.5rem;
+  }
+
+  .rec-view[data-slot='credentials'] .rec-cred {
+    padding-bottom: 0;
+  }
+
+  .rec-view[data-slot='credentials'] .rec-cred + .rec-cred {
+    border-top: 0;
+  }
+
+  /* The skills card is as tall as the two cards beside it; its groups spread
+     out to use the height instead of leaving it empty at the bottom. */
+  .rec-view[data-slot='skills'] .rec-view-body {
+    display: flex;
+  }
+
+  .rec-view[data-slot='skills'] .figure {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .rec-view[data-slot='skills'] .figure-body {
+    flex: 1;
+  }
+
+  .rec-view[data-slot='skills'] .rec-skill-groups {
+    height: 100%;
+    align-content: space-between;
+  }
+}
+
+/* career timeline */
+
+.rec-gantt {
+  position: relative;
+  container: rec-gantt / inline-size;
+}
+
+.rec-gantt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label dates'
+    'track track';
+  column-gap: 0.75rem;
+  padding-top: 0.55rem;
+}
+
+.rec-gantt-label {
+  grid-area: label;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  font-size: 0.84rem;
+  line-height: 1.3;
+}
+
+.rec-gantt-label strong {
+  font-weight: 600;
+}
+
+.rec-gantt-label span {
+  color: var(--rec-muted);
+  font-size: 0.76rem;
+}
+
+.rec-gantt-dates {
+  grid-area: dates;
+  align-self: start;
+  padding-top: 0.08rem;
+  color: var(--rec-ink-2);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rec-gantt-track {
+  grid-area: track;
+  position: relative;
+  min-height: 1.75rem;
+  border-right: 1px solid var(--viz-grid);
+  background-image: linear-gradient(to right, var(--viz-grid) 1px, transparent 1px);
+  background-size: calc(100% / var(--years)) 100%;
+}
+
+.rec-gantt-bar {
+  position: absolute;
+  top: 50%;
+  height: 14px;
+  min-width: 5px;
+  margin-top: -7px;
+  border-radius: 4px;
+}
+
+.rec-gantt-bar::before {
+  content: '';
+  position: absolute;
+  inset: -9px -5px;
+}
+
+.rec-gantt-bar[data-soft-end] {
+  border-radius: 4px 0 0 4px;
+  -webkit-mask-image: linear-gradient(to left, transparent, #000 1.5rem);
+  mask-image: linear-gradient(to left, transparent, #000 1.5rem);
+}
+
+.rec-gantt-bar[data-soft-start] {
+  border-radius: 0 4px 4px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem);
+  mask-image: linear-gradient(to right, transparent, #000 1.5rem);
+}
+
+.rec-gantt-axis {
+  padding-top: 0;
+}
+
+.rec-gantt-axis :is(.rec-gantt-label, .rec-gantt-dates) {
+  display: none;
+}
+
+.rec-gantt-years {
+  grid-area: track;
+  position: relative;
+  height: 1.5rem;
+  border-top: 1px solid var(--viz-axis);
+}
+
+.rec-gantt-years span {
+  position: absolute;
+  top: 0.3rem;
+  padding-left: 0.3rem;
+  color: var(--viz-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rec-gantt-tip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: min(16rem, 100%);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: var(--viz-tip);
+  color: var(--viz-tip-ink);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  transform: translate(-50%, calc(-100% - 8px));
+  pointer-events: none;
+}
+
+.rec-gantt-tip strong {
+  font-weight: 600;
+}
+
+/* Label, bar and dates side by side once the chart itself is wide enough. */
+@container rec-gantt (min-width: 46rem) {
+  .rec-gantt-row {
+    grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) 11.25rem;
+    grid-template-areas: 'label track dates';
+    column-gap: 0.9rem;
+    padding-top: 0;
+  }
+
+  .rec-gantt-label {
+    padding: 0.45rem 0;
+  }
+
+  .rec-gantt-dates {
+    align-self: center;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .rec-gantt-track {
+    min-height: 2.75rem;
+  }
+
+  .rec-gantt-axis :is(.rec-gantt-label, .rec-gantt-dates) {
+    display: block;
+    padding: 0;
+  }
+}
+
+/* skills */
+
+.rec-skill-groups {
+  --barlist-label: 44%;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.rec-skill-category {
+  margin-bottom: 0.5rem;
+  color: var(--rec-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* results at each stop */
+
+.rec-stops {
+  --barlist-label: 48%;
+}
+
+/* before and after */
+
+.rec-pairs {
+  display: grid;
+  gap: 1rem;
+}
+
+.rec-pair + .rec-pair {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rec-line);
+}
+
+.rec-pair-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.rec-pair-what {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rec-pair-unit {
+  flex: none;
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: 0.72rem;
+}
+
+.rec-pair-meta {
+  margin: 0.1rem 0 0.6rem;
+  color: var(--rec-muted);
+  font-size: 0.78rem;
+}
+
+.rec-pair .barlist {
+  gap: 0.4rem;
+}
+
+.rec-pair .barlist-row {
+  grid-template-columns: 3.4rem minmax(0, 1fr) minmax(2.6rem, auto);
+}
+
+.rec-pair .barlist-label {
+  color: var(--rec-ink-2);
+  font-size: 0.8rem;
+}
+
+/* credentials */
+
+.rec-creds {
+  display: grid;
+  gap: 0;
+  margin-top: 0.5rem;
+}
+
+.rec-cred {
+  padding: 0.75rem 0;
+}
+
+.rec-cred + .rec-cred {
+  border-top: 1px solid var(--rec-line);
+}
+
+.rec-cred:last-child {
+  padding-bottom: 0;
+}
+
+.rec-cred-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rec-cred-issuer {
+  margin-top: 0.12rem;
+  color: var(--rec-ink-2);
+  font-size: 0.82rem;
+}
+
+.rec-cred-detail {
+  margin-top: 0.3rem;
+  color: var(--rec-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* every result */
+
+/* Two filters over the same rows: by area and by organisation. Each is a
+   label and a row of chips. */
+.rec-filters {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0.9rem;
+}
+
+.rec-filter {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.rec-area-chips {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0 -1.2rem;
+  padding: 0.1rem 1.2rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rec-area-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.rec-area-chips .rec-chip {
+  flex: none;
+}
+
+/* Nothing left under this value once the other filter is on. */
+.rec-chip:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.rec-results-more {
+  margin-top: 0.6rem;
+}
+
+.rec-results {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rec-results thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rec-results :is(tbody, tr, th, td) {
+  display: block;
+}
+
+.rec-results tbody tr {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'area org'
+    'what what'
+    'result result';
+  gap: 0.25rem 0.75rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--rec-line);
+}
+
+.rec-results :is(th, td) {
+  padding: 0;
+  font-weight: 400;
+  text-align: left;
+}
+
+.rec-results tbody td:first-child {
+  grid-area: area;
+}
+
+.rec-results tbody th {
+  grid-area: what;
+  font-weight: 600;
+}
+
+.rec-results tbody td:nth-child(3) {
+  grid-area: result;
+  color: var(--rec-ink-2);
+}
+
+.rec-results tbody td:last-child {
+  grid-area: org;
+  align-self: center;
+  color: var(--rec-muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.rec-area {
+  display: inline-block;
+  padding: 0.06rem 0.5rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 999px;
+  background: var(--rec-panel);
+  color: var(--rec-ink-2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  .rec-filter {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .rec-area-chips {
+    flex-wrap: wrap;
+    margin-right: 0;
+    margin-left: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+@media (min-width: 56rem) {
+  .rec-results {
+    display: table;
+  }
+
+  .rec-results thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .rec-results tbody {
+    display: table-row-group;
+  }
+
+  .rec-results tbody tr,
+  .rec-results thead tr {
+    display: table-row;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .rec-results :is(th, td),
+  .rec-results tbody :is(th, td) {
+    display: table-cell;
+    padding: 0.62rem 1.25rem 0.62rem 0;
+    border-bottom: 1px solid var(--rec-line);
+    vertical-align: top;
+  }
+
+  .rec-results thead th {
+    padding-top: 0;
+    padding-bottom: 0.45rem;
+    border-bottom-color: var(--rec-line-2);
+    color: var(--rec-muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .rec-results tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+    padding-bottom: 0.1rem;
+  }
+
+  .rec-results tbody td:first-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+
+  .rec-results tbody th {
+    width: 22%;
+    min-width: 11rem;
+  }
+
+  .rec-results tbody td:last-child {
+    width: 17%;
+    min-width: 7.5rem;
+    padding-right: 0;
+    color: var(--rec-ink-2);
+    font-size: inherit;
+    text-align: left;
+  }
+}
+
+/* recommendations */
+
+.rec-quotes {
+  margin-top: 1.1rem;
+}
+
+.rec-quote {
+  display: grid;
+  gap: 0.7rem 2rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--rec-line);
+}
+
+.rec-quote:last-child {
+  padding-bottom: 0.1rem;
+}
+
+.rec-quote-who {
+  display: flex;
+  align-items: start;
+  gap: 0.7rem;
+}
+
+.rec-quote-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--rec-sunk);
+  color: var(--rec-ink-2);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.rec-quote-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rec-quote-role {
+  margin-top: 0.12rem;
+  color: var(--rec-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.rec-quote-body {
+  min-width: 0;
+}
+
+.rec-quote blockquote {
+  max-width: 72ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* A folded recommendation fades out instead of stopping at an ellipsis, and
+   the button under it always opens the rest. */
+.rec-quote blockquote[data-folded] {
+  max-height: calc(var(--lines) * 1.6em);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+
+.rec-quote-body .rec-link {
+  margin-top: 0.45rem;
+}
+
+@media (min-width: 48rem) {
+  .rec-quote {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+}
+
+/* ---- where to next ------------------------------------------------------- */
+
+.rec-next-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+.rec-next-card {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem 1.05rem;
+  border: 1px solid var(--rec-line);
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms linear, box-shadow 120ms linear;
+}
+
+.rec-next-card:hover {
+  border-color: var(--rec-accent);
+  box-shadow: 0 8px 20px -14px rgb(26 93 194 / 0.55);
+}
+
+.rec-next-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.rec-next-name svg {
+  flex: none;
+  color: var(--rec-accent);
+  transition: transform 140ms ease-out;
+}
+
+.rec-next-card:hover .rec-next-name svg {
+  transform: translateX(3px);
+}
+
+.rec-next-blurb {
+  color: var(--rec-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rec-next-where {
+  margin-top: 0.3rem;
+  color: var(--rec-ink-2);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-elsewhere {
+  margin-top: 1rem;
+  color: var(--rec-muted);
+  font-size: 0.86rem;
+}
+
+.rec-elsewhere a {
+  border-radius: 3px;
+  color: var(--rec-accent);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.rec-elsewhere a:hover {
+  color: var(--rec-accent-dark);
+}
+
+/* ---- small screens ------------------------------------------------------- */
+
+@media (max-width: 61.99rem) {
+  /* No room for the jumps: the bar is the name on one side and, on the other,
+     the connection and the switch between the two sites. */
+  .rec-bar-nav,
+  .rec-conn-long {
+    display: none;
+  }
+
+  .rec-conn {
+    margin-left: auto;
+  }
+
+  .rec-conn + .rec-bar-end {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .rec-console-keys {
+    display: none;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .rec-brand-crumb {
+    display: none;
+  }
+
+  /* Beside the switch there is no room for the connection as well; the bar
+     of the first page, which has no switch, keeps it. */
+  .rec-bar[data-site] .rec-conn {
+    display: none;
+  }
+
+  .rec-bar[data-site] .rec-bar-end {
+    margin-left: auto;
+  }
+
+  /* The console's bar holds its tab and both panel buttons on a phone: the
+     tab gives up its icon and the buttons their longer words. */
+  .rec-console-bar {
+    padding-right: 0;
+  }
+
+  .rec-console-tab {
+    flex: none;
+    padding: 0 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .rec-console-tab svg {
+    display: none;
+  }
+
+  .rec-reach {
+    padding: 0 0.55rem;
+  }
+
+  .rec-reach-long {
+    display: none;
+  }
+
+  /* One line for the facts: they scroll sideways so the editor stays on the
+     first screen. */
+  .rec-facts {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-right: calc(var(--rec-pad) * -1);
+    margin-left: calc(var(--rec-pad) * -1);
+    padding-right: var(--rec-pad);
+    padding-left: var(--rec-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rec-facts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rec-facts {
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+  }
+
+  .rec-facts div,
+  .rec-chip,
+  .rec-saved-label {
+    flex: none;
+  }
+
+  /* The badge in the bar already says read-only; this makes room for the
+     location to fit without scrolling. */
+  .rec-facts {
+    gap: 0.6rem 1.15rem;
+  }
+
+  .rec-facts .rec-fact-access {
+    display: none;
+  }
+
+  .rec-facts dd {
+    font-size: 0.76rem;
+  }
+
+  .rec-status-from {
+    display: none;
+  }
+
+  /* The challenges become one row that scrolls sideways. */
+  .rec-challenge-list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(80%, 17.5rem);
+    margin-right: calc(var(--rec-pad) * -1);
+    margin-left: calc(var(--rec-pad) * -1);
+    padding: 0.1rem var(--rec-pad) 0.4rem;
+    overflow-x: auto;
+    scroll-padding-left: var(--rec-pad);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .rec-challenge-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rec-challenge {
+    scroll-snap-align: start;
+  }
+
+  /* On a phone the editor wraps instead of scrolling sideways, so it drops
+     its line numbers; 16px type keeps the browser from zooming in on focus. */
+  .rec-editor {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .rec-editor-gutter {
+    display: none;
+  }
+
+  .rec-editor-scroll {
+    overflow: hidden;
+  }
+
+  .rec-editor-stack {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(1.5em * 5 + var(--rec-editor-pad) * 2);
+  }
+
+  .rec-editor-paint,
+  .rec-editor-input {
+    padding-right: 0.8rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .rec-view-body {
+    padding: 1rem 0.95rem 1.1rem;
+  }
+
+  .rec-area-chips {
+    margin-right: -0.95rem;
+    margin-left: -0.95rem;
+    padding-right: 0.95rem;
+    padding-left: 0.95rem;
+  }
+}
+
+@media (max-width: 22.49rem) {
+  .rec-brand svg {
+    display: none;
+  }
+
+  .rec-brand {
+    font-size: 0.84rem;
+  }
+
+  /* On the narrowest phones the panel buttons are their names alone. */
+  .rec-reach svg,
+  .rec-reach-count {
+    display: none;
+  }
+
+  .rec-reach {
+    padding: 0 0.7rem;
+  }
+}
+
+/* Under a finger every control is at least 2.75rem (44px) tall. */
+@media (pointer: coarse) {
+  .rec-chip,
+  .rec-ghost,
+  .rec-run,
+  .rec-view-open,
+  .rec-bar-jump,
+  .rec-brand-home,
+  .rec-reach,
+  .rec-savedlist button,
+  .rec-schema-name,
+  .rec-schema-columns button,
+  .rec-link {
+    min-height: 2.75rem;
+  }
+
+  .rec-console-bar {
+    min-height: 2.75rem;
+  }
+
+  .rec-schema-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* "Hint" is a short word: its target reaches a little past it on each side,
+     and stops short of the link beside it. */
+  .rec-challenge-actions .rec-link:first-child {
+    position: relative;
+  }
+
+  .rec-challenge-actions .rec-link:first-child::after {
+    content: '';
+    position: absolute;
+    inset: 0 -0.6rem;
+  }
+
+  /* Tapping the folded text opens it too, so this stays a small button. */
+  .rec-long-more {
+    min-height: 1.75rem;
+  }
+
+  /* The two links out, each a full finger tall. */
+  .rec-elsewhere a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+/* ---- fine type ----------------------------------------------------------- */
+
+/* In a narrow window (a split pane beside something else, a tablet, a phone)
+   the floor's smallest type is raised: nothing is set under 12px, and the
+   steps above it move up with it so the order of sizes holds. Faces, weights
+   and letter-spacing stay as they are. A wide window, from the width where
+   the head sets its figure beside the title, keeps the tighter setting it was
+   drawn with. */
+@media (max-width: 61.99rem) {
+  .rec {
+    --rec-fine: 0.75rem;
+    --rec-mini: 0.78rem;
+    --rec-small: 0.84rem;
+  }
+
+  /* Labels set in capitals. */
+  .rec-facts dt,
+  .rec-side-title,
+  .rec-saved-label,
+  .rec-skill-category,
+  .rec-view-tag,
+  .rec-results thead th,
+  .rec .figure-flag,
+  .rec .datatable th {
+    font-size: 0.75rem;
+  }
+
+  /* Names, counts and units in the mono. */
+  .rec-side-title span,
+  .rec-schema-type,
+  .rec-schema-count,
+  .rec-grid td.rec-grid-n,
+  .rec-grid th.rec-grid-n,
+  .rec-null,
+  .rec-problem-at,
+  .rec kbd,
+  .rec-challenge-n,
+  .rec-pair-unit,
+  .rec-area,
+  .rec-console-foot span:first-child {
+    font-size: 0.78rem;
+  }
+
+  .rec-grid thead th,
+  .rec-view-query code {
+    font-size: 0.8rem;
+  }
+
+  /* Captions and notes, the words beside the dots, and what a chart prints
+     on itself. */
+  .rec-conn,
+  .rec-map-note,
+  .rec-side-note,
+  .rec-console-keys,
+  .rec-console-foot,
+  .rec-editor-gutter,
+  .rec-long-more,
+  .rec-view-open,
+  .rec-gantt-dates,
+  .rec-gantt-years span,
+  .rec-gantt-label span,
+  .rec-gantt-tip,
+  .rec-quote-mark,
+  .rec .barlist-label small,
+  .rec .figure-switch button,
+  .rec [data-tip]:hover::after {
+    font-size: 0.8125rem;
+  }
+
+  /* The step above those. */
+  .rec .status,
+  .rec-status,
+  .rec-console-tab,
+  .rec .legend,
+  .rec .figure-note,
+  .rec .meter-value,
+  .rec-pair-meta,
+  .rec-next-where,
+  .rec-display-none {
+    font-size: 0.84rem;
+  }
+
+  /* The dates beside a bar are set wider to hold the larger type. */
+  .rec-gantt-years {
+    height: 1.65rem;
+  }
+}
+
+/* For a visitor who has asked for less motion nothing on the floor moves:
+   every page is simply there, whole. */
+@media (prefers-reduced-motion: reduce) {
+  .rec,
+  .rec *,
+  .rec *::before,
+  .rec *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .rec-gantt-bar {
+    forced-color-adjust: none;
+  }
+
+  .rec-editor-input {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .rec-editor-paint {
+    visibility: hidden;
+  }
+}

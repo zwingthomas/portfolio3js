@@ -1,0 +1,692 @@
+/* Track Record: a plate, and the sheet the console opens one on.
+ *
+ * A plate is the rows of one answer set as a page (present.js decides what is
+ * on it, Plate.jsx draws it). It keeps the floor's hand: hairlines, tabular
+ * figures and the one blue. Its own mark is the ledger line, with the figure
+ * leading, right-aligned, and everything else reading away from it.
+ *
+ * A plate is laid out by its own width, not the window's: the same one is a
+ * column of the story, half a door on the first page and a sheet over the
+ * console.
+ */
+
+.rec-plate {
+  container: rec-plate / inline-size;
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+  /* A visitor's query can return anything: a word with no break in it wraps
+     where it must, and never pushes the page sideways. */
+  overflow-wrap: anywhere;
+}
+
+/* The heading over a run of rows that share a value: every result of one
+   employer. A full-strength rule, as over a section of a ledger. */
+.rec .rec-plate-org {
+  grid-column: 1 / -1;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rec-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.rec-plate-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.rec-plate-tags .rec-area {
+  font-size: var(--rec-mini);
+}
+
+.rec-plate-extra {
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  white-space: nowrap;
+}
+
+.rec-plate-extra b {
+  color: var(--rec-ink-2);
+  font-weight: 500;
+}
+
+.rec-plate-text {
+  max-width: 68ch;
+  color: var(--rec-ink-2);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.rec-plate-text + .rec-plate-text {
+  margin-top: 0.5rem;
+}
+
+.rec-plate-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rec-plate-list li {
+  padding: 0.08rem 0.5rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 5px;
+  background: var(--rec-panel);
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rec-plate-code {
+  display: block;
+  color: var(--rec-ink-2);
+  font-family: var(--rec-mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rec-plate-aside,
+.rec-plate-more,
+.rec-plate-rest {
+  color: var(--rec-muted);
+  font-size: var(--rec-small);
+  line-height: 1.45;
+}
+
+.rec-plate-rest {
+  margin-bottom: -0.6rem;
+  color: var(--rec-ink-2);
+  font-weight: 600;
+}
+
+/* ---- ledger -------------------------------------------------------------- */
+
+/* One grid for the whole ledger, so the figures of every group stand on one
+   right-hand edge. Groups, lists and lines pass its columns down. */
+.rec-ledger {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 1.4rem;
+}
+
+.rec-ledger[data-noted] {
+  grid-template-columns: max-content max-content minmax(0, 0.8fr) minmax(0, 1.3fr);
+}
+
+.rec-ledger[data-scale='shared'] {
+  grid-template-columns: max-content minmax(0, 0.9fr) minmax(0, 1fr);
+  row-gap: 1.1rem;
+}
+
+.rec-ledger-group,
+.rec-ledger-rows,
+.rec-ledger-row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+/* What the figures count, where the rows do not say it themselves: the name
+   of their column, over them. */
+.rec-ledger-measure {
+  grid-column: 1;
+  margin-bottom: -0.9rem;
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  text-align: right;
+}
+
+.rec-ledger-row {
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rec-line);
+}
+
+.rec-ledger-figure {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 3.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rec-ledger-value {
+  font-size: clamp(1.45rem, 1.15rem + 1.3cqi, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: 1.1;
+}
+
+/* The earlier side of a measured change stands back; the later side is the
+   figure. */
+.rec-ledger-before {
+  color: var(--rec-faint);
+  font-size: clamp(1.15rem, 0.95rem + 0.9cqi, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.rec-ledger-to {
+  flex: none;
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  color: var(--rec-faint);
+}
+
+.rec-ledger-unit {
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.rec-ledger-what {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.15rem;
+  min-width: 0;
+  padding-left: 0.6rem;
+}
+
+.rec-ledger-what strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rec-ledger-sub {
+  color: var(--rec-muted);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.rec-ledger-what .rec-plate-tags {
+  margin-top: 0.2rem;
+}
+
+.rec-ledger-note {
+  min-width: 0;
+}
+
+.rec-ledger-note .rec-plate-text {
+  font-size: 0.88rem;
+}
+
+/* Figures on one scale: smaller, closer, and each with its bar. */
+.rec-ledger[data-scale='shared'] .rec-ledger-row {
+  align-items: center;
+  padding: 0.42rem 0;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-value {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-figure {
+  min-width: 2.25rem;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-unit {
+  display: none;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding-left: 0.25rem;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-what .rec-plate-tags {
+  margin-top: 0;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-what .rec-plate-text {
+  flex-basis: 100%;
+  font-size: 0.86rem;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-what strong {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.rec-ledger-track {
+  position: relative;
+  height: 12px;
+  border-left: 1px solid var(--viz-axis);
+}
+
+.rec-ledger-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 2px;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1);
+  opacity: 0.4;
+}
+
+/* The largest figure of the answer. */
+.rec-ledger-row[data-top] .rec-ledger-track i {
+  opacity: 1;
+}
+
+.rec-ledger[data-scale='shared'] .rec-ledger-row[data-top] .rec-ledger-what strong {
+  font-weight: 600;
+}
+
+/* In a narrow plate a line is the figure with its unit, then its words. */
+@container rec-plate (max-width: 29rem) {
+  .rec-ledger,
+  .rec-ledger[data-noted] {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  /* Each line keeps its unit beside its own figure. */
+  .rec-ledger:not([data-scale='shared']) .rec-ledger-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 0.6rem;
+  }
+
+  .rec-ledger-row {
+    row-gap: 0.3rem;
+    padding: 0.7rem 0;
+  }
+
+  .rec-ledger-figure {
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .rec-ledger-what,
+  .rec-ledger-note {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  .rec-ledger-measure {
+    text-align: left;
+  }
+
+  .rec-ledger[data-scale='shared'] {
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    column-gap: 0.6rem;
+  }
+
+  .rec-ledger[data-scale='shared'] .rec-ledger-row {
+    row-gap: 0.25rem;
+  }
+
+  .rec-ledger[data-scale='shared'] .rec-ledger-figure {
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .rec-ledger[data-scale='shared'] .rec-ledger-what {
+    grid-column: 2;
+  }
+
+  .rec-ledger[data-scale='shared'] .rec-ledger-track {
+    grid-column: 2;
+  }
+
+  .rec-ledger[data-scale='shared'] .rec-ledger-measure {
+    text-align: right;
+  }
+}
+
+/* A browser that cannot pass a grid down gets fixed columns: the figures
+   still share an edge. */
+@supports not (grid-template-columns: subgrid) {
+  .rec-ledger,
+  .rec-ledger-group,
+  .rec-ledger-rows {
+    display: block;
+  }
+
+  .rec-ledger-group + .rec-ledger-group {
+    margin-top: 1.4rem;
+  }
+
+  .rec-ledger-row {
+    grid-template-columns: 9rem 6rem minmax(0, 1fr);
+  }
+
+  .rec-ledger[data-noted] .rec-ledger-row {
+    grid-template-columns: 9rem 6rem minmax(0, 0.8fr) minmax(0, 1.3fr);
+  }
+
+  .rec-ledger[data-scale='shared'] .rec-ledger-row {
+    grid-template-columns: 4rem minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+}
+
+/* ---- entries ------------------------------------------------------------- */
+
+.rec-entries {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.rec-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem 2rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rec-line);
+}
+
+.rec-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  min-width: 0;
+}
+
+.rec-entry-head strong {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rec-entry-body {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* A name with nothing under it is a short line. */
+.rec-entry[data-bare] {
+  padding: 0.55rem 0;
+}
+
+@container rec-plate (min-width: 44rem) {
+  .rec-entry:not([data-bare]) {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+
+  .rec-entries:not([data-named]) .rec-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rec-entry:not([data-bare]) .rec-entry-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* One column of short values: a run of tokens. */
+.rec-entries[data-tokens] .rec-entries-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.rec-entries[data-tokens] .rec-entry {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.rec-entries[data-tokens] .rec-entry-head strong {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* ---- timeline and quotations inside a plate ------------------------------ */
+
+.rec-plate .rec-quotes {
+  margin-top: 0;
+}
+
+.rec-plate .rec-quote:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rec-plate .rec-quote[data-bare] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- the entrance -------------------------------------------------------- */
+
+/* Played once, as the Display view opens: each line is written across the
+   page, the figure first, in the order the query returned them. One wipe does
+   all of it: the words appear and a bar reaches its length in the same pass.
+   Lines past the first screenful arrive together. */
+@media (prefers-reduced-motion: no-preference) {
+  .rec-plate[data-play] :is(.rec-ledger-row, .rec-entry, .rec-gantt-row, .rec-quote, .rec-plate-org, .rec-ledger-measure) {
+    animation: rec-write 620ms var(--rec-ease) backwards;
+    animation-delay: calc(140ms + min(var(--i, 0), 22) * 42ms);
+  }
+
+  .rec-plate[data-play] :is(.rec-quote, .rec-entry:not([data-bare])) {
+    animation-name: rec-settle;
+    animation-duration: 520ms;
+  }
+
+  .rec-plate[data-play] .rec-quote:nth-child(2) {
+    animation-delay: 220ms;
+  }
+
+  .rec-plate[data-play] .rec-quote:nth-child(n + 3) {
+    animation-delay: 300ms;
+  }
+}
+
+@keyframes rec-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes rec-settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---- the sheet ----------------------------------------------------------- */
+
+/* The Display view is laid over the whole building (shared/Overlay.jsx), so
+   it stands outside the floor's own element and carries the floor's class to
+   bring its colours and type with it. */
+.overlay.rec-sheet {
+  grid-template-rows: minmax(0, 1fr);
+  justify-items: center;
+  padding: clamp(0.5rem, 2.4vw, 1.75rem);
+  background: none;
+  color-scheme: light;
+}
+
+.rec-sheet .overlay-backdrop {
+  background: rgb(22 26 31 / 0.5);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  backdrop-filter: blur(6px) saturate(1.1);
+}
+
+.rec-sheet .overlay-panel {
+  align-self: center;
+  width: min(66rem, 100%);
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rec-line-2) transparent;
+  border: 1px solid var(--rec-line-2);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgb(22 26 31 / 0.12), 0 34px 90px -30px rgb(22 26 31 / 0.6);
+  animation: rec-sheet-up 380ms var(--rec-ease);
+}
+
+@keyframes rec-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+.rec-sheet-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  padding: 0 0.6rem 0 clamp(1rem, 3.4vw, 2.5rem);
+  border-bottom: 1px solid var(--rec-line);
+  background: rgb(255 255 255 / 0.94);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
+}
+
+.rec-sheet-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.rec-sheet-name svg {
+  flex: none;
+  color: var(--rec-accent);
+}
+
+.rec-sheet-name span {
+  overflow: hidden;
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--rec-line-2);
+  color: var(--rec-muted);
+  font-family: var(--rec-mono);
+  font-size: var(--rec-mini);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rec-sheet-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.55rem 0 0.5rem;
+}
+
+.rec-sheet-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.rec-sheet-page {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.1rem);
+  padding: clamp(1.4rem, 3.6vw, 2.6rem) clamp(1rem, 3.4vw, 2.5rem) clamp(1.6rem, 4vw, 3rem);
+}
+
+.rec .rec-sheet-head h2 {
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.rec-sheet-head p {
+  max-width: 58ch;
+  margin-top: 0.6rem;
+  color: var(--rec-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.rec-sheet-foot {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rec-line);
+  color: var(--rec-muted);
+  font-size: var(--rec-small);
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rec-sheet-head {
+    animation: rec-settle 520ms var(--rec-ease) 60ms backwards;
+  }
+}
+
+/* On a phone the sheet is the whole screen. */
+@media (max-width: 39.99rem) {
+  .overlay.rec-sheet {
+    padding: 0;
+  }
+
+  .rec-sheet .overlay-panel {
+    align-self: stretch;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .rec-sheet-close kbd {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .rec-sheet-bar {
+    min-height: 3.4rem;
+  }
+
+  .rec-sheet-close kbd {
+    display: none;
+  }
+}
+
+/* The sheet is a view of the page under it: a printout is the page. */
+@media print {
+  .overlay.rec-sheet {
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .rec-ledger-track i {
+    forced-color-adjust: none;
+  }
+}

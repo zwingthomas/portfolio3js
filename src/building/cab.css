@@ -1,0 +1,1586 @@
+/* The elevator cab and the furniture that travels with it.
+ *
+ * Finishes are ported from the original Elevator Eleven cab: one photograph of
+ * the oak car, a marble selector wheel with a leather-grip lever, a brass
+ * destination roller, a marble clock and a wool rug. Positions come from
+ * geometry.js as inline styles; this file only describes materials.
+ */
+
+.building {
+  --cab-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --cab-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cab-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --oak-back: #624835;
+  --oak-edge: #473327;
+  --brass: #b69360;
+  --plate: #2d251b;
+  --cream: #f7e8cb;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* The cab is dark wood whether the visitor's system is set to light or to
+     dark. Each room says which it is for itself (see Building.jsx). */
+  color-scheme: dark;
+}
+
+/* ---------- The shaft: what lets a scroll carry on past a floor ---------- */
+
+/* The room sits in a scroller of its own with a stretch of empty runway under
+   it. The runway only exists while a visitor stands in a room (see
+   pullback.js); its scroll position is read, never shown. */
+.shaft {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  outline: none;
+  scrollbar-width: none;
+}
+
+.shaft::-webkit-scrollbar {
+  display: none;
+}
+
+.shaft[data-runway] {
+  overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shaft-stage {
+  position: sticky;
+  top: 0;
+  height: 100%;
+}
+
+.shaft-runway {
+  display: none;
+  height: clamp(26rem, 78vh, 46rem);
+}
+
+.shaft[data-runway] .shaft-runway {
+  display: block;
+}
+
+/* ---------- The room behind the doors ---------- */
+
+/* The room is always laid out at the full width of the viewport. In the cab it
+   is scaled down to the width of the doorway (see cameraAt), so a floor must
+   never size itself from the room's height: use viewport units for that. */
+.room {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.room-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+  /* Whatever the browser scrolls into view (a focused control, a jump target)
+     stops clear of the dock that floats over the foot of the window. */
+  scroll-padding-bottom: 5.25rem;
+  /* A phone held on its side has a camera housing at one end of the screen and
+     rounded corners at both: the page keeps clear of them, and the room's own
+     colour fills what is left. (Zero everywhere else.) */
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* While the camera is moving, or is one scroll from moving (a visitor near the
+   end of a page), the page keeps the picture it already has and the browser
+   scales that, instead of drawing the page again at every size on the way.
+   Building.jsx sets and clears data-poised. Standing in the cab it is clear,
+   so the page in the doorway is drawn sharp at the size it is shown. */
+.room-scroll[data-poised] > * {
+  will-change: transform;
+}
+
+/* While the camera moves the room changes height on every frame, and the
+   building says where the page sits in it (see `follow` and `hold` in
+   Building.jsx). The browser's own scroll anchoring would have a second
+   opinion, so it is asked to stay out of it for those moves. */
+.building:is([data-phase='pull'], [data-phase='pullback'], [data-phase='advance']) .room-scroll {
+  overflow-anchor: none;
+}
+
+/* During a pull the room stays the visitor's (a field they are typing in keeps
+   its caret), but the pointer passes through it to the shaft. Otherwise a
+   scroll back up would move the page inside the half-shrunk room instead of
+   unwinding the pull, and the camera, coming back, would then snap the page
+   to its end again: the page would lurch down and up. */
+.building[data-phase='pull'] .room {
+  pointer-events: none;
+}
+
+/* With a runway under the room, a scroll that starts at the end of the page
+   is handed on to the shaft. */
+.shaft[data-runway] .room-scroll {
+  overscroll-behavior-y: auto;
+}
+
+/* Seen from the cab, a page shows no scrollbar. The track keeps its width, so
+   nothing reflows when the visitor steps in and the bar appears. */
+.building:not([data-phase='floor']) .room-scroll {
+  scrollbar-color: transparent transparent;
+}
+
+.building:not([data-phase='floor']) .room-scroll::-webkit-scrollbar-thumb,
+.building:not([data-phase='floor']) .room-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The same goes for anything on the page that scrolls by itself: a table, a
+   code block, a side list. A floor may colour its own bars, so this outranks
+   it. */
+.building:not([data-phase='floor']) .room-scroll * {
+  scrollbar-color: transparent transparent !important;
+}
+
+.building:not([data-phase='floor']) .room-scroll *::-webkit-scrollbar-thumb,
+.building:not([data-phase='floor']) .room-scroll *::-webkit-scrollbar-track,
+.building:not([data-phase='floor']) .room-scroll *::-webkit-scrollbar-corner {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.room-notice {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  min-height: 100%;
+  padding: 2rem;
+  color: #7c7468;
+  font: 500 0.85rem/1.4 var(--cab-mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.room-notice button {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ---------- The cab ---------- */
+
+.cab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  transform-origin: 0 0;
+  overflow: hidden;
+  color: var(--cream);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* A finger drawn up or down the cab turns the lever (Building.jsx), so the
+     browser must not take that swipe for itself. A sideways swipe (back,
+     forward) and a pinch to zoom stay the browser's. */
+  touch-action: pan-x pinch-zoom;
+}
+
+/* The cab keeps one picture of itself, drawn at the size it has when you stand
+   in it, and the browser scales that picture while the camera moves, the way
+   it scales the photograph. Without this it is drawn afresh at every size on
+   the way in and out, and the walk loses frames. Building.jsx never hides the
+   cab for the same reason: in a room it stands behind the page. */
+.cab {
+  will-change: transform;
+}
+
+.building[data-phase="advance"] .room,
+.building[data-phase="pull"] .room,
+.building[data-phase="pullback"] .room {
+  will-change: transform;
+}
+
+.cab-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cab:not([data-painted]) .cab-photo {
+  visibility: hidden;
+}
+
+/* Until the photograph has been registered, the doorway's own shadow draws the
+   oak wall around it. The aperture itself always stays transparent. */
+.doorway {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #28231d,
+    0 0 0 var(--trim) #947151,
+    0 0 0 var(--outer-trim) var(--oak-edge),
+    0 0 0 200vmax var(--oak-back);
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  box-sizing: border-box;
+  border: solid transparent;
+  border-width: 0 var(--stile);
+  border-image-slice: 0 69 0 69 fill;
+  border-image-width: 0 var(--stile) 0 var(--stile);
+  border-image-repeat: stretch;
+  background: linear-gradient(90deg, #5a4232, #7a5b43 48%, #5d4433);
+}
+
+.leaf-left {
+  left: 0;
+}
+
+.leaf-right {
+  left: 50%;
+}
+
+/* Light from each landing slips through the gap between the doors as the car
+   passes it. */
+.door-seam {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  opacity: 0;
+  background: linear-gradient(to bottom, transparent, #ffd98f 35%, #fff7e0 50%, #ffd98f 65%, transparent) 0 0 / 100% 60% no-repeat;
+  filter: blur(0.6px);
+  transition: opacity 180ms linear;
+  pointer-events: none;
+}
+
+.cab[data-phase="travel"] .door-seam {
+  opacity: 0.85;
+}
+
+.doorway-enter {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.doorway-enter:disabled {
+  display: none;
+}
+
+.doorway-enter:focus-visible {
+  outline: 3px solid #fff1c3;
+  outline-offset: -6px;
+}
+
+/* ---------- The buttons on the express notice ---------- */
+
+.express button {
+  border: 1px solid #c0a57b91;
+  border-radius: 2px;
+  color: var(--cream);
+  background: linear-gradient(155deg, #493827ef, #2b2017f7);
+  box-shadow: inset 0 1px 0 #f6d8ab24, 0 2px 3px #21150e73;
+  font-family: var(--cab-mono);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #e8ce9db8;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+
+.express button:is(:hover, :focus-visible) {
+  background: linear-gradient(155deg, #58412d, #302318);
+  border-color: currentColor;
+}
+
+.cab :is(.roller, .clock, .selector-glyph, .selector-grip, .express button):focus-visible {
+  outline: 2px solid #fff1c3;
+  outline-offset: 2px;
+}
+
+/* ---------- Floor indicator above the door ---------- */
+
+.indicator {
+  position: absolute;
+  z-index: 4;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--lamp) * 0.6);
+  height: calc(var(--lamp) * 2.1);
+  padding: 0 calc(var(--lamp) * 1.05);
+  border-radius: 99px;
+  background: linear-gradient(160deg, #c5a477 5%, #745030 37%, #9b7548 67%, #523524);
+  box-shadow: 0 1px 3px #25160baf, inset 0 1px #e3c898, inset 0 -1px #4f2d15;
+}
+
+.lamp {
+  width: var(--lamp);
+  height: var(--lamp);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #5a4634, #2b1d14);
+  box-shadow: inset 0 1px 1px #000a;
+}
+
+.lamp[data-on="1"] {
+  background: radial-gradient(circle at 40% 35%, #fff6d0, #ffc661 45%, #b96f1c);
+  box-shadow: 0 0 calc(var(--lamp) * 0.7) #ffc66199, inset 0 -1px 1px #7d4a12;
+}
+
+.indicator-arrow {
+  width: 0;
+  height: 0;
+  border-inline: calc(var(--lamp) * 0.42) solid transparent;
+  opacity: 0.28;
+}
+
+.indicator-up {
+  border-bottom: calc(var(--lamp) * 0.72) solid #2b1d14;
+}
+
+.indicator-down {
+  border-top: calc(var(--lamp) * 0.72) solid #2b1d14;
+}
+
+.indicator[data-heading="1"] .indicator-up {
+  border-bottom-color: #fff0c2;
+  opacity: 1;
+}
+
+.indicator[data-heading="-1"] .indicator-down {
+  border-top-color: #fff0c2;
+  opacity: 1;
+}
+
+/* ---------- Clock ---------- */
+
+.clock {
+  position: absolute;
+  z-index: 4;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: default;
+}
+
+/* The movement is drawn in WebGL on a stage a little larger than the box, so
+   the case has room for its bezel and the shadow it leaves on the oak. */
+.clock-stage {
+  position: absolute;
+  inset: -5%;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(2px 4px 5px #1a0f08b8) drop-shadow(0 1px 1px #1a0f0880);
+}
+
+/* The plain face steps aside once the movement is on the wall. */
+.clock-stage[data-ready] ~ .clock-face {
+  opacity: 0;
+  transition: opacity 500ms linear 300ms;
+}
+
+.clock-face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse closest-side, transparent 82.5%, #88613d 85.2%, #5f3c25 86.7%, #d1a76c 89.2%, #9d6f3c 92.8%, #c49a62 94.2%, #744a29 96.8%, #432817 100%),
+    #ddc09d url("./assets/cab-clock-marble-v1.webp") center / cover no-repeat;
+  box-shadow: 1px 1px 2px #23160daf, 2px 3px 6px #1d120c63;
+}
+
+.clock-face::before,
+.clock-face::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.clock-face::before {
+  --ticks: radial-gradient(ellipse closest-side, transparent 62.6%, #000 63%, #000 72%, transparent 73.5%);
+  z-index: 1;
+  inset: 0;
+  background: repeating-conic-gradient(from -0.9deg, #5d3f2a9e 0 1.8deg, transparent 1.8deg 30deg);
+  -webkit-mask-image: var(--ticks);
+  mask-image: var(--ticks);
+}
+
+.clock-face::after {
+  z-index: 5;
+  inset: 7.4%;
+  background:
+    radial-gradient(ellipse at 28% 17%, #fff8e065, #f8e9cf25 16%, transparent 42%),
+    radial-gradient(ellipse at 85% 69%, #6f3d1b19, transparent 43%);
+  box-shadow: inset 1px 1px 1px #f9eacf73, inset -1px -2px 6px #51301a42;
+}
+
+.clock-hand {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: 50% 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #302723, #171210);
+  box-shadow: 0 0 0 0.6px #aa362d, 0 1px 1px #5a3a2466;
+}
+
+.clock-hour {
+  width: 5.4%;
+  height: 23%;
+  margin-left: -2.7%;
+}
+
+.clock-minute {
+  width: 3.6%;
+  height: 33%;
+  margin-left: -1.8%;
+}
+
+.clock-second {
+  z-index: 3;
+  width: 1.3%;
+  height: 35%;
+  margin-left: -0.65%;
+  background: #aa362d;
+  box-shadow: none;
+}
+
+.clock-pin {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  width: 8%;
+  height: 8%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 32%, #e6c488, #8a5f31 70%, #4f321a);
+}
+
+.clock-time {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: calc(100% + 0.3rem);
+  width: max-content;
+  max-width: 62vw;
+  padding: 0.3em 0.55em;
+  border: 1px solid #b29267;
+  border-radius: 2px;
+  background: #32251e;
+  color: #fff1d8;
+  font: 500 0.66rem/1.3 var(--cab-mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 120ms linear, transform 120ms ease-out;
+  pointer-events: none;
+}
+
+.clock:is(:hover, :focus-visible, :active) .clock-time {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Destination roller ---------- */
+
+.roller {
+  position: absolute;
+  /* Above the lever: with the lever pointing straight up, its hit area reaches
+     over the roller, and the roller is the only way to the directory. */
+  z-index: 6;
+  isolation: isolate;
+  padding: 0;
+  border: 0;
+  border-radius: max(1px, calc(var(--prism-h) * 0.07));
+  background: linear-gradient(160deg, #c5a477 5%, #745030 37%, #9b7548 67%, #523524 100%);
+  box-shadow: 1px 2px 5px #25160baf, inset 0 1px #e3c898, inset 0 -1px #4f2d15;
+  cursor: pointer;
+}
+
+/* The roller is a slim plate, and on a phone it is the way to the directory.
+   What can be pressed reaches a little beyond what can be seen, upward more
+   than down, where the top of the lever's wheel is close. */
+.roller::before {
+  content: '';
+  position: absolute;
+  inset: -12px -6px -4px;
+}
+
+.roller::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: url("./assets/cab-prism-frame-v1.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.roller-chamber,
+.roller-glass,
+.roller-flag {
+  position: absolute;
+  inset: 16% 5.5%;
+}
+
+.roller-chamber {
+  z-index: 1;
+  overflow: hidden;
+  perspective: calc(var(--prism-h) * 7);
+  background: #2e2018;
+  box-shadow: 0 0 0 1px #382517;
+}
+
+/* One face a floor round a drum. --drum is how far a face stands from the
+   axle for each unit of its height, worked out from the number of floors. */
+.roller-drum {
+  --apothem: calc(var(--prism-h) * 0.68 * var(--drum, 1.3737));
+  position: absolute;
+  inset: 0 2%;
+  transform-style: preserve-3d;
+}
+
+.roller-face,
+.roller-flag {
+  display: grid;
+  place-content: center;
+  color: #3b2518;
+  font: 700 clamp(0.42rem, calc(var(--prism-h) * 0.4), 1.06rem) / 1 var(--cab-serif);
+  /* Every plate is lettered at one size. A name too long for the plate at
+     that size is lettered as large as fits: --len is its letter count, and a
+     capital with its tracking is about 0.84 of the type size wide. */
+  font-size: min(
+    clamp(0.42rem, calc(var(--prism-h) * 0.4), 1.06rem),
+    calc(var(--prism-w) * 0.82 / (var(--len, 8) * 0.84))
+  );
+  letter-spacing: 0.14em;
+  /* Tracking adds space after the last letter too; this centres the word. */
+  text-indent: 0.14em;
+  text-align: center;
+  text-shadow: 0 1px #ffe9bc8f;
+  white-space: nowrap;
+}
+
+.roller-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(#694a3059, #f5dfae00 24%, #fff5da0c 62%, #6342285c),
+    #dfbf91 url("./assets/cab-clock-marble-v1.webp") center / 110% auto;
+  background-blend-mode: multiply;
+  box-shadow: inset 1px 0 #c59e6a, inset -1px 0 #aa8355, inset 0 -1px #735435;
+}
+
+.roller-glass {
+  z-index: 3;
+  border-radius: 1px;
+  background:
+    linear-gradient(170deg, #fff6d640, #fff5d31d 20%, transparent 39%, transparent 75%, #ffeed822),
+    linear-gradient(90deg, #452a18a8, transparent 13%, transparent 89%, #442c1c8f);
+  box-shadow: inset 0 1px #fff7d99c, inset 0 -1px #fff4d039;
+  pointer-events: none;
+}
+
+/* A flag drops over the roller as the lever is whirled: --spin is how far
+   along the spin is. It only stays down once the express has been earned. */
+.roller-flag {
+  z-index: 2;
+  overflow: hidden;
+  background: #7c2f27;
+  color: #ffe9c4;
+  text-shadow: 0 1px #3d120e;
+  clip-path: inset(0 0 calc((1 - var(--spin, 0)) * 100%) 0);
+  transition: clip-path 260ms cubic-bezier(0.25, 0.72, 0.22, 1);
+}
+
+.roller-flag[data-shown] {
+  clip-path: inset(0);
+}
+
+/* ---------- Selector wheel and lever ---------- */
+
+.selector {
+  position: absolute;
+  z-index: 5;
+  isolation: isolate;
+}
+
+.selector-wheel,
+.selector-arm,
+.selector-cast {
+  position: absolute;
+  left: calc((100% - var(--d)) / 2);
+  top: calc((100% - var(--d)) / 2);
+  width: var(--d);
+  height: var(--d);
+}
+
+.selector-wheel {
+  border-radius: 50%;
+  background:
+    url("./assets/cab-lever-dial-v1.webp") center / 100% 100% no-repeat,
+    radial-gradient(circle, #d9be95 62%, #7b552a 63%, #d1a56b 67%, #56371b 71%, #2a1b10 100%);
+  box-shadow: 1px 2px 3px #21150eab, 2px 4px 6px #21150e55;
+}
+
+.selector-wheel::after {
+  --notches: radial-gradient(circle closest-side, transparent 81%, #000 82% 88%, transparent 89%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -91deg, #745036b5 0 2deg, transparent 2deg var(--notch, 40deg));
+  -webkit-mask-image: var(--notches);
+  mask-image: var(--notches);
+  pointer-events: none;
+}
+
+.selector-glyph {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: max(24px, calc(var(--d) * 0.2));
+  height: max(24px, calc(var(--d) * 0.2));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%);
+  color: #492f22;
+  font: 800 clamp(0.34375rem, calc(var(--d) * 0.092), 0.95rem) / 1 var(--cab-serif);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px #fff4d488;
+  cursor: pointer;
+}
+
+.selector-glyph[data-active] {
+  color: #6d281f;
+  text-shadow: 0 1px #fff9e6, 0 0 4px #ffe0af;
+}
+
+.selector-standoff {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--d) * 0.157);
+  height: calc(var(--d) * 0.157);
+  transform: translate(-48%, -34%);
+  border: 1px solid #9d703c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 24%, #d2a469 12%, #946238 43%, #57351e 80%);
+  box-shadow:
+    0 calc(var(--d) * 0.015) #4e2e1a,
+    calc(var(--d) * 0.014) calc(var(--d) * 0.037) calc(var(--d) * 0.029) #432714da,
+    inset 0 1px #eccb8a;
+  pointer-events: none;
+}
+
+.selector-cast {
+  z-index: 2;
+  transform: translate(3%, 5%);
+  pointer-events: none;
+}
+
+.selector-cast > span {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--turn, -50deg));
+  background: #2f1f16b8;
+  filter: blur(clamp(0.65px, calc(var(--d) * 0.015), 2.6px));
+  -webkit-mask: url("./assets/cab-lever-arm-v1.webp") center calc(var(--d) * 0.033) / 28.1% 53.1% no-repeat;
+  mask: url("./assets/cab-lever-arm-v1.webp") center calc(var(--d) * 0.033) / 28.1% 53.1% no-repeat;
+}
+
+.selector-arm {
+  z-index: 3;
+  transform: rotate(var(--turn, -50deg));
+  pointer-events: none;
+}
+
+/* The ring in the lever arm frames the floor it is pointing at. With nine
+   floors round the wheel the engravings sit outside the ring, so the ring
+   carries its own figure and keeps it upright as the arm turns. */
+.selector-window {
+  position: absolute;
+  left: 50%;
+  top: 31.2%;
+  display: grid;
+  place-items: center;
+  width: 18%;
+  height: 18%;
+  transform: translate(-50%, -50%) rotate(calc(var(--turn, -50deg) * -1));
+  color: #6d281f;
+  font: 800 clamp(0.34375rem, calc(var(--d) * 0.104), 1.05rem) / 1 var(--cab-serif);
+  text-shadow: 0 1px #fff9e6, 0 0 4px #ffe0af;
+}
+
+.selector-metal {
+  position: absolute;
+  inset: 0;
+  background: url("./assets/cab-lever-arm-v1.webp") center calc(var(--d) * 0.033) / 28.1% 53.1% no-repeat;
+  filter: drop-shadow(0 calc(var(--d) * 0.014) 0.55px #442413ed);
+}
+
+.selector-grip {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 10%;
+  width: max(44px, 40%);
+  height: max(44px, 30%);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.selector-grip[data-dragging] {
+  cursor: grabbing;
+}
+
+.cab[data-phase="travel"] :is(.selector-grip, .selector-glyph) {
+  pointer-events: none;
+}
+
+
+/* ---------- Rug and cue ---------- */
+
+/* ---------- The mark under the wheel ----------
+   What a scroll or a swipe does here, shown and not said: a mouse with its
+   wheel turning where there is a mouse, a fingertip drawn upward where there
+   is not. It is cut in the cab's cream, the colour of its engraving, stands
+   where the original cab had a bell, comes up when the visitor first stands
+   in the cab, and goes the first time they choose a floor. It moves for a
+   moment and rests for longer, so it is never something in the corner of the
+   eye. No words, no plate, no box. */
+.cab-cue {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  opacity: 0;
+  transition: opacity 500ms ease;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.7));
+}
+
+.cab-cue[data-shown] {
+  opacity: 0.78;
+  transition: opacity 900ms ease 450ms;
+}
+
+.cab-cue svg {
+  grid-area: 1 / 1;
+  width: auto;
+  height: clamp(30px, 56%, 54px);
+  max-width: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cab-cue-dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cab-cue-track {
+  opacity: 0.38;
+}
+
+.cab-cue-swipe {
+  display: none;
+}
+
+/* Something held in the hand: the swipe, not the wheel. */
+@media (pointer: coarse) {
+  .cab-cue-wheel {
+    display: none;
+  }
+
+  .cab-cue-swipe {
+    display: block;
+  }
+}
+
+.cab-cue[data-shown] .cab-cue-wheel .cab-cue-dot {
+  animation: cue-roll 5.4s cubic-bezier(0.3, 0, 0.2, 1) 1.4s infinite;
+}
+
+.cab-cue[data-shown] .cab-cue-swipe .cab-cue-dot {
+  animation: cue-swipe 5.4s cubic-bezier(0.3, 0, 0.2, 1) 1.4s infinite;
+}
+
+/* Two turns of the wheel, then a long rest. */
+@keyframes cue-roll {
+  0%,
+  34%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  13% {
+    transform: translateY(6.5px);
+    opacity: 0;
+  }
+  14% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  19% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  31% {
+    transform: translateY(6.5px);
+    opacity: 0;
+  }
+  32% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* Two strokes upward, then a long rest. */
+@keyframes cue-swipe {
+  0%,
+  36%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  14% {
+    transform: translateY(-17px);
+    opacity: 0;
+  }
+  15% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  33% {
+    transform: translateY(-17px);
+    opacity: 0;
+  }
+  34% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* The mat is one rendered picture (npm run rug): the pile, the gold rope, the
+   fringe and the shadow it leaves on the floor. The box is the footprint the
+   cab gives it; the picture hangs over that box on every side by the amounts
+   the renderer reports, which is where the fringe and the shadow fall. */
+.rug {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.rug-art {
+  position: absolute;
+  left: -11.08%;
+  top: -11.76%;
+  width: 122.15%;
+  height: 131.37%;
+  max-width: none;
+  user-select: none;
+}
+
+/* ---------- Express notice ---------- */
+
+.express {
+  position: absolute;
+  z-index: 8;
+  width: var(--express-w);
+  max-width: calc(100vw - 24px);
+  padding: 16px 18px 18px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #e3c898;
+  border-radius: 3px;
+  background: #f4e6cb;
+  box-shadow: 0 0 0 4px #8a6740, 0 0 0 5px #4f2d15, 0 14px 34px #1a100ad9;
+  color: #2f1d12;
+  animation: express-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes express-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.96);
+  }
+}
+
+.express p {
+  margin: 0;
+}
+
+.express-title {
+  font: italic 800 1.5rem/1.05 var(--cab-serif);
+}
+
+.express .express-copy {
+  margin-top: 8px;
+  font: 400 0.86rem/1.45 var(--cab-serif);
+}
+
+.express-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.express button {
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 0.78rem;
+}
+
+.express .express-stay {
+  border-color: #6d4b2b66;
+  background: none;
+  box-shadow: none;
+  color: #4a3020;
+  text-decoration-color: #6d4b2b99;
+}
+
+.express .express-stay:is(:hover, :focus-visible) {
+  background: #e7d4b0;
+  border-color: #4a3020;
+}
+
+/* ---------- Dock: the call panel on every floor ---------- */
+
+.dock {
+  position: fixed;
+  z-index: 30;
+  /* Centred with auto margins, not left: 50%: that would cap the dock at half
+     the window and squeeze the floor's name on a phone. */
+  right: 0;
+  left: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  margin-inline: auto;
+  padding: 4px;
+  transform: translateY(14px);
+  border: 1px solid #c0a57b8c;
+  border-radius: 999px;
+  background: linear-gradient(160deg, #3d2e22f5, #231a13fa);
+  box-shadow: 0 10px 30px #0b070459, inset 0 1px 0 #f6d8ab26;
+  color: var(--cream);
+  font: 500 0.78rem/1 "Inter Variable", system-ui, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms linear, transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 260ms;
+}
+
+.dock[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+/* Reading down the page: under the edge of the window, unless the keyboard is in it. */
+.dock[data-visible][data-tucked]:not(:focus-within) {
+  transform: translateY(calc(100% + 32px));
+}
+
+.dock-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dock-button:is(:hover, :focus-visible),
+.dock-menu button:is(:hover, :focus-visible) {
+  background: #f7e8cb1f;
+}
+
+.dock :is(button):focus-visible {
+  outline: 2px solid #fff1c3;
+  outline-offset: 1px;
+}
+
+/* Not positioned: the floor menu centres on the whole dock, which is centred
+   in the window, so it can never hang off the edge of a phone. */
+.dock-floors {
+  display: flex;
+}
+
+.dock-key {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #d2b182, #8a6740);
+  color: #2f1d12;
+  font: 800 0.74rem/1 var(--cab-serif);
+}
+
+.dock-menu {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  width: min(19rem, calc(100vw - 24px));
+  margin: 0;
+  padding: 6px;
+  transform: translateX(-50%);
+  list-style: none;
+  border: 1px solid #c0a57b8c;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #3d2e22, #231a13);
+  box-shadow: 0 18px 40px #0b070480;
+  /* On a phone held on its side the list of floors is taller than the screen.
+     It keeps to the room there is above the dock and scrolls inside it. */
+  max-height: calc(100vh - 5.5rem);
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dock-menu button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dock-menu button[aria-current] {
+  background: #f7e8cb14;
+}
+
+.dock-genre {
+  color: #cdb994;
+  font: 500 0.66rem/1 var(--cab-mono);
+}
+
+/* ---------- Overlays (directory, résumé desk) ---------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  color-scheme: dark;
+}
+
+/* The résumé desk when it could not be fetched, and while it is slow to
+   arrive. The second waits a moment before it shows, so a desk that comes at
+   once is not announced. */
+.overlay-notice {
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.overlay-notice .overlay-panel {
+  max-width: 24rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid #c0a57b8c;
+  border-radius: 8px;
+  background: linear-gradient(170deg, #3a2b20, #241a13);
+  box-shadow: 0 30px 80px #000000a6;
+  color: #f7e8cb;
+  font: 500 0.9rem/1.5 "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  text-align: center;
+}
+
+.sheet-notice p {
+  margin: 0;
+}
+
+.sheet-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.sheet-notice button {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet-notice button:focus-visible {
+  outline: 2px solid #f6d8ab;
+  outline-offset: 2px;
+}
+
+.sheet-loading {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 60;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid #c0a57b8c;
+  border-radius: 6px;
+  background: #241a13f2;
+  color: #f7e8cb;
+  font: 500 0.85rem/1.4 var(--cab-mono);
+  opacity: 0;
+  animation: sheet-wait 200ms linear 400ms forwards;
+}
+
+@keyframes sheet-wait {
+  to {
+    opacity: 1;
+  }
+}
+
+.overlay-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #120c08b3;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: overlay-fade 200ms linear;
+}
+
+.overlay-panel {
+  position: relative;
+  min-height: 0;
+  outline: none;
+  animation: overlay-rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes overlay-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes overlay-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.overlay-directory {
+  place-items: center;
+  padding: 16px;
+}
+
+.overlay-directory .overlay-panel {
+  width: min(56rem, 100%);
+  max-height: 100%;
+  overflow: auto;
+  border: 1px solid #c0a57b8c;
+  border-radius: 6px;
+  background: linear-gradient(170deg, #3a2b20, #241a13);
+  box-shadow: 0 0 0 5px #8a674033, 0 30px 80px #000000a6;
+}
+
+.directory {
+  --cab-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --cab-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 20px;
+  color: #f7e8cb;
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+
+.directory-inline {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: auto;
+  background: linear-gradient(170deg, #3a2b20, #241a13);
+}
+
+.directory-head {
+  position: relative;
+  padding-right: 4.5rem;
+}
+
+.directory-head :is(h1, h2) {
+  margin: 0;
+  font: italic 700 1.45rem/1.15 var(--cab-serif);
+  text-wrap: balance;
+}
+
+.directory-lede {
+  max-width: 34rem;
+  margin: 6px 0 0;
+  color: #d5c2a0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.directory-close {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #c0a57b8c;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: 500 0.78rem/1 var(--cab-mono);
+  cursor: pointer;
+}
+
+/* The list, and beside it the same building as a map. */
+.directory-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 14px;
+}
+
+.directory-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directory-inline .directory-list {
+  margin-top: 16px;
+}
+
+.directory-map {
+  margin: 0;
+}
+
+.directory-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.directory-map-ring path {
+  fill: none;
+  stroke: #c0a57b59;
+  stroke-width: 1;
+  stroke-dasharray: 1.5 3.5;
+}
+
+.directory-map-crossings path {
+  fill: none;
+  stroke: #d9bd8a52;
+  stroke-width: 1.1;
+  transition: stroke 160ms linear, stroke-width 160ms linear;
+}
+
+.directory-map-crossings path[data-lit] {
+  stroke: #ffe2a8;
+  stroke-width: 1.7;
+}
+
+.directory-map-stops circle {
+  fill: #2c2018;
+  stroke: #c0a57b99;
+  stroke-width: 1;
+  transition: fill 160ms linear, stroke 160ms linear;
+}
+
+.directory-map-stops text {
+  fill: #e9d7b6;
+  font: 800 11px/1 var(--cab-serif);
+  transition: fill 160ms linear;
+}
+
+.directory-map-stops g[data-lit] circle {
+  fill: #d2b182;
+  stroke: #ffe2a8;
+}
+
+.directory-map-stops g[data-lit] text {
+  fill: #2f1d12;
+}
+
+.directory-map-stops g[data-here]:not([data-lit]) circle {
+  stroke: #ffe2a8;
+}
+
+.directory-map figcaption {
+  margin-top: 12px;
+  color: #d5c2a0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .directory-body {
+    grid-template-columns: 1fr;
+  }
+
+  .directory-map {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    order: -1;
+    padding-bottom: 6px;
+  }
+
+  .directory-map figcaption {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directory-map-crossings path,
+  .directory-map-stops circle,
+  .directory-map-stops text {
+    transition: none;
+  }
+}
+
+.directory-floor {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.directory-floor:is(:hover, :focus-visible),
+.directory-floor[aria-current] {
+  background: #f7e8cb14;
+}
+
+.directory :is(button):focus-visible {
+  outline: 2px solid #fff1c3;
+  outline-offset: 1px;
+}
+
+.directory-key {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #d2b182, #8a6740);
+  box-shadow: inset 0 1px #f1dcae, 0 1px 2px #0006;
+  color: #2f1d12;
+  font: 800 1rem/1 var(--cab-serif);
+}
+
+.directory-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.directory-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-weight: 650;
+  font-size: 0.98rem;
+}
+
+.directory-genre {
+  color: #d9bd8a;
+  font: 500 0.66rem/1 var(--cab-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.directory-blurb {
+  color: #dccdb1;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.directory-code {
+  color: #cdb994;
+  font: 500 0.74rem/1 var(--cab-mono);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Small screens, reduced motion, forced colours ---------- */
+
+@media (max-width: 560px) {
+  .dock-current .dock-name {
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dock-button {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dock-current .dock-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-backdrop,
+  .overlay-panel,
+  .express {
+    animation: none;
+  }
+
+  /* The mark under the wheel is still, and still says what it says. */
+  .cab-cue[data-shown] :is(.cab-cue-wheel, .cab-cue-swipe) .cab-cue-dot {
+    animation: none;
+  }
+
+  .dock,
+  .roller-flag,
+  .clock-time {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .cab-photo,
+  .rug,
+  .roller::after,
+  .roller-glass,
+  .selector-cast,
+  .selector-metal {
+    display: none;
+  }
+
+  .doorway {
+    box-shadow: none;
+    border: 2px solid CanvasText;
+  }
+
+  .leaf {
+    border-image: none;
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .selector-grip {
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+}
+
+@media print {
+  .dock,
+  .cab,
+  .shaft-runway {
+    display: none !important;
+  }
+
+  /* A floor lives in a scroller the size of the window, and a printer would
+     get only what the window shows. Unroll it, so "Save as PDF" on a floor
+     gives the whole page. The résumé desk prints itself instead (desk.css),
+     and marks the document while it is open. */
+  html:not(.desk-open),
+  html:not(.desk-open) body,
+  html:not(.desk-open) #root {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  html:not(.desk-open) :is(.building, .shaft, .shaft-stage, .room, .room-scroll) {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  /* Several floors are light text on a dark page. Printed without its
+     background, such a page is blank, so a floor keeps its colours. */
+  .room {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

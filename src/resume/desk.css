@@ -1,0 +1,750 @@
+/* The résumé desk: a sheet of paper on the same dark wood as the cab, with the
+   versions and the job-description matcher beside it. The print rules at the
+   bottom are what the Print button and the PDFs in public/resumes/ both use. */
+
+.overlay-desk {
+  padding: clamp(0px, 1.6vw, 16px);
+}
+
+.overlay-desk .overlay-panel {
+  justify-self: center;
+  width: min(80rem, 100%);
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #c0a57b8c;
+  border-radius: 8px;
+  background: linear-gradient(170deg, #3a2b20, #241a13);
+  box-shadow: 0 0 0 5px #8a674033, 0 30px 80px #000000a6;
+}
+
+.desk {
+  --desk-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --desk-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --desk-ink: #f7e8cb;
+  --desk-muted: #d5c2a0;
+  --desk-line: #c0a57b4d;
+  --desk-brass: #d9bd8a;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  color: var(--desk-ink);
+  font-family: "Inter Variable", system-ui, sans-serif;
+}
+
+.desk :is(button, a, textarea, summary):focus-visible {
+  outline: 2px solid #ffe2a8;
+  outline-offset: 2px;
+}
+
+/* ---- head ---------------------------------------------------------------- */
+
+.desk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--desk-line);
+}
+
+.desk-head h2 {
+  margin: 0;
+  font: italic 700 1.5rem/1.15 var(--desk-serif);
+}
+
+.desk-lede {
+  max-width: 46rem;
+  margin: 6px 0 0;
+  color: var(--desk-muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.desk-close {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #c0a57b8c;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: 500 0.78rem/1 var(--desk-mono);
+  cursor: pointer;
+}
+
+.desk-close:hover {
+  background: #f7e8cb14;
+}
+
+/* ---- body ---------------------------------------------------------------- */
+
+/* Each scrolling box is also the containing block for what is inside it, so a
+   visually hidden label cannot stretch the panel behind it. */
+.desk-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.desk-rail {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 0;
+  padding: 14px;
+  overflow: auto;
+  border-right: 1px solid var(--desk-line);
+  scrollbar-color: #8a6740 transparent;
+}
+
+.desk-versions {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.desk-version {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 9px 12px 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.desk-version strong {
+  font-size: 0.86rem;
+  font-weight: 620;
+  line-height: 1.25;
+}
+
+.desk-version span {
+  color: var(--desk-muted);
+  font-size: 0.76rem;
+  line-height: 1.38;
+}
+
+.desk-version:hover {
+  background: #f7e8cb0f;
+}
+
+.desk-version[aria-current='true'] {
+  border-color: var(--desk-brass);
+  background: #f7e8cb1f;
+}
+
+/* ---- matcher ------------------------------------------------------------- */
+
+.matcher {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--desk-line);
+}
+
+.matcher h3 {
+  margin: 0;
+  color: var(--desk-brass);
+  font: 600 0.68rem/1 var(--desk-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.matcher-note,
+.matcher-hint,
+.matcher-foot,
+.matcher-groupnote {
+  margin: 0;
+  color: var(--desk-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.matcher textarea {
+  width: 100%;
+  min-height: 6.5rem;
+  padding: 9px 10px;
+  border: 1px solid #c0a57b73;
+  border-radius: 6px;
+  background: #170f0acc;
+  color: var(--desk-ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.matcher textarea::placeholder {
+  color: #b7a482;
+}
+
+.matcher-result {
+  display: grid;
+  gap: 10px;
+}
+
+.matcher-best {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #f1d9a9;
+  border-radius: 6px;
+  background: linear-gradient(170deg, #e9cd97, #c79f62);
+  color: #2b1b10;
+}
+
+.matcher-best p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.matcher-best span {
+  font: 600 0.62rem/1.2 var(--desk-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.matcher-best strong {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.matcher-best em {
+  flex: none;
+  font-size: 0.74rem;
+}
+
+.matcher-best button {
+  flex: none;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #2b1b10;
+  border-radius: 4px;
+  background: #2b1b10;
+  color: #f7e8cb;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.matcher-tally {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.matcher-group {
+  border-top: 1px solid var(--desk-line);
+  padding-top: 8px;
+}
+
+.matcher-group summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 620;
+  cursor: pointer;
+  list-style: none;
+}
+
+.matcher-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.matcher-group summary::after {
+  content: '+';
+  margin-left: auto;
+  color: var(--desk-muted);
+  font: 500 0.9rem/1 var(--desk-mono);
+}
+
+.matcher-group[open] summary::after {
+  content: '−';
+}
+
+/* The mark is a shape as well as a colour: filled, half, hollow. */
+.matcher-mark {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #8fd49b;
+  border-radius: 50%;
+  background: #8fd49b;
+}
+
+.matcher-group[data-level='adjacent'] .matcher-mark {
+  border-color: #f0c25e;
+  background: linear-gradient(90deg, #f0c25e 50%, transparent 50%);
+}
+
+.matcher-group[data-level='gap'] .matcher-mark {
+  border-color: #c9b79a;
+  background: none;
+}
+
+.matcher-count {
+  padding: 1px 7px;
+  border: 1px solid var(--desk-line);
+  border-radius: 999px;
+  color: var(--desk-muted);
+  font: 500 0.68rem/1.4 var(--desk-mono);
+}
+
+.matcher-groupnote {
+  margin-top: 4px;
+}
+
+.matcher-group ul {
+  display: grid;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.matcher-group li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 0;
+  border-top: 1px solid #c0a57b26;
+}
+
+.matcher-group li strong {
+  font-size: 0.8rem;
+  font-weight: 620;
+}
+
+.matcher-group li span {
+  color: var(--desk-muted);
+  font-size: 0.76rem;
+  line-height: 1.42;
+}
+
+/* ---- the paper side ------------------------------------------------------- */
+
+.desk-main {
+  position: relative;
+  min-height: 0;
+  padding: 0 clamp(10px, 2.2vw, 28px) 48px;
+  overflow: auto;
+  background: #170f0a8c;
+  scrollbar-color: #8a6740 transparent;
+}
+
+.desk-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 8px;
+  margin: 0 calc(clamp(10px, 2.2vw, 28px) * -1) 16px;
+  padding: 12px clamp(10px, 2.2vw, 28px);
+  border-bottom: 1px solid var(--desk-line);
+  background: #241a13f2;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.desk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.desk-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #c0a57b8c;
+  border-radius: 6px;
+  background: none;
+  color: var(--desk-ink);
+  font-size: 0.8rem;
+  font-weight: 520;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.desk-action:hover {
+  background: #f7e8cb14;
+}
+
+.desk-primary {
+  border-color: #f1d9a9;
+  background: linear-gradient(170deg, #e9cd97, #c79f62);
+  color: #2b1b10;
+  font-weight: 650;
+}
+
+.desk-primary:hover {
+  background: linear-gradient(170deg, #f2d9a6, #d2aa6c);
+}
+
+.desk-titles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 6px;
+  margin: 0;
+  color: var(--desk-muted);
+  font-size: 0.72rem;
+}
+
+.desk-titles span {
+  margin-right: 2px;
+}
+
+.desk-titles b {
+  padding: 2px 8px;
+  border: 1px solid #c0a57b59;
+  border-radius: 999px;
+  color: var(--desk-ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---- the sheet ------------------------------------------------------------ */
+
+.sheet {
+  width: 100%;
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: clamp(18px, 6%, 0.62in);
+  border-radius: 2px;
+  background: #ffffff;
+  color: #14171a;
+  box-shadow: 0 1px 0 #ffffff1f, 0 18px 50px #00000080;
+  font-family: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(0.74rem, 0.55rem + 0.5vw, 0.83rem);
+  line-height: 1.43;
+}
+
+.sheet a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sheet p,
+.sheet ul,
+.sheet dl,
+.sheet dd {
+  margin: 0;
+}
+
+.sheet i {
+  color: #8a9199;
+  font-style: normal;
+}
+
+.sheet-name {
+  margin: 0;
+  font-size: 2em;
+  font-weight: 760;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.sheet-headline {
+  margin-top: 0.4em;
+  font-size: 1.02em;
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+.sheet-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.55em;
+  margin-top: 0.3em;
+  color: #2f353b;
+  font-size: 0.94em;
+}
+
+.sheet-contact [data-slot]:empty {
+  display: none;
+}
+
+.sheet-contact > :not(:last-child)::after {
+  content: '·';
+  margin-left: 0.55em;
+  color: #8a9199;
+}
+
+.sheet-section h3 {
+  margin: 1.15em 0 0.5em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid #14171a;
+  font-size: 0.86em;
+  font-weight: 720;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sheet-skills div + div {
+  margin-top: 0.2em;
+}
+
+.sheet-skills dt,
+.sheet-skills dd {
+  display: inline;
+}
+
+.sheet-skills dt {
+  margin-right: 0.35em;
+  font-weight: 680;
+}
+
+.sheet-entry + .sheet-entry {
+  margin-top: 0.8em;
+}
+
+.sheet-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+}
+
+.sheet-org strong {
+  font-weight: 740;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sheet-org span {
+  font-weight: 600;
+}
+
+.sheet-dates {
+  flex: none;
+  font-size: 0.94em;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.sheet-context {
+  margin-top: 0.1em;
+  color: #2f353b;
+  font-style: italic;
+}
+
+.sheet-entry ul {
+  margin-top: 0.3em;
+  padding-left: 1.15em;
+}
+
+.sheet-entry li + li {
+  margin-top: 0.24em;
+}
+
+.sheet-plain {
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-plain li + li {
+  margin-top: 0.2em;
+}
+
+/* ---- narrow screens: one column, paper first ------------------------------ */
+
+@media (max-width: 880px) {
+  .overlay-desk {
+    padding: 0;
+  }
+
+  .overlay-desk .overlay-panel {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .desk-head {
+    padding: 12px 14px;
+  }
+
+  .desk-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .desk-lede {
+    display: none;
+  }
+
+  .desk-body {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .desk-rail {
+    display: contents;
+  }
+
+  .desk-rail nav {
+    order: 1;
+    flex: none;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--desk-line);
+  }
+
+  .desk-versions {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .desk-versions li {
+    flex: none;
+    max-width: 15rem;
+  }
+
+  .desk-version {
+    height: 100%;
+    border-color: var(--desk-line);
+  }
+
+  .desk-version span {
+    display: none;
+  }
+
+  .desk-main {
+    order: 2;
+    flex: none;
+    overflow: visible;
+    padding-bottom: 20px;
+  }
+
+  .desk-tools {
+    position: static;
+  }
+
+  .matcher {
+    order: 3;
+    flex: none;
+    padding: 16px 14px 40px;
+  }
+
+  .sheet-entry-head {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .desk-version,
+  .desk-action {
+    transition: background-color 120ms linear;
+  }
+}
+
+/* ---- print: only the sheet ------------------------------------------------ */
+
+@page {
+  size: letter;
+  margin: 0.44in 0.55in 0.46in;
+}
+
+/* This stylesheet stays loaded once the desk has been opened, so everything
+   here that reaches beyond the desk is tied to the mark the desk puts on the
+   document while it is open (see ResumeDesk.jsx). Without that, printing a
+   floor after a visit to the desk would give a blank sheet. */
+@media print {
+  html.desk-open,
+  html.desk-open body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  html.desk-open #root,
+  .overlay-backdrop,
+  .desk-head,
+  .desk-rail,
+  .desk-tools {
+    display: none !important;
+  }
+
+  .overlay,
+  .overlay-desk .overlay-panel,
+  .desk,
+  .desk-body,
+  .desk-main {
+    position: static !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .sheet {
+    max-width: none;
+    padding: 0;
+    box-shadow: none;
+    color: #000000;
+    /* A plain installed face, not the variable web font: a variable font goes
+       into a PDF as drawn shapes in several small fonts, and the text then
+       copies out in fragments ("Kuber netes"). Applicant-tracking systems
+       read that text, so the printed sheet uses a font that embeds whole. */
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+    font-size: 8.75pt;
+    line-height: 1.32;
+  }
+
+  .sheet-name {
+    letter-spacing: 0.04em;
+  }
+
+  .sheet-section h3 {
+    margin-top: 0.95em;
+  }
+
+  .sheet-entry + .sheet-entry {
+    margin-top: 0.62em;
+  }
+
+  .sheet-section h3 {
+    break-after: avoid;
+  }
+
+  .sheet-entry-head,
+  .sheet-context {
+    break-after: avoid;
+  }
+
+  .sheet-skills div,
+  .sheet-entry li {
+    break-inside: avoid;
+  }
+
+  .sheet-entry-head {
+    flex-direction: row;
+  }
+
+  .sheet p,
+  .sheet li {
+    orphans: 2;
+    widows: 2;
+  }
+}

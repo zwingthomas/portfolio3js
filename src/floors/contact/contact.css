@@ -1,0 +1,2402 @@
+/* Contact: an API reference. Deep slate, a darker code column, and two verb
+   colours that mean something: blue reads and finds its way round the page,
+   green writes. Every colour, size and interval below is a named role. */
+
+.contact {
+  color-scheme: dark;
+
+  /* Surfaces. */
+  --bg: #0f1720;
+  --panel: #0a1119;
+  --raised: #141f2c;
+  --here: #101b28;
+  --plate: rgb(10 17 25 / 0.86);
+
+  /* Lines. */
+  --line: #233143;
+  --line-soft: #1a2535;
+  --line-strong: #33465e;
+
+  /* Text. */
+  --ink: #e8edf4;
+  --body: #c5cedb;
+  --muted: #94a2b4;
+  --placeholder: #8493a7;
+
+  /* Reads: GET, links, the way round the page. */
+  --accent: #7fb5ff;
+  --accent-strong: #add0ff;
+  --accent-line: #2a5a8f;
+  --accent-wash: #11263d;
+  --on-accent: #08182b;
+
+  /* Writes, and what went through: POST, 2xx, the Send button. */
+  --post: #50d79d;
+  --post-strong: #7be5b7;
+  --post-line: #1f5f43;
+  --post-wash: #0f2c20;
+  --on-post: #06281a;
+  --post-idle: #2c4a3d;
+  --on-post-idle: #b4d2c4;
+  --post-flash: #183933;
+
+  /* What was turned back. */
+  --bad: #ffa3a3;
+  --bad-edge: #e0666b;
+  --bad-line: #6d2a2e;
+  --bad-wash: #33161a;
+  --bad-flash: #31282f;
+
+  /* A required parameter, and a part of an example to replace. */
+  --mark: #ffb38a;
+
+  /* Code. */
+  --code-key: #9cc4ff;
+  --code-string: #a6e3ba;
+  --code-number: #f3c97c;
+  --code-quiet: #8c9bae;
+
+  /* Type: two families and eight sizes, one per job. */
+  --sans: "Figtree Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-chip: 0.6875rem; /* verbs, statuses, column heads */
+  --text-label: 0.75rem; /* types, pane titles, small print in code */
+  --text-code: 0.8125rem; /* code, captions, helper text */
+  --text-ui: 0.875rem; /* navigation, buttons, tables, field labels */
+  --text-body: 1rem;
+  --text-lead: 1.25rem; /* leads and endpoint signatures */
+  --text-title: 1.5rem; /* section headings */
+  --text-display: 3rem; /* the page title */
+  --caps: 0.08em; /* tracking for the one upper-case role, column heads */
+  --measure: 31rem; /* about seventy characters of body text */
+
+  /* Space, on a 4px step. */
+  --s0: 0.125rem;
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.25rem;
+  --s6: 1.5rem;
+  --s8: 2rem;
+  --s10: 2.5rem;
+  --s12: 3rem;
+
+  /* Corners: a chip, a control, a pane. */
+  --r-chip: 5px;
+  --r-control: 8px;
+  --r-pane: 12px;
+
+  /* The height of whatever is stuck to the top of the window, and the room the
+     elevator's dock needs at the bottom. Anything scrolled to keeps clear of both. */
+  --chrome: 3.75rem;
+  --dock: 5.5rem;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --landing-bg: #0b121a;
+  --landing-ink: var(--ink);
+  --landing-muted: var(--muted);
+  --landing-line: var(--line);
+  --landing-accent: var(--accent);
+  --landing-card: #121c28;
+  --landing-radius: var(--r-pane);
+
+  --viz-surface: var(--bg);
+  --viz-ink: var(--ink);
+  --viz-muted: var(--muted);
+
+  position: relative;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.contact ::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.contact :where(h1, h2, h3, p, ul, ol, dl, dd, pre) {
+  margin: 0;
+}
+
+.contact :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.contact :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.contact :where(a) {
+  text-underline-offset: 0.2em;
+}
+
+/* Whatever takes the keyboard's focus shows a ring, and lands clear of the bar
+   stuck to the top and of the dock floating at the bottom. */
+.contact :is(a, button, input, select, textarea, pre[tabindex]) {
+  scroll-margin-block: calc(var(--chrome) + var(--s4)) var(--dock);
+}
+
+.contact :is(button, a, input, select, textarea, pre):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.contact code,
+.contact kbd {
+  font-family: var(--mono);
+  font-size: 0.875em;
+}
+
+/* The first stop for a keyboard: straight to the form. Out of sight until it
+   has the focus. */
+.api-skip {
+  position: absolute;
+  top: var(--s2);
+  left: var(--s2);
+  z-index: 20;
+  min-height: 2.75rem;
+  padding: 0 var(--s4);
+  border: 1px solid var(--accent);
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.api-skip:not(:focus-visible) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- verbs and statuses ------------------------------------------------ */
+
+.api-method {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 1.25rem;
+  padding: 0 var(--s1);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-chip);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font: 600 var(--text-chip) / 1 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.api-method[data-verb='POST'] {
+  border-color: var(--post-line);
+  background: var(--post-wash);
+  color: var(--post-strong);
+}
+
+.api-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 1.375rem;
+  padding: 0 var(--s2);
+  border: 1px solid var(--post-line);
+  border-radius: 999px;
+  background: var(--post-wash);
+  color: var(--post-strong);
+  font: 600 var(--text-chip) / 1 var(--mono);
+  white-space: pre;
+}
+
+.api-status[data-ok='false'] {
+  border-color: var(--bad-line);
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+/* ---- buttons ----------------------------------------------------------- */
+
+.api-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 2.5rem;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.api-button:hover {
+  border-color: var(--accent);
+}
+
+.api-button:active {
+  background: var(--accent-wash);
+}
+
+.api-button svg {
+  flex: none;
+}
+
+.api-button-solid {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.api-button-solid:hover,
+.api-button-solid:active {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+/* A button that reads as a line of text, with an arrow that says which way the
+   page will move. */
+.api-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.api-text-button:hover,
+.api-text-button:active {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.api-text-button svg {
+  flex: none;
+}
+
+.api-text-button[data-toward='up'] svg {
+  transform: rotate(-90deg);
+}
+
+.api-text-button[data-toward='down'] svg {
+  transform: rotate(90deg);
+}
+
+/* ---- top bar ----------------------------------------------------------- */
+
+.api-top {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.api-top-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  width: min(86rem, 100% - 3rem);
+  min-height: var(--chrome);
+  margin-inline: auto;
+}
+
+.api-brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--text-body);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.api-brand-mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 700 var(--text-chip) / 1 var(--mono);
+  letter-spacing: -0.06em;
+}
+
+.api-brand-sub {
+  margin-left: var(--s1);
+  padding-left: var(--s3);
+  border-left: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.api-version {
+  padding: var(--s0) var(--s1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  color: var(--muted);
+  font: 500 var(--text-chip) / 1.2 var(--mono);
+  letter-spacing: 0;
+}
+
+.api-service {
+  min-width: 0;
+  margin-left: auto;
+  font-size: var(--text-code);
+  font-weight: 500;
+}
+
+.api-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.api-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.25rem;
+  color: var(--body);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.api-top-link:hover,
+.api-top-link:active {
+  color: var(--accent-strong);
+}
+
+/* ---- shell: navigation beside the reference ---------------------------- */
+
+.api-shell {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  width: min(86rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.api-nav {
+  position: sticky;
+  top: var(--chrome);
+  align-self: start;
+  max-height: calc(100vh - var(--chrome));
+  max-height: calc(100dvh - var(--chrome));
+  padding: var(--s8) var(--s4) var(--s8) 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.api-nav-group + .api-nav-group {
+  margin-top: var(--s5);
+}
+
+.api-nav-title {
+  padding: 0 var(--s3) var(--s2);
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.api-nav ul {
+  display: grid;
+  gap: var(--s0);
+}
+
+/* The section being read is a filled, ringed row: the whole row, not a stripe
+   down its side. */
+.api-nav button {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: 2.25rem;
+  padding: var(--s1) var(--s3);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--body);
+  font: inherit;
+  font-size: var(--text-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.api-nav button[data-endpoint] span:last-child {
+  font-family: var(--mono);
+  font-size: var(--text-code);
+  white-space: pre;
+}
+
+.api-nav button:hover {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.api-nav button:active {
+  background: var(--accent-wash);
+}
+
+.api-nav button:focus-visible {
+  outline-offset: -2px;
+}
+
+.api-nav button[aria-current='true'] {
+  border-color: var(--accent-line);
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.api-main {
+  min-width: 0;
+  padding: 0 0 var(--s12) var(--s10);
+  border-left: 1px solid var(--line-soft);
+}
+
+/* ---- sections ---------------------------------------------------------- */
+
+.api-section {
+  padding: var(--s12) 0;
+  border-top: 1px solid var(--line-soft);
+  scroll-margin-top: var(--chrome);
+}
+
+.api-section:first-child {
+  border-top: 0;
+}
+
+.api-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  align-items: start;
+  gap: var(--s10);
+}
+
+.api-split > .api-pane,
+.api-stack {
+  position: sticky;
+  top: calc(var(--chrome) + var(--s5));
+}
+
+.api-stack {
+  display: grid;
+  gap: var(--s4);
+}
+
+/* The console: its heading, the form and the parameter list run down the
+   left; the request and response stay beside them. */
+.api-split-console {
+  grid-template-areas:
+    'head stack'
+    'form stack'
+    'params stack';
+  row-gap: var(--s6);
+}
+
+/* The published numbers: the introduction and the write-up run down the
+   left; the console that fetches them stays beside both. */
+.api-split-get {
+  grid-template-areas:
+    'head stack'
+    'params stack';
+  grid-template-rows: auto 1fr;
+  row-gap: var(--s6);
+}
+
+.api-area-head {
+  grid-area: head;
+}
+
+.api-area-form {
+  grid-area: form;
+}
+
+.api-area-stack {
+  grid-area: stack;
+}
+
+.api-area-params {
+  grid-area: params;
+}
+
+/* Running text keeps to a measure. The headings, rules and lists around it
+   run the width of the column, so they end where the panes do. */
+.api-prose {
+  display: grid;
+  gap: var(--s3);
+  min-width: 0;
+  color: var(--body);
+}
+
+.api-prose > p {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.api-prose + .api-pane,
+.api-prose + .api-table-card,
+.api-prose + .api-examples {
+  margin-top: var(--s6);
+}
+
+.contact h1 {
+  color: var(--ink);
+  font-size: var(--text-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.contact h2 {
+  color: var(--ink);
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* An endpoint's heading is its signature, so it is set as code. */
+.contact .api-endpoint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  font-family: var(--mono);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.api-endpoint .api-method {
+  min-width: 3.25rem;
+  height: 1.625rem;
+  font-size: var(--text-label);
+}
+
+.api-endpoint-and {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: var(--text-body);
+  font-weight: 500;
+}
+
+.api-lead {
+  color: var(--ink);
+  font-size: var(--text-lead);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* A heading inside a section: plain words over a rule. */
+.contact .api-sub {
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.api-prose > p + .api-sub,
+.api-prose > dl + .api-sub,
+.api-prose > .api-pane + .api-sub {
+  margin-top: var(--s5);
+}
+
+/* A label over a value: the one place the page uses small capitals. */
+.api-facts dt,
+.api-table thead th {
+  color: var(--muted);
+  font-size: var(--text-chip);
+  font-weight: 600;
+  letter-spacing: var(--caps);
+  text-transform: uppercase;
+}
+
+.api-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pane);
+  background: var(--line);
+}
+
+.api-facts > div {
+  padding: var(--s3) var(--s4);
+  background: var(--bg);
+}
+
+.api-facts dd {
+  margin-top: var(--s0);
+  color: var(--ink);
+  font-size: var(--text-ui);
+  line-height: 1.4;
+}
+
+.api-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+.api-hero-facts > p + .api-sub {
+  margin-top: var(--s3);
+}
+
+/* ---- the way down into the walkthrough --------------------------------- */
+
+/* One line of a trace: the four stops a message makes. A light runs along it
+   once when the visitor steps onto the floor, and again under the pointer or
+   the keyboard; between times it is still, and says the same thing. */
+.api-deeper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'words way'
+    'trace way';
+  align-items: center;
+  gap: var(--s1) var(--s4);
+  width: min(100%, 26rem);
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.api-deeper:hover {
+  border-color: var(--accent);
+}
+
+.api-deeper:active {
+  background: var(--accent-wash);
+}
+
+.api-deeper-words {
+  grid-area: words;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.api-deeper-trace {
+  grid-area: trace;
+  justify-self: start;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s2);
+  padding-bottom: 0.3125rem;
+  color: var(--code-key);
+  font: 500 var(--text-label) / 1.5 var(--mono);
+}
+
+.api-deeper-trace span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+/* A hairline with a head joins each stop to the next. */
+.api-deeper-trace span + span::before {
+  content: '';
+  width: 0.875rem;
+  height: 0.5rem;
+  background:
+    linear-gradient(currentColor, currentColor) left center / calc(100% - 1px) 1px no-repeat,
+    linear-gradient(45deg, transparent 46%, currentColor 46% 58%, transparent 58%) right top / 0.3125rem 50% no-repeat,
+    linear-gradient(-45deg, transparent 46%, currentColor 46% 58%, transparent 58%) right bottom / 0.3125rem 50% no-repeat;
+  color: var(--muted);
+}
+
+.api-deeper-trace span:last-child {
+  color: var(--post-strong);
+}
+
+/* The light. It is as wide as the line of stops and lit only at its near
+   end, so one transform carries it from the first stop to the last. */
+.api-deeper-trace::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-strong)) left / 2rem 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.api-deeper-way {
+  grid-area: way;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--accent-strong);
+  transition: border-color 150ms var(--ease);
+}
+
+.api-deeper:hover .api-deeper-way {
+  border-color: var(--accent);
+}
+
+.api-deeper-way svg {
+  transform: rotate(90deg);
+}
+
+.api-deeper[data-live] .api-deeper-trace span {
+  animation: api-trace 900ms var(--ease) calc(var(--i) * 240ms + 400ms) backwards;
+}
+
+.api-deeper[data-live] .api-deeper-trace::after {
+  animation: api-trace-light 1300ms cubic-bezier(0.45, 0, 0.3, 1) 400ms both;
+}
+
+.api-deeper[data-live] .api-deeper-way svg {
+  animation: api-trace-nudge 700ms var(--ease) 1700ms;
+}
+
+.api-deeper:is(:hover, :focus-visible) .api-deeper-trace span {
+  animation: api-trace-again 900ms var(--ease) calc(var(--i) * 240ms) backwards;
+}
+
+.api-deeper:is(:hover, :focus-visible) .api-deeper-trace::after {
+  animation: api-trace-light-again 1300ms cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+.api-deeper:is(:hover, :focus-visible) .api-deeper-way svg {
+  animation: api-trace-nudge-again 700ms var(--ease) 1300ms;
+}
+
+/* Each pair is the same motion under two names: a change of name is what
+   makes a browser play it again. */
+@keyframes api-trace {
+  from {
+    opacity: 0.4;
+  }
+
+  45% {
+    opacity: 1;
+    color: var(--ink);
+  }
+}
+
+@keyframes api-trace-again {
+  from {
+    opacity: 0.4;
+  }
+
+  45% {
+    opacity: 1;
+    color: var(--ink);
+  }
+}
+
+@keyframes api-trace-light {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  12%,
+  82% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% - 2rem));
+  }
+}
+
+@keyframes api-trace-light-again {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  12%,
+  82% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% - 2rem));
+  }
+}
+
+@keyframes api-trace-nudge {
+  50% {
+    transform: rotate(90deg) translateX(4px);
+  }
+}
+
+@keyframes api-trace-nudge-again {
+  50% {
+    transform: rotate(90deg) translateX(4px);
+  }
+}
+
+
+/* ---- the introduction: words beside a globe ---------------------------- */
+
+/* The first screen: the figure leads, and beside it the title, the one thing
+   to do and the facts. The words sit level with the middle of the globe, a
+   little above the middle of the figure, which has a caption under it. The
+   figure's column gives way before the words do. */
+.api-hero {
+  display: grid;
+  grid-template-columns: minmax(22rem, 1fr) minmax(20rem, min(37.5rem, 54%));
+  grid-template-rows: minmax(0, 0.8fr) auto auto auto minmax(0, 1.2fr);
+  grid-template-areas:
+    '. figure'
+    'head figure'
+    'do figure'
+    'facts figure'
+    '. figure';
+  column-gap: var(--s10);
+}
+
+.api-hero-head {
+  grid-area: head;
+}
+
+.api-hero-do {
+  grid-area: do;
+  margin-top: var(--s3);
+}
+
+.api-hero-facts {
+  grid-area: facts;
+  margin-top: var(--s8);
+}
+
+.api-figure {
+  grid-area: figure;
+  min-width: 0;
+  margin: calc(-1 * var(--s4)) 0 0;
+}
+
+/* Sized from its width alone, so the camera move never reallocates it. */
+.api-globe {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+/* The globe as a few lines, for the moment before the figure arrives and for
+   a browser that cannot draw it. The figure takes its place as it fades in. */
+.api-globe-sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  transition: opacity 700ms var(--ease);
+}
+
+.api-globe-sketch :is(path, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+.api-sketch-back {
+  opacity: 0.1;
+}
+
+.api-sketch-front {
+  opacity: 0.3;
+}
+
+.api-sketch-rim {
+  stroke: var(--accent-strong);
+  opacity: 0.55;
+}
+
+.api-sketch-glow {
+  fill: var(--accent);
+  stroke: none;
+  opacity: 0.3;
+}
+
+.api-sketch-end {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.stage[data-ready] .api-globe-sketch {
+  opacity: 0;
+}
+
+/* A label the figure moves: a point with a plate hung beside it, saying in
+   plain words which end of the route this is. */
+.api-globe-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.api-globe-tag::before {
+  content: '';
+  position: absolute;
+  top: -0.5px;
+  left: 4px;
+  width: 7px;
+  height: 1px;
+  background: var(--accent-strong);
+  opacity: 0.75;
+}
+
+.api-globe-tag > span {
+  position: absolute;
+  bottom: -0.85rem;
+  left: 14px;
+  display: grid;
+  gap: var(--s1);
+  padding: 0.375rem var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--plate);
+  color: var(--ink);
+  font-size: var(--text-code);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.api-globe-tag[data-side='left']::before {
+  right: 4px;
+  left: auto;
+}
+
+.api-globe-tag[data-side='left'] > span {
+  right: 14px;
+  left: auto;
+  text-align: right;
+}
+
+.api-globe-tag b {
+  font-weight: 600;
+}
+
+.api-globe-tag i {
+  color: var(--accent-strong);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.api-globe-tag i:empty {
+  display: none;
+}
+
+/* The label that travels with the visitor's own message. */
+.api-globe-tag-own > span {
+  border-color: var(--line-strong);
+}
+
+/* What the two lights mean. Only once there are lights to mean it. */
+.api-globe-key {
+  visibility: hidden;
+  display: flex;
+  justify-content: center;
+  gap: var(--s6);
+  margin-bottom: var(--s2);
+  color: var(--body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.stage[data-ready] ~ figcaption .api-globe-key {
+  visibility: visible;
+}
+
+.api-globe-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.api-globe-key code {
+  font-size: inherit;
+}
+
+.api-globe-key > span::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-strong) 70%, var(--ink));
+}
+
+.api-globe-key > span[data-kind='response']::before {
+  background: linear-gradient(90deg, var(--post), transparent);
+}
+
+.api-figure figcaption {
+  max-width: 29rem;
+  margin: var(--s1) auto 0;
+  color: var(--muted);
+  font-size: var(--text-code);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.api-figure figcaption b {
+  margin-right: var(--s1);
+  color: var(--body);
+  font-weight: 600;
+}
+
+/* ---- parameters -------------------------------------------------------- */
+
+.api-params {
+  display: grid;
+  margin-top: calc(-1 * var(--s3));
+}
+
+.api-params > div {
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.api-params dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.api-params dt code {
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+
+.api-type {
+  color: var(--muted);
+  font: 500 var(--text-label) / 1 var(--mono);
+}
+
+.api-need {
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.api-need[data-required] {
+  color: var(--mark);
+}
+
+.api-value {
+  padding: 0.1875rem var(--s2);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-chip);
+  background: var(--accent-wash);
+  color: var(--accent-strong);
+  font: 600 var(--text-label) / 1 var(--mono);
+}
+
+.api-value::before {
+  content: '= ';
+  color: var(--accent);
+}
+
+/* A glimpse of a value that came back in a real response. */
+.api-peek {
+  min-width: 0;
+  color: var(--body);
+  font: 500 var(--text-label) / 1.3 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.api-params dd {
+  max-width: var(--measure);
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.api-enum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+
+.api-enum code {
+  padding: var(--s0) var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: var(--panel);
+  color: var(--body);
+  font-size: var(--text-label);
+}
+
+/* ---- the console ------------------------------------------------------- */
+
+.api-console {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pane);
+  background: var(--raised);
+  scroll-margin-top: calc(var(--chrome) + var(--s5));
+}
+
+.api-console-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s4);
+  min-height: 3rem;
+  padding: 0 var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.api-console-head h3 {
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+/* The keys that send, for a visitor who has them. */
+.api-console-keys {
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+
+.api-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.api-keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 var(--s1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-chip);
+  background: var(--panel);
+  color: var(--body);
+  font-size: var(--text-chip);
+  line-height: 1;
+}
+
+.api-keys kbd:last-of-type {
+  margin-right: var(--s1);
+}
+
+@media (hover: none) {
+  .api-console-keys {
+    display: none;
+  }
+}
+
+.api-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--s4);
+  padding: var(--s4);
+}
+
+.api-field {
+  display: grid;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.api-field-wide {
+  grid-column: 1 / -1;
+}
+
+.api-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s2);
+  color: var(--ink);
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+
+.api-field label code {
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.api-optional {
+  margin-left: var(--s1);
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 500;
+}
+
+.api-field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: 1.45;
+  transition: border-color 150ms var(--ease);
+}
+
+.api-field textarea {
+  display: block;
+  min-height: 9.5rem;
+  resize: vertical;
+}
+
+.api-field select {
+  appearance: none;
+  padding-right: var(--s8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6.2 4 4 4-4' fill='none' stroke='%2394a2b4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right var(--s3) center;
+  background-repeat: no-repeat;
+  background-size: 1rem;
+}
+
+.api-field select option {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.api-field ::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+/* A field the browser filled in keeps the page's colours. The two selectors
+   stay apart so that a browser which knows only one still reads it. */
+.api-field input:autofill {
+  box-shadow: 0 0 0 100px var(--accent-wash) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--accent);
+}
+
+.api-field input:-webkit-autofill {
+  box-shadow: 0 0 0 100px var(--accent-wash) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--accent);
+}
+
+.api-field :is(input, select, textarea):hover {
+  border-color: var(--line-strong);
+}
+
+.api-field :is(input, select, textarea):focus-visible {
+  border-color: var(--accent);
+  outline-offset: 0;
+}
+
+.api-field :is(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--bad-edge);
+}
+
+.api-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  color: var(--bad);
+  font-size: var(--text-ui);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.api-field-error svg {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+.api-field-hint {
+  font-size: var(--text-code);
+}
+
+.api-trap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.api-console-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.api-console-foot p {
+  color: var(--muted);
+  font-size: var(--text-code);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.api-console-foot .api-form-error {
+  color: var(--bad);
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+
+/* What became of a message that was answered while the visitor was away. */
+.api-console-foot .api-form-note {
+  color: var(--ink);
+  font-size: var(--text-ui);
+}
+
+.api-form-error a {
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+
+/* The one write on the page, in the colour of its verb. */
+.api-send {
+  flex: none;
+  min-width: 9rem;
+  min-height: 2.75rem;
+  padding: 0 var(--s5);
+  border: 0;
+  border-radius: var(--r-control);
+  background: var(--post);
+  color: var(--on-post);
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.api-send:hover,
+.api-send:active {
+  background: var(--post-strong);
+}
+
+/* While a message is on its way the button stays where the keyboard left it
+   (aria-disabled, not disabled) and only looks idle. */
+.api-send[aria-disabled='true'],
+.api-send[aria-disabled='true']:hover,
+.api-send[aria-disabled='true']:active {
+  background: var(--post-idle);
+  color: var(--on-post-idle);
+  cursor: progress;
+}
+
+/* ---- panes ------------------------------------------------------------- */
+
+.api-pane {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pane);
+  background: var(--panel);
+}
+
+.api-pane-response {
+  scroll-margin: calc(var(--chrome) + var(--s5)) 0 var(--dock);
+}
+
+.api-pane-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.5rem;
+  padding: 0 var(--s2) 0 var(--s4);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.contact .api-pane-title {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.api-pane-copy {
+  min-width: 3.5rem;
+  min-height: 1.75rem;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.api-pane-copy:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.api-pane-copy:active {
+  background: var(--accent-wash);
+}
+
+.api-code {
+  padding: var(--s4);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: var(--text-code);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+
+.api-code code {
+  display: block;
+  font-size: inherit;
+}
+
+/* A long message must not push the response out of sight. */
+.api-code-body {
+  max-height: 11.5rem;
+  overflow-y: auto;
+}
+
+.api-code-curl {
+  max-height: 7.5rem;
+  overflow-y: auto;
+  border-top: 1px dashed var(--line);
+  color: var(--body);
+}
+
+.api-code:focus-visible {
+  outline-offset: -2px;
+}
+
+.api-pane-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  padding: var(--s3) var(--s4);
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: var(--text-code);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.api-pane-empty {
+  padding: var(--s6) var(--s4);
+  color: var(--muted);
+  font-size: var(--text-ui);
+}
+
+/* A response that has just arrived is lit in its colour and settles, so the
+   eye finds it. A change of colour, not a movement: it stays when the visitor
+   has asked for less motion. */
+.api-arrival {
+  animation: api-arrive 1200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.api-arrival[data-ok='false'] {
+  animation-name: api-turned-back;
+}
+
+@keyframes api-arrive {
+  from {
+    background-color: var(--post-flash);
+  }
+}
+
+@keyframes api-turned-back {
+  from {
+    background-color: var(--bad-flash);
+  }
+}
+
+/* ---- the published numbers: a console that fetches the real files ------ */
+
+/* The three files are tabs: square, with the current one underlined, the way
+   tabs over a pane of code always are. */
+.api-tabs {
+  gap: 0;
+  padding: 0 var(--s2);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.api-tabs .tab {
+  min-height: 2.5rem;
+  padding: 0 var(--s3);
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--text-code);
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.api-tabs .tab:hover {
+  color: var(--ink);
+}
+
+.api-tabs .tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.api-tabs .tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.api-get {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s3) var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.api-get code {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text-code);
+  overflow-wrap: anywhere;
+}
+
+.api-get .api-button {
+  flex: none;
+  min-height: 2.25rem;
+}
+
+.api-get .api-button[aria-disabled='true'] {
+  border-color: var(--line);
+  background: var(--raised);
+  color: var(--muted);
+  cursor: progress;
+}
+
+.api-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  padding: var(--s3) var(--s4) 0;
+  color: var(--muted);
+  font-size: var(--text-label);
+}
+
+.api-code-head {
+  padding-bottom: 0;
+  color: var(--body);
+}
+
+.api-code-response {
+  max-height: 19rem;
+  overflow: auto;
+}
+
+/* ---- the express service: answers, and the way back to the lever ------- */
+
+.api-answers {
+  display: grid;
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-answers li {
+  display: grid;
+  justify-items: start;
+  gap: var(--s1);
+  padding: var(--s3) var(--s4);
+  color: var(--body);
+  font-size: var(--text-ui);
+  line-height: 1.45;
+}
+
+.api-answers li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-pane-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s4);
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-pane-action p {
+  color: var(--muted);
+  font-size: var(--text-code);
+  line-height: 1.4;
+}
+
+.tok-key {
+  color: var(--code-key);
+}
+
+.tok-string {
+  color: var(--code-string);
+}
+
+.tok-number,
+.tok-literal {
+  color: var(--code-number);
+}
+
+.tok-punct,
+.tok-comment {
+  color: var(--code-quiet);
+}
+
+.tok-line {
+  color: var(--post-strong);
+  font-weight: 600;
+}
+
+.tok-plain {
+  color: var(--body);
+}
+
+/* A part of an example that the visitor replaces. */
+.tok-slot {
+  color: var(--mark);
+}
+
+/* ---- request lists ----------------------------------------------------- */
+
+.api-requests {
+  display: grid;
+}
+
+.api-requests li + li {
+  border-top: 1px solid var(--line-soft);
+}
+
+.api-requests a {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 3.5rem;
+  padding: var(--s2) var(--s4);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease);
+}
+
+.api-requests a:hover {
+  background: var(--raised);
+}
+
+.api-requests a:active {
+  background: var(--accent-wash);
+}
+
+.api-requests a:focus-visible {
+  outline-offset: -2px;
+}
+
+.api-requests a > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.api-requests a:hover > svg {
+  color: var(--accent-strong);
+}
+
+.api-request-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.api-request-text code {
+  font-size: var(--text-code);
+  overflow-wrap: anywhere;
+}
+
+.api-request-text span {
+  color: var(--muted);
+  font-size: var(--text-code);
+  overflow-wrap: anywhere;
+}
+
+/* ---- tables ------------------------------------------------------------ */
+
+.api-table-wrap,
+.api-table-card {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.api-table-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-pane);
+  background: var(--panel);
+}
+
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-ui);
+}
+
+.api-table :is(th, td) {
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--body);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.api-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.api-table thead th {
+  white-space: nowrap;
+}
+
+.api-table tbody th {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.api-table-floors .api-col-ride {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.api-table tr[data-here] {
+  background: var(--here);
+}
+
+.api-table code {
+  color: var(--body);
+  font-size: var(--text-label);
+}
+
+.api-key {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: var(--text-code);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.api-here {
+  color: var(--muted);
+  font-size: var(--text-code);
+}
+
+.api-ride {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.25rem;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  background: var(--raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.api-ride:hover {
+  border-color: var(--accent);
+}
+
+.api-ride:active {
+  background: var(--accent-wash);
+}
+
+.api-ride svg {
+  flex: none;
+}
+
+.api-table .api-error-code {
+  white-space: nowrap;
+}
+
+.api-table .api-error-text {
+  color: var(--ink);
+}
+
+/* ---- examples: three requests, each a pane like the others ------------- */
+
+.api-examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+}
+
+.api-examples li {
+  display: grid;
+  min-width: 0;
+}
+
+.api-pane-example {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact .api-pane-example .api-pane-title {
+  padding: var(--s2) 0;
+  color: var(--ink);
+  font-size: var(--text-ui);
+}
+
+.api-pane-example .api-code {
+  flex: 1;
+  color: var(--body);
+}
+
+/* ---- seen through the elevator doors ----------------------------------- */
+
+/* From the cab the floor is a picture of itself: nothing in it shows a
+   scrollbar until the visitor has stepped in. */
+.contact-doorway :is(.api-nav, .api-code, .api-table-wrap, .api-table-card, .tabs) {
+  scrollbar-width: none;
+}
+
+.contact-doorway :is(.api-nav, .api-code, .api-table-wrap, .api-table-card, .tabs)::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- touch: every control is a full fingertip -------------------------- */
+
+@media (pointer: coarse) {
+  .api-button,
+  .api-get .api-button,
+  .api-ride,
+  .api-nav button,
+  .api-top-link,
+  .api-text-button,
+  .api-tabs .tab {
+    min-height: 2.75rem;
+  }
+
+  .api-pane-copy {
+    min-width: 4rem;
+    min-height: 2.75rem;
+  }
+
+  .api-pane-bar {
+    min-height: 3rem;
+  }
+}
+
+/* ---- short windows: nothing sticks beside the text --------------------- */
+
+@media (max-height: 42rem) {
+  .api-split > .api-pane,
+  .api-stack {
+    position: static;
+  }
+}
+
+/* ---- one column: the code moves under the words ------------------------ */
+
+@media (max-width: 78rem) {
+  /* The words, the panes, the tables and the rules between sections all end
+     on the same line. */
+  .api-main {
+    max-width: calc(50rem + var(--s10));
+  }
+
+  .api-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s6);
+  }
+
+  .api-split > .api-pane,
+  .api-stack {
+    position: static;
+  }
+
+  .api-split-console {
+    grid-template-areas:
+      'head'
+      'form'
+      'stack'
+      'params';
+  }
+
+  .api-split-console .api-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* In one column the live answer comes before the write-up about it. */
+  .api-split-get {
+    grid-template-areas:
+      'head'
+      'stack'
+      'params';
+    grid-template-rows: none;
+  }
+}
+
+@media (max-width: 68rem) {
+  .api-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'head'
+      'do'
+      'figure'
+      'facts';
+  }
+
+  /* The stage has air of its own above the globe, so in one column it tucks
+     up a little under the line that leads into the walkthrough. */
+  .api-figure {
+    width: min(100%, 32rem);
+    margin: calc(-1 * var(--s4)) auto 0;
+  }
+
+  .api-hero-facts {
+    margin-top: var(--s8);
+  }
+
+  /* In a narrow window this floor is as often read on a desk monitor, from
+     an arm's length, as on a phone in the hand. The lettering on and under
+     the figure is the smallest thing a visitor has to read there, so it is
+     set one step up the scale: the same faces and weights, a size larger. */
+  .api-globe-tag > span,
+  .api-figure figcaption {
+    font-size: var(--text-ui);
+  }
+
+  .api-globe-key {
+    font-size: var(--text-code);
+  }
+}
+
+/* ---- no room for a side rail: the sections become a strip -------------- */
+
+@media (max-width: 58rem) {
+  /* The two smallest roles move up a step with the figure's lettering: verbs,
+     statuses and column heads to the size labels had, labels to the size
+     code has. Nothing on the floor is then set under 12px. */
+  .contact {
+    --text-display: 2.5rem;
+    --text-chip: 0.75rem;
+    --text-label: 0.8125rem;
+  }
+
+  /* One bar stays at the top of a small screen, not two: the masthead scrolls
+     away and the strip of sections takes its place. */
+  .api-top {
+    position: static;
+  }
+
+  .api-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-nav {
+    top: 0;
+    z-index: 11;
+    max-height: none;
+    margin: 0 calc(-1 * var(--s6));
+    padding: var(--s2) var(--s6);
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .api-nav {
+    display: flex;
+    gap: var(--s4);
+  }
+
+  .api-nav-group + .api-nav-group {
+    margin-top: 0;
+  }
+
+  .api-nav-title {
+    display: none;
+  }
+
+  .api-nav ul {
+    display: flex;
+    gap: var(--s1);
+    width: max-content;
+  }
+
+  .api-nav button {
+    width: auto;
+    padding: 0 var(--s3);
+    border-color: var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .api-nav button[aria-current='true'] {
+    border-color: var(--accent);
+  }
+
+  .api-main {
+    max-width: none;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .api-section {
+    padding: var(--s10) 0;
+  }
+
+  /* The first screen starts close under the strip, so that the figure is in
+     view through the elevator doors. */
+  .api-intro {
+    padding-top: var(--s6);
+  }
+
+  .api-split-console .api-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-examples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The profiles have a section of their own further down. */
+  .api-brand-sub,
+  .api-top-actions {
+    display: none;
+  }
+
+  /* Both tables become one block per row, read down the page. */
+  .api-table-floors,
+  .api-table-floors tbody,
+  .api-table-floors :is(th, td),
+  .api-table-errors,
+  .api-table-errors :is(tbody, td) {
+    display: block;
+  }
+
+  .api-table-floors thead,
+  .api-table-errors thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .api-table-floors tr,
+  .api-table-errors tr {
+    display: grid;
+    align-items: center;
+    gap: var(--s1) var(--s3);
+    padding: var(--s3) var(--s4);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .api-table-floors tr:last-child,
+  .api-table-errors tr:last-child {
+    border-bottom: 0;
+  }
+
+  .api-table-floors :is(th, td),
+  .api-table-errors td {
+    padding: 0;
+    border: 0;
+  }
+
+  /* A floor: its key, its name over what is there, its genre, and the ride.
+     The binary code is the first thing to go. */
+  .api-table-floors tr {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'key name genre ride'
+      'key what what ride';
+  }
+
+  .api-table-floors .api-col-key {
+    grid-area: key;
+  }
+
+  .api-table-floors .api-col-name {
+    grid-area: name;
+    line-height: 1.3;
+    white-space: normal;
+  }
+
+  .api-table-floors .api-col-genre {
+    grid-area: genre;
+    color: var(--muted);
+    font-size: var(--text-code);
+  }
+
+  .api-table-floors .api-col-what {
+    grid-area: what;
+    line-height: 1.45;
+  }
+
+  .api-table-floors .api-col-ride {
+    grid-area: ride;
+  }
+
+  .api-table-floors .api-col-code {
+    display: none;
+  }
+
+  /* An error: its status and code, then when it happens and what it says. */
+  .api-table-errors tr {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .api-table .api-error-code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .api-error-when,
+  .api-error-text {
+    grid-column: 1 / -1;
+  }
+
+  .api-error-when::before,
+  .api-error-text::before {
+    display: block;
+    color: var(--muted);
+    font-size: var(--text-chip);
+    font-weight: 600;
+    letter-spacing: var(--caps);
+    text-transform: uppercase;
+  }
+
+  .api-error-when::before {
+    content: 'When';
+  }
+
+  .api-error-text::before {
+    content: 'What it says';
+  }
+}
+
+@media (max-width: 36rem) {
+  .contact {
+    --text-display: 2.25rem;
+    --text-title: 1.375rem;
+  }
+
+  .api-top-inner,
+  .api-shell {
+    width: min(86rem, 100% - 2rem);
+  }
+
+  .api-top-inner {
+    gap: var(--s3);
+  }
+
+  .api-nav {
+    margin: 0 calc(-1 * var(--s4));
+    padding: var(--s2) var(--s4);
+  }
+
+  .api-service {
+    line-height: 1.25;
+  }
+
+  .api-version {
+    display: none;
+  }
+
+  .api-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-console-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .api-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-table-floors tr {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      'key name ride'
+      'key what ride';
+  }
+
+  .api-table-floors .api-col-genre {
+    display: none;
+  }
+
+  .api-deeper {
+    width: 100%;
+  }
+
+  /* Three file names share the width of a small phone. */
+  .api-tabs {
+    padding: 0;
+  }
+
+  .api-tabs .tab {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 var(--s1);
+    font-size: var(--text-label);
+  }
+}
+
+/* Less motion: nothing on this page travels except the scroll, which the
+   script stops gliding. Colour changes stay, since they are how a control
+   answers; the one cross-fade between two pictures is cut. */
+@media (prefers-reduced-motion: reduce) {
+  .api-globe-sketch {
+    transition: none;
+  }
+
+  .api-deeper:is([data-live], :hover, :focus-visible) :is(.api-deeper-trace span, .api-deeper-way svg),
+  .api-deeper:is([data-live], :hover, :focus-visible) .api-deeper-trace::after {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .api-nav button[aria-current='true'] {
+    border-color: Highlight;
+  }
+
+  .api-method,
+  .api-status,
+  .api-value,
+  .api-pane,
+  .api-console,
+  .api-field :is(input, select, textarea) {
+    border-color: CanvasText;
+  }
+
+  .api-send {
+    border: 1px solid ButtonText;
+  }
+
+  .api-globe-tag > span {
+    background: Canvas;
+  }
+}
+
+/* The narrowest phones: the two buttons keep to one row and the stops of the
+   trace to one line, so the figure stays where it was in the first screen. */
+@media (max-width: 22.5rem) {
+  .api-intro-actions .api-button {
+    padding: 0 var(--s3);
+  }
+
+  .api-deeper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'words'
+      'trace';
+    padding-right: var(--s4);
+  }
+
+  .api-deeper-way {
+    display: none;
+  }
+
+  .api-deeper-trace {
+    gap: 0 var(--s1);
+  }
+
+  .api-deeper-trace span {
+    gap: var(--s1);
+  }
+
+  .api-deeper-trace span + span::before {
+    width: 0.625rem;
+  }
+}
+
