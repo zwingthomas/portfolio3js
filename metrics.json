@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "site": {
+    "name": "Thomas Zwinger: the elevator",
+    "url": "https://zwingthomas.github.io/portfolio3js/"
+  },
+  "build": {
+    "at": "2026-12-30T15:19:29Z",
+    "commit": "dc7f38f-dirty",
+    "branch": "main",
+    "node": "v25.2.1"
+  },
+  "floors": [
+    {
+      "key": "B",
+      "slug": "machine-room",
+      "name": "Machine Room",
+      "genre": "Control room",
+      "js": {
+        "bytes": 95747,
+        "gzip": 32755
+      },
+      "css": {
+        "bytes": 46657,
+        "gzip": 9433
+      },
+      "figure": {
+        "bytes": 20415,
+        "gzip": 8246
+      }
+    },
+    {
+      "key": "L",
+      "slug": "lobby",
+      "name": "Lobby",
+      "genre": "Catalog",
+      "js": {
+        "bytes": 43005,
+        "gzip": 12910
+      },
+      "css": {
+        "bytes": 29980,
+        "gzip": 6258
+      },
+      "figure": {
+        "bytes": 18141,
+        "gzip": 7608
+      }
+    },
+    {
+      "key": "2",
+      "slug": "factory",
+      "name": "Software Factories",
+      "genre": "Run tracker",
+      "js": {
+        "bytes": 102356,
+        "gzip": 33082
+      },
+      "css": {
+        "bytes": 58337,
+        "gzip": 11792
+      },
+      "figure": null
+    },
+    {
+      "key": "3",
+      "slug": "traxii",
+      "name": "Traxii",
+      "genre": "Model card",
+      "js": {
+        "bytes": 78945,
+        "gzip": 25297
+      },
+      "css": {
+        "bytes": 56241,
+        "gzip": 13181
+      },
+      "figure": {
+        "bytes": 13690,
+        "gzip": 5728
+      }
+    },
+    {
+      "key": "4",
+      "slug": "dstbh",
+      "name": "DSTBH",
+      "genre": "Lineage graph",
+      "js": {
+        "bytes": 64292,
+        "gzip": 20700
+      },
+      "css": {
+        "bytes": 47634,
+        "gzip": 11170
+      },
+      "figure": {
+        "bytes": 20502,
+        "gzip": 7790
+      }
+    },
+    {
+      "key": "5",
+      "slug": "seventy7",
+      "name": "Seventy7Seventy7",
+      "genre": "Rate card",
+      "js": {
+        "bytes": 38520,
+        "gzip": 12244
+      },
+      "css": {
+        "bytes": 64075,
+        "gzip": 17205
+      },
+      "figure": {
+        "bytes": 12739,
+        "gzip": 5276
+      }
+    },
+    {
+      "key": "6",
+      "slug": "elevator11",
+      "name": "Elevator11",
+      "genre": "Research brief",
+      "js": {
+        "bytes": 53544,
+        "gzip": 18477
+      },
+      "css": {
+        "bytes": 39152,
+        "gzip": 9166
+      },
+      "figure": {
+        "bytes": 16543,
+        "gzip": 6751
+      }
+    },
+    {
+      "key": "7",
+      "slug": "record",
+      "name": "Track Record",
+      "genre": "Query console",
+      "js": {
+        "bytes": 149022,
+        "gzip": 47932
+      },
+      "css": {
+        "bytes": 73831,
+        "gzip": 13742
+      },
+      "figure": {
+        "bytes": 5371,
+        "gzip": 2590
+      }
+    },
+    {
+      "key": "8",
+      "slug": "archive",
+      "name": "Archive",
+      "genre": "Notebook",
+      "js": {
+        "bytes": 77534,
+        "gzip": 26878
+      },
+      "css": {
+        "bytes": 46904,
+        "gzip": 9938
+      },
+      "figure": {
+        "bytes": 11143,
+        "gzip": 4596
+      }
+    },
+    {
+      "key": "9",
+      "slug": "contact",
+      "name": "Contact",
+      "genre": "API reference",
+      "js": {
+        "bytes": 70679,
+        "gzip": 21377
+      },
+      "css": {
+        "bytes": 53684,
+        "gzip": 13637
+      },
+      "figure": {
+        "bytes": 15143,
+        "gzip": 5986
+      }
+    },
+    {
+      "key": "R",
+      "slug": "roof",
+      "name": "Roof",
+      "genre": "Journal",
+      "js": {
+        "bytes": 46294,
+        "gzip": 16402
+      },
+      "css": {
+        "bytes": 32202,
+        "gzip": 7943
+      },
+      "figure": {
+        "bytes": 18146,
+        "gzip": 6955
+      }
+    }
+  ],
+  "bundle": {
+    "files": 192,
+    "bytes": 10764668,
+    "js": {
+      "bytes": 4885572,
+      "gzip": 1675306
+    },
+    "css": {
+      "bytes": 587441,
+      "gzip": 133097
+    },
+    "entry": {
+      "bytes": 260753,
+      "gzip": 84656
+    },
+    "three": {
+      "bytes": 691294,
+      "gzip": 176362
+    },
+    "images": {
+      "files": 41,
+      "bytes": 2907085
+    },
+    "fonts": {
+      "files": 80,
+      "bytes": 1648720
+    }
+  },
+  "source": {
+    "files": 345,
+    "lines": 117867,
+    "areas": {
+      "root": {
+        "files": 3,
+        "lines": 99
+      },
+      "arcade": {
+        "files": 53,
+        "lines": 12548
+      },
+      "building": {
+        "files": 34,
+        "lines": 10486
+      },
+      "content": {
+        "files": 12,
+        "lines": 3396
+      },
+      "floors": {
+        "files": 216,
+        "lines": 84528
+      },
+      "resume": {
+        "files": 6,
+        "lines": 2233
+      },
+      "shared": {
+        "files": 21,
+        "lines": 4577
+      }
+    }
+  },
+  "tests": {
+    "files": 65,
+    "tests": 670,
+    "pass": 670,
+    "fail": 0
+  },
+  "journal": {
+    "posts": 1,
+    "latest": {
+      "title": "What a loop is for",
+      "date": "2026-12-28",
+      "slug": "what-a-loop-is-for"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-30T15:19:29Z",
+      "commit": "dc7f38f-dirty",
+      "files": 192,
+      "bytes": 10764668,
+      "jsGzip": 1675306,
+      "floors": 11
+    }
+  ]
+}

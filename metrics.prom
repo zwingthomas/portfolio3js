@@ -1,0 +1,74 @@
+# HELP site_build_info The build that is live. The value is always 1.
+# TYPE site_build_info gauge
+site_build_info{commit="dc7f38f-dirty",node="v25.2.1"} 1
+# HELP site_build_timestamp_seconds When the live build was made, in Unix seconds.
+# TYPE site_build_timestamp_seconds gauge
+site_build_timestamp_seconds 1798643969
+# HELP site_floors Stops in the elevator.
+# TYPE site_floors gauge
+site_floors 11
+# HELP site_bundle_files Files published, not counting source maps and the build manifest.
+# TYPE site_bundle_files gauge
+site_bundle_files 192
+# HELP site_bundle_bytes Bytes published, by kind and encoding. Source maps and the build manifest are not counted.
+# TYPE site_bundle_bytes gauge
+site_bundle_bytes{kind="all",encoding="identity"} 10764668
+site_bundle_bytes{kind="js",encoding="identity"} 4885572
+site_bundle_bytes{kind="js",encoding="gzip"} 1675306
+site_bundle_bytes{kind="css",encoding="identity"} 587441
+site_bundle_bytes{kind="css",encoding="gzip"} 133097
+site_bundle_bytes{kind="entry",encoding="identity"} 260753
+site_bundle_bytes{kind="entry",encoding="gzip"} 84656
+site_bundle_bytes{kind="three",encoding="gzip"} 176362
+site_bundle_bytes{kind="images",encoding="identity"} 2907085
+site_bundle_bytes{kind="fonts",encoding="identity"} 1648720
+# HELP site_floor_bytes Bytes of each floor, gzip: its own page, styles and figure. What it shares with other floors is not counted.
+# TYPE site_floor_bytes gauge
+site_floor_bytes{floor="machine-room",part="js",encoding="gzip"} 32755
+site_floor_bytes{floor="machine-room",part="css",encoding="gzip"} 9433
+site_floor_bytes{floor="machine-room",part="figure",encoding="gzip"} 8246
+site_floor_bytes{floor="lobby",part="js",encoding="gzip"} 12910
+site_floor_bytes{floor="lobby",part="css",encoding="gzip"} 6258
+site_floor_bytes{floor="lobby",part="figure",encoding="gzip"} 7608
+site_floor_bytes{floor="factory",part="js",encoding="gzip"} 33082
+site_floor_bytes{floor="factory",part="css",encoding="gzip"} 11792
+site_floor_bytes{floor="traxii",part="js",encoding="gzip"} 25297
+site_floor_bytes{floor="traxii",part="css",encoding="gzip"} 13181
+site_floor_bytes{floor="traxii",part="figure",encoding="gzip"} 5728
+site_floor_bytes{floor="dstbh",part="js",encoding="gzip"} 20700
+site_floor_bytes{floor="dstbh",part="css",encoding="gzip"} 11170
+site_floor_bytes{floor="dstbh",part="figure",encoding="gzip"} 7790
+site_floor_bytes{floor="seventy7",part="js",encoding="gzip"} 12244
+site_floor_bytes{floor="seventy7",part="css",encoding="gzip"} 17205
+site_floor_bytes{floor="seventy7",part="figure",encoding="gzip"} 5276
+site_floor_bytes{floor="elevator11",part="js",encoding="gzip"} 18477
+site_floor_bytes{floor="elevator11",part="css",encoding="gzip"} 9166
+site_floor_bytes{floor="elevator11",part="figure",encoding="gzip"} 6751
+site_floor_bytes{floor="record",part="js",encoding="gzip"} 47932
+site_floor_bytes{floor="record",part="css",encoding="gzip"} 13742
+site_floor_bytes{floor="record",part="figure",encoding="gzip"} 2590
+site_floor_bytes{floor="archive",part="js",encoding="gzip"} 26878
+site_floor_bytes{floor="archive",part="css",encoding="gzip"} 9938
+site_floor_bytes{floor="archive",part="figure",encoding="gzip"} 4596
+site_floor_bytes{floor="contact",part="js",encoding="gzip"} 21377
+site_floor_bytes{floor="contact",part="css",encoding="gzip"} 13637
+site_floor_bytes{floor="contact",part="figure",encoding="gzip"} 5986
+site_floor_bytes{floor="roof",part="js",encoding="gzip"} 16402
+site_floor_bytes{floor="roof",part="css",encoding="gzip"} 7943
+site_floor_bytes{floor="roof",part="figure",encoding="gzip"} 6955
+# HELP site_source_lines Lines of source, by folder under src.
+# TYPE site_source_lines gauge
+site_source_lines{area="root"} 99
+site_source_lines{area="arcade"} 12548
+site_source_lines{area="building"} 10486
+site_source_lines{area="content"} 3396
+site_source_lines{area="floors"} 84528
+site_source_lines{area="resume"} 2233
+site_source_lines{area="shared"} 4577
+# HELP site_tests Unit tests run against this build, by result.
+# TYPE site_tests gauge
+site_tests{result="pass"} 670
+site_tests{result="fail"} 0
+# HELP site_journal_posts Posts in the journal.
+# TYPE site_journal_posts gauge
+site_journal_posts 1

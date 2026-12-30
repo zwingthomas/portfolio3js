@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://zwingthomas.github.io/portfolio3js/</id>
+  <title>Thomas Zwinger: the elevator</title>
+  <subtitle>Journal posts, and one entry for every build of the site.</subtitle>
+  <link href="https://zwingthomas.github.io/portfolio3js/"/>
+  <link rel="self" href="https://zwingthomas.github.io/portfolio3js/feed.xml"/>
+  <updated>2026-12-30T15:19:29Z</updated>
+  <author><name>Thomas Zwinger</name></author>
+  <entry>
+    <id>https://zwingthomas.github.io/portfolio3js/metrics.json#dc7f38f-dirty</id>
+    <title>Build dc7f38f-dirty</title>
+    <link href="https://zwingthomas.github.io/portfolio3js/metrics.json"/>
+    <updated>2026-12-30T15:19:29Z</updated>
+    <category term="build"/>
+    <summary>11 floors; 192 files and 10.8 MB, not counting source maps; 1.7 MB of JavaScript after gzip.</summary>
+  </entry>
+  <entry>
+    <id>https://zwingthomas.github.io/portfolio3js/#/roof/what-a-loop-is-for</id>
+    <title>What a loop is for</title>
+    <link href="https://zwingthomas.github.io/portfolio3js/#/roof/what-a-loop-is-for"/>
+    <updated>2026-12-28T12:00:00Z</updated>
+    <category term="post"/>
+    <summary>A harness repeats. The part worth designing is what it refuses to repeat.</summary>
+  </entry>
+</feed>

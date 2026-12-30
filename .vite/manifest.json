@@ -1,0 +1,1317 @@
+{
+  "_500-B4tuaLcB.css": {
+    "file": "assets/500-B4tuaLcB.css",
+    "src": "_500-B4tuaLcB.css"
+  },
+  "_Archive-B2gyvG_J.js": {
+    "file": "assets/Archive-B2gyvG_J.js",
+    "name": "Archive",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_hooks-CVkBO3Cx.js",
+      "_charts-7ONbAuXT.js"
+    ],
+    "dynamicImports": [
+      "src/floors/archive/scene.js"
+    ],
+    "css": [
+      "assets/Archive-Cpyv8sfS.css"
+    ],
+    "assets": [
+      "assets/jenkins-stages-g-x2y_P6.webp",
+      "assets/indigo-garden-l34daaXn.webp",
+      "assets/traxy-2025-CVM5KF1B.webp"
+    ]
+  },
+  "_Archive-Cpyv8sfS.css": {
+    "file": "assets/Archive-Cpyv8sfS.css",
+    "src": "_Archive-Cpyv8sfS.css"
+  },
+  "_Code-CHQ3M2EI.js": {
+    "file": "assets/Code-CHQ3M2EI.js",
+    "name": "Code",
+    "imports": [
+      "index.html",
+      "_hooks-CVkBO3Cx.js"
+    ]
+  },
+  "_Contact-CxujAl94.css": {
+    "file": "assets/Contact-CxujAl94.css",
+    "src": "_Contact-CxujAl94.css"
+  },
+  "_Contact-D9eUngQ6.js": {
+    "file": "assets/Contact-D9eUngQ6.js",
+    "name": "Contact",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_email-DfIuKMP7.js",
+      "_profile-DLp3U7ix.js",
+      "_Tabs-CNCi3bpK.js"
+    ],
+    "dynamicImports": [
+      "src/floors/contact/scene.js"
+    ],
+    "css": [
+      "assets/Contact-CxujAl94.css",
+      "assets/index-CG_FjgAO.css"
+    ],
+    "assets": [
+      "assets/figtree-latin-ext-wght-normal-Bvw4GXKz.woff2",
+      "assets/figtree-latin-wght-normal-BotCrtXF.woff2"
+    ]
+  },
+  "_Eleven-Do1hGPIC.js": {
+    "file": "assets/Eleven-Do1hGPIC.js",
+    "name": "Eleven",
+    "isDynamicEntry": true,
+    "imports": [
+      "_gallery-B2tgEYnc.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js"
+    ],
+    "dynamicImports": [
+      "src/floors/eleven/scene.js"
+    ],
+    "css": [
+      "assets/Eleven-LJMXpifW.css",
+      "assets/opsz-GF4YNkAi.css",
+      "assets/opsz-italic-DbvRYYRQ.css"
+    ],
+    "assets": [
+      "assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2",
+      "assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2",
+      "assets/newsreader-latin-opsz-normal-D38HFczc.woff2",
+      "assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2",
+      "assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2",
+      "assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2",
+      "assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2",
+      "assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2"
+    ]
+  },
+  "_Eleven-LJMXpifW.css": {
+    "file": "assets/Eleven-LJMXpifW.css",
+    "src": "_Eleven-LJMXpifW.css"
+  },
+  "_Factory-BkkCPV-k.css": {
+    "file": "assets/Factory-BkkCPV-k.css",
+    "src": "_Factory-BkkCPV-k.css"
+  },
+  "_Factory-f83ek2H-.js": {
+    "file": "assets/Factory-f83ek2H-.js",
+    "name": "Factory",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_Tabs-CNCi3bpK.js",
+      "_tabState-DT-39Qkc.js",
+      "_charts-7ONbAuXT.js",
+      "_gallery-B2tgEYnc.js",
+      "_Code-CHQ3M2EI.js",
+      "_hooks-CVkBO3Cx.js"
+    ],
+    "dynamicImports": [
+      "src/floors/factory/backdrop.js"
+    ],
+    "css": [
+      "assets/Factory-BkkCPV-k.css"
+    ],
+    "assets": [
+      "assets/space-grotesk-latin-ext-wght-normal-CwwjJ0q8.woff2",
+      "assets/space-grotesk-vietnamese-wght-normal-Czwfwqjg.woff2",
+      "assets/space-grotesk-latin-wght-normal-DricC6y7.woff2",
+      "assets/space-grotesk-extra-wght-normal-btKxcfyj.woff2"
+    ]
+  },
+  "_FloorShell-Dy4QILNB.css": {
+    "file": "assets/FloorShell-Dy4QILNB.css",
+    "src": "_FloorShell-Dy4QILNB.css"
+  },
+  "_FloorShell-DyVzYXz2.js": {
+    "file": "assets/FloorShell-DyVzYXz2.js",
+    "name": "FloorShell",
+    "imports": [
+      "index.html"
+    ],
+    "css": [
+      "assets/FloorShell-Dy4QILNB.css"
+    ]
+  },
+  "_Line2-6rfM29Su.js": {
+    "file": "assets/Line2-6rfM29Su.js",
+    "name": "Line2",
+    "imports": [
+      "_three.module-DVZo9Dxk.js"
+    ]
+  },
+  "_Machine-DFqbCYJT.js": {
+    "file": "assets/Machine-DFqbCYJT.js",
+    "name": "Machine",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_hooks-CVkBO3Cx.js",
+      "_charts-7ONbAuXT.js",
+      "_Code-CHQ3M2EI.js"
+    ],
+    "dynamicImports": [
+      "_index-CjOK6D_b.js",
+      "src/floors/machine/scene.js"
+    ],
+    "css": [
+      "assets/Machine-P4TRVfSa.css"
+    ]
+  },
+  "_Machine-P4TRVfSa.css": {
+    "file": "assets/Machine-P4TRVfSa.css",
+    "src": "_Machine-P4TRVfSa.css"
+  },
+  "_Record-BJ8WuRPe.css": {
+    "file": "assets/Record-BJ8WuRPe.css",
+    "src": "_Record-BJ8WuRPe.css"
+  },
+  "_Record-y9mQ9iVo.js": {
+    "file": "assets/Record-y9mQ9iVo.js",
+    "name": "Record",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_profile-DLp3U7ix.js",
+      "_hooks-CVkBO3Cx.js"
+    ],
+    "dynamicImports": [
+      "src/floors/record/scene.js"
+    ],
+    "css": [
+      "assets/Record-BJ8WuRPe.css",
+      "assets/500-B4tuaLcB.css"
+    ],
+    "assets": [
+      "assets/ibm-plex-sans-cyrillic-400-normal-C2mK_YaI.woff2",
+      "assets/ibm-plex-sans-cyrillic-ext-400-normal-CqRzALeg.woff2",
+      "assets/ibm-plex-sans-greek-400-normal-D-UEEHhL.woff2",
+      "assets/ibm-plex-sans-latin-ext-400-normal-ukQYpYNQ.woff2",
+      "assets/ibm-plex-sans-vietnamese-400-normal-lbfzDxYA.woff2",
+      "assets/ibm-plex-sans-latin-400-normal-CvLX4pFo.woff2",
+      "assets/ibm-plex-sans-extra-400-normal-Dr4GSqeo.woff2",
+      "assets/ibm-plex-sans-cyrillic-500-normal-CshC2WA0.woff2",
+      "assets/ibm-plex-sans-cyrillic-ext-500-normal-BZbzCluy.woff2",
+      "assets/ibm-plex-sans-greek-500-normal-BUbTD0am.woff2",
+      "assets/ibm-plex-sans-latin-ext-500-normal-B6eOi71t.woff2",
+      "assets/ibm-plex-sans-vietnamese-500-normal-DZTMZkRE.woff2",
+      "assets/ibm-plex-sans-latin-500-normal-BHcJlBjt.woff2",
+      "assets/ibm-plex-sans-extra-500-normal-ChIjGCF3.woff2",
+      "assets/ibm-plex-sans-cyrillic-600-normal-BBpHiNlc.woff2",
+      "assets/ibm-plex-sans-cyrillic-ext-600-normal-CXxJvt--.woff2",
+      "assets/ibm-plex-sans-greek-600-normal-CcFyJz5j.woff2",
+      "assets/ibm-plex-sans-latin-ext-600-normal-BQvFDtHZ.woff2",
+      "assets/ibm-plex-sans-vietnamese-600-normal-Crcr-bmd.woff2",
+      "assets/ibm-plex-sans-latin-600-normal-BHbqmqLR.woff2",
+      "assets/ibm-plex-sans-extra-600-normal-CMWRZoW7.woff2",
+      "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+      "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+      "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+      "assets/ibm-plex-mono-vietnamese-400-normal-BMInJWCE.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+      "assets/ibm-plex-mono-extra-400-normal-gv8Odf1B.woff2",
+      "assets/ibm-plex-mono-cyrillic-500-normal-XM-BGxCh.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-500-normal-eQynD5KA.woff2",
+      "assets/ibm-plex-mono-latin-ext-500-normal-XSQSeftP.woff2",
+      "assets/ibm-plex-mono-symbols2-500-normal-BjA2Bprp.woff2",
+      "assets/ibm-plex-mono-vietnamese-500-normal-DUWiZgPU.woff2",
+      "assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+      "assets/ibm-plex-mono-extra-500-normal-BtneSndu.woff2"
+    ]
+  },
+  "_Tabs-CNCi3bpK.js": {
+    "file": "assets/Tabs-CNCi3bpK.js",
+    "name": "Tabs",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_Traxii-AEAH9VhT.js": {
+    "file": "assets/Traxii-AEAH9VhT.js",
+    "name": "Traxii",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_Tabs-CNCi3bpK.js",
+      "_tabState-DT-39Qkc.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_gallery-B2tgEYnc.js",
+      "_Code-CHQ3M2EI.js",
+      "_email-DfIuKMP7.js"
+    ],
+    "dynamicImports": [
+      "src/floors/traxii/scene.js"
+    ],
+    "css": [
+      "assets/Traxii-B4fT21CJ.css"
+    ],
+    "assets": [
+      "assets/manrope-cyrillic-wght-normal-CxyjsQmI.woff2",
+      "assets/manrope-greek-wght-normal-v5EedjdI.woff2",
+      "assets/manrope-latin-ext-wght-normal-pZew50i2.woff2",
+      "assets/manrope-vietnamese-wght-normal-DbIfQeFN.woff2",
+      "assets/manrope-latin-wght-normal-DJf-PKTH.woff2",
+      "assets/manrope-extra-wght-normal-3zZWPSWo.woff2"
+    ]
+  },
+  "_Traxii-B4fT21CJ.css": {
+    "file": "assets/Traxii-B4fT21CJ.css",
+    "src": "_Traxii-B4fT21CJ.css"
+  },
+  "_charts-7ONbAuXT.js": {
+    "file": "assets/charts-7ONbAuXT.js",
+    "name": "charts",
+    "imports": [
+      "index.html",
+      "_hooks-CVkBO3Cx.js"
+    ],
+    "css": [
+      "assets/charts-D2YrzMiU.css"
+    ]
+  },
+  "_charts-D2YrzMiU.css": {
+    "file": "assets/charts-D2YrzMiU.css",
+    "src": "_charts-D2YrzMiU.css"
+  },
+  "_email-DfIuKMP7.js": {
+    "file": "assets/email-DfIuKMP7.js",
+    "name": "email",
+    "imports": [
+      "index.html"
+    ],
+    "dynamicImports": [
+      "node_modules/@emailjs/browser/es/index.js"
+    ]
+  },
+  "_gallery-B2tgEYnc.js": {
+    "file": "assets/gallery-B2tgEYnc.js",
+    "name": "gallery",
+    "assets": [
+      "assets/app-icon-CygIWFOS.webp",
+      "assets/design-board-meadow-Cz0p2dzW.webp",
+      "assets/design-board-live-wire-V4iG6X1z.webp",
+      "assets/design-board-sugarplum-CA5Lhinu.webp",
+      "assets/app-icon-Bpwpb4mE.webp",
+      "assets/landing-hero-CZWp9wDi.webp",
+      "assets/ios-sign-in-BGXVzU_5.webp",
+      "assets/ios-dashboard-demo-DvgaOr1K.webp",
+      "assets/ios-jump-to-sheet-0FkrGl8y.webp",
+      "assets/dashboard-five-themes-DQH53gRY.webp",
+      "assets/web-trackers-D9gDN8KY.webp",
+      "assets/home-hero-Cc4gVEzG.webp",
+      "assets/home-who-its-for-omCL3Hno.webp",
+      "assets/how-it-works-BzBKC2k9.webp",
+      "assets/pricing-top-pZnS-oW8.webp",
+      "assets/pricing-calculator-Dp5wOu4S.webp",
+      "assets/home-hero-phone-6mzUAppc.webp",
+      "assets/home-hero-zxTh99AN.webp",
+      "assets/task-package-CWJtzq3h.webp",
+      "assets/sample-tasks-M9onJHtH.webp",
+      "assets/reward-signal-OFCyoWTi.webp",
+      "assets/home-hero-phone-C5iIoc3g.webp"
+    ]
+  },
+  "_hooks-CVkBO3Cx.js": {
+    "file": "assets/hooks-CVkBO3Cx.js",
+    "name": "hooks",
+    "imports": [
+      "index.html"
+    ]
+  },
+  "_index-CG_FjgAO.css": {
+    "file": "assets/index-CG_FjgAO.css",
+    "src": "_index-CG_FjgAO.css"
+  },
+  "_index-CjOK6D_b.js": {
+    "file": "assets/index-CjOK6D_b.js",
+    "name": "index",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_three.module-DVZo9Dxk.js"
+    ],
+    "dynamicImports": [
+      "src/arcade/games/PulseGame.jsx",
+      "src/arcade/games/GridlockGame.jsx",
+      "src/arcade/games/CascadeGame.jsx",
+      "src/arcade/games/NeonRunnerGame.jsx"
+    ]
+  },
+  "_kit-CNFHtIS_.js": {
+    "file": "assets/kit-CNFHtIS_.js",
+    "name": "kit",
+    "imports": [
+      "_three.module-DVZo9Dxk.js"
+    ]
+  },
+  "_opsz-GF4YNkAi.css": {
+    "file": "assets/opsz-GF4YNkAi.css",
+    "src": "_opsz-GF4YNkAi.css"
+  },
+  "_opsz-italic-DbvRYYRQ.css": {
+    "file": "assets/opsz-italic-DbvRYYRQ.css",
+    "src": "_opsz-italic-DbvRYYRQ.css"
+  },
+  "_profile-DLp3U7ix.js": {
+    "file": "assets/profile-DLp3U7ix.js",
+    "name": "profile"
+  },
+  "_tabState-DT-39Qkc.js": {
+    "file": "assets/tabState-DT-39Qkc.js",
+    "name": "tabState"
+  },
+  "_three.module-DVZo9Dxk.js": {
+    "file": "assets/three.module-DVZo9Dxk.js",
+    "name": "three.module"
+  },
+  "index.html": {
+    "file": "assets/index-BNTtOq3S.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "_Machine-DFqbCYJT.js",
+      "src/floors/lobby/Lobby.jsx",
+      "_Factory-f83ek2H-.js",
+      "_Traxii-AEAH9VhT.js",
+      "src/floors/dstbh/Dstbh.jsx",
+      "src/floors/seventy7/Seventy7.jsx",
+      "_Eleven-Do1hGPIC.js",
+      "_Record-y9mQ9iVo.js",
+      "_Archive-B2gyvG_J.js",
+      "_Contact-D9eUngQ6.js",
+      "src/floors/roof/Roof.jsx",
+      "src/shared/stage/runtime.js",
+      "src/building/clockScene.js",
+      "src/resume/ResumeDesk.jsx"
+    ],
+    "css": [
+      "assets/index-DsUW534F.css"
+    ],
+    "assets": [
+      "assets/cab-lever-arm-v1-BSN8xyZT.webp",
+      "assets/cab-lever-dial-v1-BffgSzh6.webp",
+      "assets/cab-clock-marble-v1-DBSVq1FK.webp",
+      "assets/cab-prism-frame-v1-Ci0T9WYX.webp",
+      "assets/cab-rug-zwinger-v3-BV1hO7h0.webp",
+      "assets/cab-interior-desktop-v1-DxtioJ8E.webp",
+      "assets/cab-interior-desktop-left-v1-CX0sBHDM.webp",
+      "assets/cab-interior-desktop-right-v1-jtDpS57u.webp",
+      "assets/cab-interior-portrait-v1-D-E-elnm.webp",
+      "assets/cab-interior-portrait-left-v1-C9jo2IMz.webp",
+      "assets/cab-interior-portrait-right-v1-AHXhSiVa.webp",
+      "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+      "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+      "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+      "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+      "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+      "assets/inter-vietnamese-wght-normal-BnELliOh.woff2",
+      "assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+      "assets/inter-extra-wght-normal-DV7v7bcN.woff2",
+      "assets/jetbrains-mono-cyrillic-wght-normal-Df6WiC2I.woff2",
+      "assets/jetbrains-mono-greek-wght-normal-vIhUJrmK.woff2",
+      "assets/jetbrains-mono-latin-ext-wght-normal-DK5n2EdY.woff2",
+      "assets/jetbrains-mono-vietnamese-wght-normal-n-4Owao8.woff2",
+      "assets/jetbrains-mono-latin-wght-normal-xHmpkLLx.woff2",
+      "assets/jetbrains-mono-extra-wght-normal-CAhcqxiL.woff2"
+    ]
+  },
+  "node_modules/@emailjs/browser/es/index.js": {
+    "file": "assets/index-CQgKCrt3.js",
+    "name": "index",
+    "src": "node_modules/@emailjs/browser/es/index.js",
+    "isDynamicEntry": true
+  },
+  "node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2": {
+    "file": "assets/figtree-latin-ext-wght-normal-Bvw4GXKz.woff2",
+    "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2": {
+    "file": "assets/figtree-latin-wght-normal-BotCrtXF.woff2",
+    "src": "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+    "file": "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-extra-wght-normal.woff2": {
+    "file": "assets/inter-extra-wght-normal-DV7v7bcN.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+    "file": "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+    "file": "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+    "file": "assets/inter-vietnamese-wght-normal-BnELliOh.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-cyrillic-wght-normal-Df6WiC2I.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-extra-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-extra-wght-normal-CAhcqxiL.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-greek-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-greek-wght-normal-vIhUJrmK.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-latin-ext-wght-normal-DK5n2EdY.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-latin-wght-normal-xHmpkLLx.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2": {
+    "file": "assets/jetbrains-mono-vietnamese-wght-normal-n-4Owao8.woff2",
+    "src": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2": {
+    "file": "assets/manrope-cyrillic-wght-normal-CxyjsQmI.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-extra-wght-normal.woff2": {
+    "file": "assets/manrope-extra-wght-normal-3zZWPSWo.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2": {
+    "file": "assets/manrope-greek-wght-normal-v5EedjdI.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-greek-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2": {
+    "file": "assets/manrope-latin-ext-wght-normal-pZew50i2.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2": {
+    "file": "assets/manrope-latin-wght-normal-DJf-PKTH.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2": {
+    "file": "assets/manrope-vietnamese-wght-normal-DbIfQeFN.woff2",
+    "src": "node_modules/@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-extra-opsz-italic.woff2": {
+    "file": "assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-extra-opsz-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-extra-opsz-normal.woff2": {
+    "file": "assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-extra-opsz-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-italic.woff2": {
+    "file": "assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2": {
+    "file": "assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2": {
+    "file": "assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2": {
+    "file": "assets/newsreader-latin-opsz-normal-D38HFczc.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-opsz-italic.woff2": {
+    "file": "assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-opsz-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-opsz-normal.woff2": {
+    "file": "assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2",
+    "src": "node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-opsz-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-extra-wght-normal.woff2": {
+    "file": "assets/plus-jakarta-sans-extra-wght-normal-D8krLrL-.woff2",
+    "src": "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2": {
+    "file": "assets/plus-jakarta-sans-latin-ext-wght-normal-lDTdmkD6.woff2",
+    "src": "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2": {
+    "file": "assets/plus-jakarta-sans-latin-wght-normal-Bt7XTwU7.woff2",
+    "src": "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-wght-normal.woff2": {
+    "file": "assets/plus-jakarta-sans-vietnamese-wght-normal-DitgXHDQ.woff2",
+    "src": "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-extra-wght-normal.woff2": {
+    "file": "assets/space-grotesk-extra-wght-normal-btKxcfyj.woff2",
+    "src": "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-extra-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2": {
+    "file": "assets/space-grotesk-latin-ext-wght-normal-CwwjJ0q8.woff2",
+    "src": "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2": {
+    "file": "assets/space-grotesk-latin-wght-normal-DricC6y7.woff2",
+    "src": "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-vietnamese-wght-normal.woff2": {
+    "file": "assets/space-grotesk-vietnamese-wght-normal-Czwfwqjg.woff2",
+    "src": "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-cyrillic-500-normal-XM-BGxCh.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-cyrillic-600-normal-Be5hqYPp.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-ext-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-cyrillic-ext-500-normal-eQynD5KA.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-ext-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-cyrillic-ext-600-normal-tnDtv2Ja.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-extra-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-extra-400-normal-gv8Odf1B.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-extra-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-extra-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-extra-500-normal-BtneSndu.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-extra-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-extra-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-extra-600-normal-C4W-0lYD.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-extra-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-600-normal-CFPHnSnT.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-ext-500-normal-XSQSeftP.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-latin-ext-600-normal-BLuphli-.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-symbols2-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-symbols2-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-symbols2-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-symbols2-500-normal-BjA2Bprp.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-symbols2-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-symbols2-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-symbols2-600-normal-BluTEJNQ.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-symbols2-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff2": {
+    "file": "assets/ibm-plex-mono-vietnamese-400-normal-BMInJWCE.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-500-normal.woff2": {
+    "file": "assets/ibm-plex-mono-vietnamese-500-normal-DUWiZgPU.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-600-normal.woff2": {
+    "file": "assets/ibm-plex-mono-vietnamese-600-normal-BJTDDQUk.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-cyrillic-400-normal-C2mK_YaI.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-cyrillic-500-normal-CshC2WA0.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-cyrillic-600-normal-BBpHiNlc.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-cyrillic-ext-400-normal-CqRzALeg.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-cyrillic-ext-500-normal-BZbzCluy.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-cyrillic-ext-600-normal-CXxJvt--.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-extra-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-extra-400-normal-Dr4GSqeo.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-extra-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-extra-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-extra-500-normal-ChIjGCF3.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-extra-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-extra-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-extra-600-normal-CMWRZoW7.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-extra-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-greek-400-normal-D-UEEHhL.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-greek-500-normal-BUbTD0am.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-greek-600-normal-CcFyJz5j.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-greek-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-400-normal-CvLX4pFo.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-500-normal-BHcJlBjt.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-600-normal-BHbqmqLR.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-ext-400-normal-ukQYpYNQ.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-ext-500-normal-B6eOi71t.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-latin-ext-600-normal-BQvFDtHZ.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-ext-600-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-vietnamese-400-normal.woff2": {
+    "file": "assets/ibm-plex-sans-vietnamese-400-normal-lbfzDxYA.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-vietnamese-400-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-vietnamese-500-normal.woff2": {
+    "file": "assets/ibm-plex-sans-vietnamese-500-normal-DZTMZkRE.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-vietnamese-500-normal.woff2"
+  },
+  "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-vietnamese-600-normal.woff2": {
+    "file": "assets/ibm-plex-sans-vietnamese-600-normal-Crcr-bmd.woff2",
+    "src": "node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-vietnamese-600-normal.woff2"
+  },
+  "src/arcade/games/CascadeGame.jsx": {
+    "file": "assets/CascadeGame-RtCWvmcD.js",
+    "name": "CascadeGame",
+    "src": "src/arcade/games/CascadeGame.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-CjOK6D_b.js",
+      "_three.module-DVZo9Dxk.js"
+    ]
+  },
+  "src/arcade/games/GridlockGame.jsx": {
+    "file": "assets/GridlockGame-DcFYpQqq.js",
+    "name": "GridlockGame",
+    "src": "src/arcade/games/GridlockGame.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-CjOK6D_b.js",
+      "_three.module-DVZo9Dxk.js"
+    ]
+  },
+  "src/arcade/games/NeonRunnerGame.jsx": {
+    "file": "assets/NeonRunnerGame-HBh7zVt6.js",
+    "name": "NeonRunnerGame",
+    "src": "src/arcade/games/NeonRunnerGame.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-CjOK6D_b.js",
+      "_three.module-DVZo9Dxk.js"
+    ]
+  },
+  "src/arcade/games/PulseGame.jsx": {
+    "file": "assets/PulseGame-CjUq2YwZ.js",
+    "name": "PulseGame",
+    "src": "src/arcade/games/PulseGame.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-CjOK6D_b.js",
+      "_three.module-DVZo9Dxk.js"
+    ]
+  },
+  "src/building/assets/cab-clock-marble-v1.webp": {
+    "file": "assets/cab-clock-marble-v1-DBSVq1FK.webp",
+    "src": "src/building/assets/cab-clock-marble-v1.webp"
+  },
+  "src/building/assets/cab-interior-desktop-left-v1.webp": {
+    "file": "assets/cab-interior-desktop-left-v1-CX0sBHDM.webp",
+    "src": "src/building/assets/cab-interior-desktop-left-v1.webp"
+  },
+  "src/building/assets/cab-interior-desktop-right-v1.webp": {
+    "file": "assets/cab-interior-desktop-right-v1-jtDpS57u.webp",
+    "src": "src/building/assets/cab-interior-desktop-right-v1.webp"
+  },
+  "src/building/assets/cab-interior-desktop-v1.webp": {
+    "file": "assets/cab-interior-desktop-v1-DxtioJ8E.webp",
+    "src": "src/building/assets/cab-interior-desktop-v1.webp"
+  },
+  "src/building/assets/cab-interior-portrait-left-v1.webp": {
+    "file": "assets/cab-interior-portrait-left-v1-C9jo2IMz.webp",
+    "src": "src/building/assets/cab-interior-portrait-left-v1.webp"
+  },
+  "src/building/assets/cab-interior-portrait-right-v1.webp": {
+    "file": "assets/cab-interior-portrait-right-v1-AHXhSiVa.webp",
+    "src": "src/building/assets/cab-interior-portrait-right-v1.webp"
+  },
+  "src/building/assets/cab-interior-portrait-v1.webp": {
+    "file": "assets/cab-interior-portrait-v1-D-E-elnm.webp",
+    "src": "src/building/assets/cab-interior-portrait-v1.webp"
+  },
+  "src/building/assets/cab-lever-arm-v1.webp": {
+    "file": "assets/cab-lever-arm-v1-BSN8xyZT.webp",
+    "src": "src/building/assets/cab-lever-arm-v1.webp"
+  },
+  "src/building/assets/cab-lever-dial-v1.webp": {
+    "file": "assets/cab-lever-dial-v1-BffgSzh6.webp",
+    "src": "src/building/assets/cab-lever-dial-v1.webp"
+  },
+  "src/building/assets/cab-prism-frame-v1.webp": {
+    "file": "assets/cab-prism-frame-v1-Ci0T9WYX.webp",
+    "src": "src/building/assets/cab-prism-frame-v1.webp"
+  },
+  "src/building/assets/cab-rug-zwinger-v3.webp": {
+    "file": "assets/cab-rug-zwinger-v3-BV1hO7h0.webp",
+    "src": "src/building/assets/cab-rug-zwinger-v3.webp"
+  },
+  "src/building/clockScene.js": {
+    "file": "assets/clockScene-gLMcdAg4.js",
+    "name": "clockScene",
+    "src": "src/building/clockScene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "index.html"
+    ]
+  },
+  "src/content/gallery/elevator11/home-hero-phone.webp": {
+    "file": "assets/home-hero-phone-C5iIoc3g.webp",
+    "src": "src/content/gallery/elevator11/home-hero-phone.webp"
+  },
+  "src/content/gallery/elevator11/home-hero.webp": {
+    "file": "assets/home-hero-zxTh99AN.webp",
+    "src": "src/content/gallery/elevator11/home-hero.webp"
+  },
+  "src/content/gallery/elevator11/reward-signal.webp": {
+    "file": "assets/reward-signal-OFCyoWTi.webp",
+    "src": "src/content/gallery/elevator11/reward-signal.webp"
+  },
+  "src/content/gallery/elevator11/sample-tasks.webp": {
+    "file": "assets/sample-tasks-M9onJHtH.webp",
+    "src": "src/content/gallery/elevator11/sample-tasks.webp"
+  },
+  "src/content/gallery/elevator11/task-package.webp": {
+    "file": "assets/task-package-CWJtzq3h.webp",
+    "src": "src/content/gallery/elevator11/task-package.webp"
+  },
+  "src/content/gallery/seventy7/home-hero-phone.webp": {
+    "file": "assets/home-hero-phone-6mzUAppc.webp",
+    "src": "src/content/gallery/seventy7/home-hero-phone.webp"
+  },
+  "src/content/gallery/seventy7/home-hero.webp": {
+    "file": "assets/home-hero-Cc4gVEzG.webp",
+    "src": "src/content/gallery/seventy7/home-hero.webp"
+  },
+  "src/content/gallery/seventy7/home-who-its-for.webp": {
+    "file": "assets/home-who-its-for-omCL3Hno.webp",
+    "src": "src/content/gallery/seventy7/home-who-its-for.webp"
+  },
+  "src/content/gallery/seventy7/how-it-works.webp": {
+    "file": "assets/how-it-works-BzBKC2k9.webp",
+    "src": "src/content/gallery/seventy7/how-it-works.webp"
+  },
+  "src/content/gallery/seventy7/pricing-calculator.webp": {
+    "file": "assets/pricing-calculator-Dp5wOu4S.webp",
+    "src": "src/content/gallery/seventy7/pricing-calculator.webp"
+  },
+  "src/content/gallery/seventy7/pricing-top.webp": {
+    "file": "assets/pricing-top-pZnS-oW8.webp",
+    "src": "src/content/gallery/seventy7/pricing-top.webp"
+  },
+  "src/content/gallery/traxii/app-icon.webp": {
+    "file": "assets/app-icon-CygIWFOS.webp",
+    "src": "src/content/gallery/traxii/app-icon.webp"
+  },
+  "src/content/gallery/traxii/design-board-live-wire.webp": {
+    "file": "assets/design-board-live-wire-V4iG6X1z.webp",
+    "src": "src/content/gallery/traxii/design-board-live-wire.webp"
+  },
+  "src/content/gallery/traxii/design-board-meadow.webp": {
+    "file": "assets/design-board-meadow-Cz0p2dzW.webp",
+    "src": "src/content/gallery/traxii/design-board-meadow.webp"
+  },
+  "src/content/gallery/traxii/design-board-sugarplum.webp": {
+    "file": "assets/design-board-sugarplum-CA5Lhinu.webp",
+    "src": "src/content/gallery/traxii/design-board-sugarplum.webp"
+  },
+  "src/content/gallery/traxy/app-icon.webp": {
+    "file": "assets/app-icon-Bpwpb4mE.webp",
+    "src": "src/content/gallery/traxy/app-icon.webp"
+  },
+  "src/content/gallery/traxy/dashboard-five-themes.webp": {
+    "file": "assets/dashboard-five-themes-DQH53gRY.webp",
+    "src": "src/content/gallery/traxy/dashboard-five-themes.webp"
+  },
+  "src/content/gallery/traxy/ios-dashboard-demo.webp": {
+    "file": "assets/ios-dashboard-demo-DvgaOr1K.webp",
+    "src": "src/content/gallery/traxy/ios-dashboard-demo.webp"
+  },
+  "src/content/gallery/traxy/ios-jump-to-sheet.webp": {
+    "file": "assets/ios-jump-to-sheet-0FkrGl8y.webp",
+    "src": "src/content/gallery/traxy/ios-jump-to-sheet.webp"
+  },
+  "src/content/gallery/traxy/ios-sign-in.webp": {
+    "file": "assets/ios-sign-in-BGXVzU_5.webp",
+    "src": "src/content/gallery/traxy/ios-sign-in.webp"
+  },
+  "src/content/gallery/traxy/landing-hero.webp": {
+    "file": "assets/landing-hero-CZWp9wDi.webp",
+    "src": "src/content/gallery/traxy/landing-hero.webp"
+  },
+  "src/content/gallery/traxy/web-trackers.webp": {
+    "file": "assets/web-trackers-D9gDN8KY.webp",
+    "src": "src/content/gallery/traxy/web-trackers.webp"
+  },
+  "src/floors/archive/assets/indigo-garden.webp": {
+    "file": "assets/indigo-garden-l34daaXn.webp",
+    "src": "src/floors/archive/assets/indigo-garden.webp"
+  },
+  "src/floors/archive/assets/jenkins-stages.webp": {
+    "file": "assets/jenkins-stages-g-x2y_P6.webp",
+    "src": "src/floors/archive/assets/jenkins-stages.webp"
+  },
+  "src/floors/archive/assets/traxy-2025.webp": {
+    "file": "assets/traxy-2025-CVM5KF1B.webp",
+    "src": "src/floors/archive/assets/traxy-2025.webp"
+  },
+  "src/floors/archive/scene.js": {
+    "file": "assets/scene-An9t6eNF.js",
+    "name": "scene",
+    "src": "src/floors/archive/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_kit-CNFHtIS_.js",
+      "_Archive-B2gyvG_J.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_hooks-CVkBO3Cx.js",
+      "_charts-7ONbAuXT.js"
+    ]
+  },
+  "src/floors/contact/scene.js": {
+    "file": "assets/scene-CbrHcAw-.js",
+    "name": "scene",
+    "src": "src/floors/contact/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_kit-CNFHtIS_.js",
+      "_Contact-D9eUngQ6.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_email-DfIuKMP7.js",
+      "_profile-DLp3U7ix.js",
+      "_Tabs-CNCi3bpK.js"
+    ],
+    "css": [
+      "assets/index-CG_FjgAO.css"
+    ],
+    "assets": [
+      "assets/figtree-latin-ext-wght-normal-Bvw4GXKz.woff2",
+      "assets/figtree-latin-wght-normal-BotCrtXF.woff2"
+    ]
+  },
+  "src/floors/dstbh/Dstbh.jsx": {
+    "file": "assets/Dstbh-DxaYw3Uk.js",
+    "name": "Dstbh",
+    "src": "src/floors/dstbh/Dstbh.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_Tabs-CNCi3bpK.js",
+      "_tabState-DT-39Qkc.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_gallery-B2tgEYnc.js"
+    ],
+    "dynamicImports": [
+      "src/floors/dstbh/scene.js"
+    ],
+    "css": [
+      "assets/Dstbh-B4GKWati.css"
+    ],
+    "assets": [
+      "assets/plus-jakarta-sans-latin-ext-wght-normal-lDTdmkD6.woff2",
+      "assets/plus-jakarta-sans-vietnamese-wght-normal-DitgXHDQ.woff2",
+      "assets/plus-jakarta-sans-latin-wght-normal-Bt7XTwU7.woff2",
+      "assets/plus-jakarta-sans-extra-wght-normal-D8krLrL-.woff2"
+    ]
+  },
+  "src/floors/dstbh/scene.js": {
+    "file": "assets/scene-BcSiT7T_.js",
+    "name": "scene",
+    "src": "src/floors/dstbh/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_kit-CNFHtIS_.js"
+    ]
+  },
+  "src/floors/eleven/scene.js": {
+    "file": "assets/scene-BfwWRRfV.js",
+    "name": "scene",
+    "src": "src/floors/eleven/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_Line2-6rfM29Su.js",
+      "_kit-CNFHtIS_.js",
+      "_Eleven-Do1hGPIC.js",
+      "_gallery-B2tgEYnc.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js"
+    ],
+    "css": [
+      "assets/opsz-GF4YNkAi.css",
+      "assets/opsz-italic-DbvRYYRQ.css"
+    ],
+    "assets": [
+      "assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2",
+      "assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2",
+      "assets/newsreader-latin-opsz-normal-D38HFczc.woff2",
+      "assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2",
+      "assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2",
+      "assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2",
+      "assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2",
+      "assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2"
+    ]
+  },
+  "src/floors/factory/backdrop.js": {
+    "file": "assets/backdrop-CDT_rBpy.js",
+    "name": "backdrop",
+    "src": "src/floors/factory/backdrop.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_kit-CNFHtIS_.js",
+      "_Factory-f83ek2H-.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_Tabs-CNCi3bpK.js",
+      "_tabState-DT-39Qkc.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_gallery-B2tgEYnc.js",
+      "_Code-CHQ3M2EI.js"
+    ]
+  },
+  "src/floors/lobby/Lobby.jsx": {
+    "file": "assets/Lobby-N9-5SEg8.js",
+    "name": "Lobby",
+    "src": "src/floors/lobby/Lobby.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_gallery-B2tgEYnc.js",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_profile-DLp3U7ix.js"
+    ],
+    "dynamicImports": [
+      "src/floors/lobby/scene.js"
+    ],
+    "css": [
+      "assets/Lobby-Dr-ut08x.css"
+    ]
+  },
+  "src/floors/lobby/scene.js": {
+    "file": "assets/scene-BDqYaqfk.js",
+    "name": "scene",
+    "src": "src/floors/lobby/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_Line2-6rfM29Su.js",
+      "_kit-CNFHtIS_.js"
+    ]
+  },
+  "src/floors/machine/scene.js": {
+    "file": "assets/scene-NJZ2eJAF.js",
+    "name": "scene",
+    "src": "src/floors/machine/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "index.html",
+      "_kit-CNFHtIS_.js",
+      "_Machine-DFqbCYJT.js",
+      "_FloorShell-DyVzYXz2.js",
+      "_hooks-CVkBO3Cx.js",
+      "_charts-7ONbAuXT.js",
+      "_Code-CHQ3M2EI.js"
+    ]
+  },
+  "src/floors/record/scene.js": {
+    "file": "assets/scene-DraDoSca.js",
+    "name": "scene",
+    "src": "src/floors/record/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_kit-CNFHtIS_.js",
+      "_Record-y9mQ9iVo.js",
+      "_three.module-DVZo9Dxk.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_profile-DLp3U7ix.js"
+    ],
+    "css": [
+      "assets/500-B4tuaLcB.css"
+    ],
+    "assets": [
+      "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+      "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+      "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+      "assets/ibm-plex-mono-vietnamese-400-normal-BMInJWCE.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+      "assets/ibm-plex-mono-extra-400-normal-gv8Odf1B.woff2",
+      "assets/ibm-plex-mono-cyrillic-500-normal-XM-BGxCh.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-500-normal-eQynD5KA.woff2",
+      "assets/ibm-plex-mono-latin-ext-500-normal-XSQSeftP.woff2",
+      "assets/ibm-plex-mono-symbols2-500-normal-BjA2Bprp.woff2",
+      "assets/ibm-plex-mono-vietnamese-500-normal-DUWiZgPU.woff2",
+      "assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+      "assets/ibm-plex-mono-extra-500-normal-BtneSndu.woff2"
+    ]
+  },
+  "src/floors/roof/Roof.jsx": {
+    "file": "assets/Roof-C61tUaEj.js",
+    "name": "Roof",
+    "src": "src/floors/roof/Roof.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_hooks-CVkBO3Cx.js",
+      "_profile-DLp3U7ix.js",
+      "_Code-CHQ3M2EI.js"
+    ],
+    "dynamicImports": [
+      "src/floors/roof/scene.js"
+    ],
+    "css": [
+      "assets/Roof-_UyUgQVZ.css",
+      "assets/opsz-GF4YNkAi.css",
+      "assets/opsz-italic-DbvRYYRQ.css"
+    ],
+    "assets": [
+      "assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2",
+      "assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2",
+      "assets/newsreader-latin-opsz-normal-D38HFczc.woff2",
+      "assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2",
+      "assets/newsreader-latin-ext-opsz-italic-8VXUid7T.woff2",
+      "assets/newsreader-vietnamese-opsz-italic-igMsB39K.woff2",
+      "assets/newsreader-latin-opsz-italic-BFLuzrn2.woff2",
+      "assets/newsreader-extra-opsz-italic-P6Vvy10C.woff2"
+    ]
+  },
+  "src/floors/roof/scene.js": {
+    "file": "assets/scene-DGhWnT30.js",
+    "name": "scene",
+    "src": "src/floors/roof/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_kit-CNFHtIS_.js"
+    ]
+  },
+  "src/floors/seventy7/Seventy7.jsx": {
+    "file": "assets/Seventy7-HQofY87m.js",
+    "name": "Seventy7",
+    "src": "src/floors/seventy7/Seventy7.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_gallery-B2tgEYnc.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_hooks-CVkBO3Cx.js",
+      "_Tabs-CNCi3bpK.js",
+      "_charts-7ONbAuXT.js"
+    ],
+    "dynamicImports": [
+      "src/floors/seventy7/scene.js"
+    ],
+    "css": [
+      "assets/Seventy7-BWPAufN5.css",
+      "assets/opsz-GF4YNkAi.css",
+      "assets/index-CG_FjgAO.css",
+      "assets/500-B4tuaLcB.css"
+    ],
+    "assets": [
+      "assets/ibm-plex-mono-cyrillic-600-normal-Be5hqYPp.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-600-normal-tnDtv2Ja.woff2",
+      "assets/ibm-plex-mono-latin-ext-600-normal-BLuphli-.woff2",
+      "assets/ibm-plex-mono-symbols2-600-normal-BluTEJNQ.woff2",
+      "assets/ibm-plex-mono-vietnamese-600-normal-BJTDDQUk.woff2",
+      "assets/ibm-plex-mono-latin-600-normal-CFPHnSnT.woff2",
+      "assets/ibm-plex-mono-extra-600-normal-C4W-0lYD.woff2",
+      "assets/newsreader-latin-ext-opsz-normal-CzgWZRbS.woff2",
+      "assets/newsreader-vietnamese-opsz-normal-D5HVKHcW.woff2",
+      "assets/newsreader-latin-opsz-normal-D38HFczc.woff2",
+      "assets/newsreader-extra-opsz-normal-3Y0GWhed.woff2",
+      "assets/figtree-latin-ext-wght-normal-Bvw4GXKz.woff2",
+      "assets/figtree-latin-wght-normal-BotCrtXF.woff2",
+      "assets/ibm-plex-mono-cyrillic-400-normal-Dr9Flf8X.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-400-normal-D3cSlaqY.woff2",
+      "assets/ibm-plex-mono-latin-ext-400-normal-DNGzVuFP.woff2",
+      "assets/ibm-plex-mono-symbols2-400-normal-Dl9Kjps0.woff2",
+      "assets/ibm-plex-mono-vietnamese-400-normal-BMInJWCE.woff2",
+      "assets/ibm-plex-mono-latin-400-normal-DTeCSTVy.woff2",
+      "assets/ibm-plex-mono-extra-400-normal-gv8Odf1B.woff2",
+      "assets/ibm-plex-mono-cyrillic-500-normal-XM-BGxCh.woff2",
+      "assets/ibm-plex-mono-cyrillic-ext-500-normal-eQynD5KA.woff2",
+      "assets/ibm-plex-mono-latin-ext-500-normal-XSQSeftP.woff2",
+      "assets/ibm-plex-mono-symbols2-500-normal-BjA2Bprp.woff2",
+      "assets/ibm-plex-mono-vietnamese-500-normal-DUWiZgPU.woff2",
+      "assets/ibm-plex-mono-latin-500-normal-drBo8nZk.woff2",
+      "assets/ibm-plex-mono-extra-500-normal-BtneSndu.woff2"
+    ]
+  },
+  "src/floors/seventy7/scene.js": {
+    "file": "assets/scene-kVsTfkno.js",
+    "name": "scene",
+    "src": "src/floors/seventy7/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_kit-CNFHtIS_.js"
+    ]
+  },
+  "src/floors/traxii/scene.js": {
+    "file": "assets/scene-BHBGT7Od.js",
+    "name": "scene",
+    "src": "src/floors/traxii/scene.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js",
+      "_Line2-6rfM29Su.js",
+      "_kit-CNFHtIS_.js",
+      "_Traxii-AEAH9VhT.js",
+      "index.html",
+      "_FloorShell-DyVzYXz2.js",
+      "_Tabs-CNCi3bpK.js",
+      "_tabState-DT-39Qkc.js",
+      "_charts-7ONbAuXT.js",
+      "_hooks-CVkBO3Cx.js",
+      "_gallery-B2tgEYnc.js",
+      "_Code-CHQ3M2EI.js",
+      "_email-DfIuKMP7.js"
+    ]
+  },
+  "src/resume/ResumeDesk.jsx": {
+    "file": "assets/ResumeDesk-DdZSElNG.js",
+    "name": "ResumeDesk",
+    "src": "src/resume/ResumeDesk.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_hooks-CVkBO3Cx.js",
+      "_profile-DLp3U7ix.js"
+    ],
+    "css": [
+      "assets/ResumeDesk-QwFlA0o6.css"
+    ]
+  },
+  "src/shared/stage/runtime.js": {
+    "file": "assets/runtime-A-sQrgEn.js",
+    "name": "runtime",
+    "src": "src/shared/stage/runtime.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_three.module-DVZo9Dxk.js"
+    ]
+  }
+}

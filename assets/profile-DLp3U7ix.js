@@ -1,0 +1,2 @@
+const i={name:"Thomas Zwinger",location:"Minnesota, U.S.",timezone:"Central Time",experience:"8+ years",linkedin:"https://www.linkedin.com/in/thomaszwinger",linkedinLabel:"linkedin.com/in/thomaszwinger",github:"https://github.com/zwingthomas",githubLabel:"github.com/zwingthomas",site:"https://zwingthomas.github.io/portfolio3js/",siteLabel:"zwingthomas.github.io/portfolio3js"};export{i as P};
+//# sourceMappingURL=profile-DLp3U7ix.js.map
